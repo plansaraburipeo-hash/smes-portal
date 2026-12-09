@@ -1204,7 +1204,7 @@
 
           <rect x="965" y="320" width="200" height="65" rx="8" fill="var(--sub-box-bg)" stroke="#a855f7" />
           <text x="1065" y="340" fill="#9333ea" font-size="10.5" font-weight="700" text-anchor="middle">⏰ Time-Driven Triggers</text>
-          <text x="1065" y="356" fill="var(--svg-text-muted)" font-size="9" text-anchor="middle">• ส่ง Daily Digest 07:00 น. ทุกวัน</text>
+          <text x="1065" y="356" fill="var(--svg-text-muted)" font-size="9" text-anchor="middle">• ส่ง Daily Digest 06:00–07:00 น.</text>
           <text x="1065" y="370" fill="var(--svg-text-muted)" font-size="9" text-anchor="middle">• ล้าง Session หมดอายุ &amp; Backup</text>
         </svg>
       </div>
@@ -1258,7 +1258,7 @@
             <span class="p-1 rounded bg-emerald-500/20">4️⃣</span> วงจรสื่อสารและแจ้งเตือนอัจฉริยะ (LINE)
           </div>
           <div class="text-[11px] leading-relaxed" style="color: var(--text-muted);">
-            <strong>กระบวนการ:</strong> ผู้ใช้ส่ง <code>ผูกบัญชี:username</code> ผ่าน LINE OA ➔ Webhook บันทึก LINE UID ➔ เมื่อมีเหตุการณ์สำคัญ (อนุมัติโครงการ, โอนงบ, ลงนัดหมาย) ยิง Flex Card แจ้งเตือน Real-time ➔ ทริกเกอร์อัตโนมัติ 07:00 น. ส่ง Daily Digest รายวันสู่มือถือ
+            <strong>กระบวนการ:</strong> ผู้ใช้ส่ง <code>ผูกบัญชี:username</code> ผ่าน LINE OA ➔ Webhook บันทึก LINE UID ➔ เมื่อมีเหตุการณ์สำคัญ (อนุมัติโครงการ, โอนงบ, ลงนัดหมาย) ยิง Flex Card แจ้งเตือน Real-time ➔ ทริกเกอร์อัตโนมัติ 06:00–07:00 น. ส่ง Daily Digest รายวันสู่มือถือพร้อมบันทึก DebugLog
           </div>
           <div class="data-pill mt-auto">Backend_Line ➔ LINE Messaging API</div>
         </div>
@@ -1430,7 +1430,7 @@
         </div>
         <div class="text-xs space-y-1.5" style="color: var(--text-muted);">
           <div>• <strong>วัตถุประสงค์:</strong> ประมวลผลเบื้องหลังตามกำหนดเวลาอัตโนมัติโดยไม่ต้องมีผู้ใช้งานเปิดหน้าเว็บ</div>
-          <div>• <strong>Daily Digest (07:00 น. ทุกวัน):</strong> ฟังก์ชัน <code>sendLineDailyDigest()</code> รวบรวมวาระงานวันนี้ของแต่ละคน ยิงสรุปเตือนยามเช้า</div>
+          <div>• <strong>Daily Digest (06:00–07:00 น. ทุกวัน):</strong> ฟังก์ชัน <code>sendLineDailyDigest()</code> รวบรวมวาระงานวันนี้ของแต่ละคน ยิงสรุปเตือนยามเช้าพร้อมบันทึกผล/HTTP Status ลง <code>DebugLog</code></div>
           <div>• <strong>Session Cleaner:</strong> ตรวจสอบและเพิกถอน Session Token ที่มีอายุเกิน 8 ชั่วโมง ป้องกันการค้างของเซสชัน</div>
           <div>• <strong>Annual Archive:</strong> ฟังก์ชัน <code>archiveDataAdmin()</code> รวบรวมข้อมูลโครงการสิ้นปีงบประมาณและบันทึกลงโฟลเดอร์ Archive</div>
         </div>
@@ -2112,7 +2112,7 @@
 
           <rect x="1000" y="70" width="130" height="70" rx="10" fill="var(--svg-node-bg)" stroke="#d97706" stroke-width="1.8" />
           <text x="1065" y="95" fill="#d97706" font-size="10.5" font-weight="700" text-anchor="middle">4. Daily Digest</text>
-          <text x="1065" y="112" fill="var(--svg-text-muted)" font-size="9" text-anchor="middle">Cron 07:00 น. ทุกเช้า</text>
+          <text x="1065" y="112" fill="var(--svg-text-muted)" font-size="9" text-anchor="middle">Cron 06:00–07:00 น.</text>
           <text x="1065" y="126" fill="var(--svg-text-muted)" font-size="9" text-anchor="middle">ยิงสรุปงานสู่มือถือ</text>
 
           <!-- ไม่พบผู้ใช้ -->
