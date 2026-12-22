@@ -1415,6 +1415,7 @@
           <div>• <strong>Webhook Endpoint:</strong> รับข้อความผ่าน <code>doPost(e)</code> ใน <code>รหัส.js</code> ดักจับคำสั่ง <code>ผูกบัญชี:username</code> บันทึก LineUserId ลงชีต Users</div>
           <div>• <strong>Push Notification:</strong> ยิงการ์ด Flex Message เข้ามือถือผู้เกี่ยวข้องทันทีเมื่อโครงการอนุมัติ, โอนงบ, หรือมีนัดหมายใหม่</div>
           <div>• <strong>ระบบ Quick Reply:</strong> ผู้ใช้พิมพ์เรียกดู "วาระงานวันนี้", "โครงการของฉัน" หรือ "เมนูหลัก" ผ่านแชตบอทได้ทันที</div>
+          <div>• <strong>ความปลอดภัย (Secret Storage):</strong> เก็บ <code>LINE_CHANNEL_SECRET</code> และ <code>LINE_ACCESS_TOKEN</code> ใน <code>Script Properties</code> (Auto-migrate จากชีต <code>SystemConfig</code> แล้วแทนค่าในชีตด้วย <code>[STORED_IN_SCRIPT_PROPERTIES]</code>) และส่งเฉพาะค่า Masked ให้หน้า Admin Config</div>
         </div>
         <div class="data-pill mt-3">UrlFetchApp ➔ LINE Platform</div>
       </div>
@@ -1428,10 +1429,10 @@
         <div class="text-xs space-y-1.5" style="color: var(--text-muted);">
           <div>• <strong>วัตถุประสงค์:</strong> ผู้ช่วยอัจฉริยะวิเคราะห์และสกัดข้อมูลจากไฟล์ Word/PDF เสนอโครงการ</div>
           <div>• <strong>การทำงาน:</strong> ฟังก์ชัน <code>importProjectFromBlob()</code> ส่งไฟล์ให้โมเดล Gemini แยกแยะชื่อโครงการ, วัตถุประสงค์, งบประมาณ, ตัวชี้วัด ออกมาเป็น JSON</div>
-          <div>• <strong>ระบบคลังคีย์ (API Key Rotation):</strong> หมุนเวียนคีย์สำรองอัตโนมัติ ตรวจสอบโควตา บันทึก Log การใช้โทเคน (Input/Output)</div>
-          <div>• <strong>ความปลอดภัย:</strong> เข้ารหัสและซ่อนคีย์ API (Masking: <code>AIzaSy...****</code>) ไม่เปิดเผยใน Client-side</div>
+          <div>• <strong>ระบบคลังคีย์ (API Key Rotation &amp; Dynamic Models):</strong> ดึงรายชื่อโมเดลล่าสุดที่ API Key รองรับจริงผ่าน <code>syncGeminiModelsAdmin()</code> (<code>GET /v1beta/models</code>) จัดอันดับรุ่นเสถียรเหนือ <code>-preview</code> พร้อมระบบวิเคราะห์สุขภาพโมเดล <code>evaluateGeminiHealth_()</code> (เตือนซิงก์เกิน 30 วัน / รุ่น preview / โมเดลหาย / 503 ถี่) และ Trigger ตรวจรายเดือน <code>runMonthlyGeminiHealthTrigger()</code> ส่ง <code>addNotification()</code> แจ้ง Admin ตั้งค่าลำดับโมเดล, RPD Limit, Tier Label และโหมดข้าม 429 ใน <code>GEMINI_RUNTIME_CONFIG</code> (<code>Script Properties</code>) ผ่าน <code>saveGeminiSettingsAdmin()</code> สลับโมเดลและคีย์อัตโนมัติผ่าน <code>callGeminiJson_()</code> บังคับ Structured Output (<code>responseSchema</code>) พร้อมแยกคำสั่งระบบ (<code>systemInstruction</code>)</div>
+          <div>• <strong>ความปลอดภัย:</strong> เก็บคีย์ใน <code>Script Properties</code> (ไม่เก็บ Plaintext ในชีต, Auto-migrate จาก <code>SystemConfig</code>) ส่งคีย์ผ่าน Header <code>x-goog-api-key</code> ซ่อนคีย์ใน Log (Masking: <code>AIzaSy...****</code>) ตรวจชนิด/ขนาดไฟล์ก่อน OCR และลบไฟล์ชั่วคราวบน Drive เสมอ ฟังก์ชันภายในลงท้ายด้วย <code>_</code> ไม่เปิดให้ Client เรียก</div>
         </div>
-        <div class="data-pill mt-3">importProjectFromBlob() ➔ Gemini REST API</div>
+        <div class="data-pill mt-3">importProjectFromBlob() ➔ callGeminiJson_() ➔ Gemini REST API</div>
       </div>
 
       <!-- 5. Time-Driven Triggers -->
