@@ -762,10 +762,10 @@
           <span class="node-sub">คำนวณ Dual-Layer (เงินรับจริง New GFMIS vs แผนทั้งปี), S-Curve และดัชนี KPI ข้ามกลุ่มงาน</span>
         </div>
 
-        <div class="node-card card-policy" data-tip="จัดสรรงบประมาณประจำปี, โอนย้ายงบข้ามโครงการ และประวัติ Transaction Ledger">
-          <div class="node-header"><span>🧮</span> <span>จัดสรรและโยกงบประมาณ</span></div>
+        <div class="node-card card-policy" data-tip="จัดสรรงบประมาณประจำปี, โอนย้ายงบข้ามโครงการ, ประวัติ Transaction Ledger และจัดการเรท ExpenseMaster">
+          <div class="node-header"><span>🧮</span> <span>จัดสรร/โยกงบ &amp; ExpenseMaster</span></div>
           <span class="node-file">Backend_Finance.js</span>
-          <span class="node-sub">จัดการงบโครงการ, ยอดจัดสรร, บันทึกการโอนเงิน (Ledger), ซิงก์ SSOT และสรุปยอดรวมเทียบ New GFMIS ใน Tab 2</span>
+          <span class="node-sub">จัดการงบโครงการ, โอนงบ, ซิงก์ TransactionLedger (SSOT), ตั้งค่าเรท/ตัวคูณ ExpenseMaster (การเงินและบัญชี/Admin) และ CSV Import/Export</span>
         </div>
 
         <div class="node-card card-policy" style="border-left: 3px solid #a855f7;" data-tip="เสนอโครงการ, แผนงาน Gantt Chart พร้อม Google Gemini AI ดึงข้อมูลจากไฟล์ข้อเสนอโครงการอัตโนมัติ">
@@ -943,10 +943,10 @@
           <span class="node-sub">ข้อมูลโครงการ/Gantt แผนงาน</span>
         </div>
 
-        <div class="node-card card-db" data-tip="ชีต Budgets, Budget_Transfer_Batches, TransactionLedger & ExpenseMaster">
+        <div class="node-card card-db" data-tip="ชีต Budgets, Budget_Transfer_Batches, TransactionLedger & ExpenseMaster (A–K)">
           <div class="node-header"><span>💰</span> งบประมาณ &amp; บัญชี</div>
-          <span class="node-file">Budgets, Ledger</span>
-          <span class="node-sub">ยอดจัดสรร, ประวัติโอน &amp; หมวดจ่าย</span>
+          <span class="node-file">Budgets, Ledger, ExpenseMaster</span>
+          <span class="node-sub">ยอดจัดสรร, ประวัติโอน, หมวดจ่าย &amp; ตัวคูณแผนกิจกรรม</span>
         </div>
 
         <div class="node-card card-db" data-tip="ชีต Reports & Reports_Archive: ผลการดำเนินงานรายไตรมาส ปัญหาอุปสรรค และรูปกิจกรรม">
@@ -1716,6 +1716,66 @@
             แจ้งเตือนความผิดปกติอย่างคุ้มค่าโควต้า: ทำงานอัตโนมัติผ่าน Time-driven Trigger (setupNightlyBudgetAuditTrigger ทุกวัน เวลา 06:00 - 07:00 น.) ไม่ส่งหากระบบปกติ (0 Quota) และยิง LINE Flex Alert ตรงถึง Admin และการเงินทันทีเมื่อพบความคลาดเคลื่อน
           </div>
         </div>
+      </div>
+    </div>
+
+    <!-- 1.2.1 จัดการบัญชีรายการค่าใช้จ่ายและตัวคูณแผนกิจกรรม (ExpenseMaster Manager) -->
+    <div class="workflow-card">
+      <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">⚙️</span>
+          <h3 class="text-base font-bold" style="color: var(--card-title-policy);">
+            1.2.1 ระบบจัดการบัญชีรายการค่าใช้จ่ายและตัวคูณแผนกิจกรรม (ExpenseMaster Manager — v2.24.0)
+          </h3>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="actor-tag bg-amber-500/15 text-amber-700 dark:text-amber-300">การเงินและบัญชี (Finance) / Admin</span>
+          <span class="actor-tag bg-sky-500/15 text-sky-600 dark:text-sky-300">Backend_Finance.js</span>
+          <span class="data-pill">ชีต: ExpenseMaster (A–K), ActivityPlans</span>
+        </div>
+      </div>
+
+      <div class="flowchart-container">
+        <svg viewBox="0 0 1150 220" width="100%" xmlns="http://www.w3.org/2000/svg" style="height: auto; font-family: 'Prompt', sans-serif;">
+          <rect x="20" y="65" width="190" height="80" rx="10" fill="var(--svg-node-bg)" stroke="#0284c7" stroke-width="1.8" />
+          <text x="115" y="92" fill="var(--svg-text)" font-size="11" font-weight="700" text-anchor="middle">1. หน้าตั้งค่า Web App</text>
+          <text x="115" y="109" fill="var(--svg-text-muted)" font-size="9" text-anchor="middle">วางแผนกิจกรรม ➔ แท็บ 2</text>
+          <text x="115" y="123" fill="var(--svg-text-muted)" font-size="9" text-anchor="middle">เพิ่ม/แก้ไข/คัดลอก/ปิดใช้งาน</text>
+          <text x="115" y="137" fill="#0284c7" font-size="8.8" font-weight="700" text-anchor="middle">หรือ Import / Export CSV</text>
+
+          <line x1="210" y1="105" x2="265" y2="105" stroke="#0284c7" stroke-width="2" marker-end="url(#arr-p)" />
+
+          <polygon points="365,45 465,105 365,165 265,105" fill="var(--svg-node-bg)" stroke="#9333ea" stroke-width="2" />
+          <text x="365" y="99" fill="var(--svg-text)" font-size="10.2" font-weight="700" text-anchor="middle">Zero-Trust RBAC</text>
+          <text x="365" y="114" fill="var(--svg-text-muted)" font-size="8.8" text-anchor="middle">Finance หรือ Admin?</text>
+
+          <line x1="365" y1="165" x2="365" y2="195" stroke="#dc2626" stroke-width="1.8" />
+          <text x="365" y="210" fill="#dc2626" font-size="9.5" font-weight="700" text-anchor="middle">ไม่ใช่ ➔ ปฏิเสธสิทธิ์ทันที</text>
+
+          <line x1="465" y1="105" x2="525" y2="105" stroke="#059669" stroke-width="2" marker-end="url(#arr-p)" />
+          <text x="495" y="96" fill="#059669" font-size="9" font-weight="700" text-anchor="middle">ผ่าน</text>
+
+          <rect x="525" y="65" width="215" height="80" rx="10" fill="var(--svg-node-bg)" stroke="#059669" stroke-width="1.8" />
+          <text x="632" y="92" fill="var(--svg-text)" font-size="11" font-weight="700" text-anchor="middle">2. ตรวจสอบ &amp; LockService</text>
+          <text x="632" y="109" fill="var(--svg-text-muted)" font-size="9" text-anchor="middle">กันซ้ำ (ประเภท+หมวด+ชื่อ)</text>
+          <text x="632" y="123" fill="var(--svg-text-muted)" font-size="9" text-anchor="middle">Auto-ID (EXP-XXXX) &amp; A–K Schema</text>
+          <text x="632" y="137" fill="#059669" font-size="8.8" font-weight="700" text-anchor="middle">Audit Log (ProjectLogs)</text>
+
+          <line x1="740" y1="105" x2="795" y2="105" stroke="#059669" stroke-width="2" marker-end="url(#arr-p)" />
+
+          <rect x="795" y="65" width="160" height="80" rx="10" fill="var(--svg-node-bg)" stroke="#d97706" stroke-width="1.8" />
+          <text x="875" y="94" fill="var(--svg-text)" font-size="11" font-weight="700" text-anchor="middle">3. ชีต ExpenseMaster</text>
+          <text x="875" y="111" fill="var(--svg-text-muted)" font-size="9" text-anchor="middle">A–E เดิม + F–K ใหม่</text>
+          <text x="875" y="125" fill="#d97706" font-size="8.8" font-weight="700" text-anchor="middle">ล้างแคช SmesCache master</text>
+
+          <line x1="955" y1="105" x2="995" y2="105" stroke="#0284c7" stroke-width="2" marker-end="url(#arr-p)" />
+
+          <rect x="995" y="65" width="140" height="80" rx="10" fill="var(--svg-node-bg)" stroke="#0284c7" stroke-width="1.8" />
+          <text x="1065" y="93" fill="var(--svg-text)" font-size="10.5" font-weight="700" text-anchor="middle">4. วางแผนกิจกรรม</text>
+          <text x="1065" y="110" fill="var(--svg-text-muted)" font-size="8.8" text-anchor="middle">โหลดเฉพาะ Active</text>
+          <text x="1065" y="124" fill="var(--svg-text-muted)" font-size="8.8" text-anchor="middle">คุมเพดาน + ระเบียบ</text>
+          <text x="1065" y="138" fill="#0284c7" font-size="8.6" font-weight="700" text-anchor="middle">รองรับแผนเก่าที่ปิดแล้ว</text>
+        </svg>
       </div>
     </div>
 
