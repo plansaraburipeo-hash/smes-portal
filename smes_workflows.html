@@ -630,7 +630,7 @@
             <span class="p-1 rounded bg-emerald-500/20">4️⃣</span> วงจรสื่อสารและแจ้งเตือนอัจฉริยะ (LINE)
           </div>
           <div class="text-[11px] leading-relaxed" style="color: var(--text-muted);">
-            <strong>กระบวนการ:</strong> ผู้ใช้ส่ง <code>ผูกบัญชี:username</code> ผ่าน LINE OA ➔ Webhook บันทึก LINE UID ➔ เมื่อมีเหตุการณ์สำคัญ (อนุมัติโครงการ, โอนงบ, ลงนัดหมาย) ยิง Flex Card แจ้งเตือน Real-time ➔ ทริกเกอร์อัตโนมัติ 06:00–07:00 น. ส่ง Daily Digest รายวันสู่มือถือพร้อมบันทึก DebugLog
+            <strong>กระบวนการ:</strong> ผู้ใช้ล็อกอิน S-MES สร้างรหัส OTP 6 หลัก (10 นาที/ใช้ครั้งเดียว) แล้วส่ง <code>ผูกบัญชี:OTP</code> ผ่าน LINE OA (ผู้ที่ผูกไว้เดิมใช้งานต่อได้ทันที) ➔ Webhook ตรวจ Anti-overwrite &amp; Anti-duplicate + Optional <code>?wh=</code> Secret บันทึก LINE UID ➔ เมื่อมีเหตุการณ์สำคัญ (อนุมัติโครงการ, โอนงบ, ลงนัดหมาย) ยิง Flex Card แจ้งเตือน Real-time ➔ ทริกเกอร์อัตโนมัติ 06:00–07:00 น. ส่ง Daily Digest รายวันสู่มือถือพร้อมบันทึก DebugLog
           </div>
           <div class="data-pill mt-auto">Backend_Line ➔ LINE Messaging API</div>
         </div>
@@ -772,7 +772,7 @@
         </div>
         <div class="text-xs space-y-1.5" style="color: var(--text-muted);">
           <div>• <strong>วัตถุประสงค์:</strong> สื่อสารสองทาง (Two-Way Communication) แจ้งเตือนเรียลไทม์ และสรุปงานประจำวัน</div>
-          <div>• <strong>Webhook Endpoint:</strong> รับข้อความผ่าน <code>doPost(e)</code> ใน <code>รหัส.js</code> ดักจับคำสั่ง <code>ผูกบัญชี:username</code> บันทึก LineUserId ลงชีต Users</div>
+          <div>• <strong>Webhook Endpoint:</strong> รับข้อความผ่าน <code>doPost(e)</code> ใน <code>รหัส.js</code> (รองรับตรวจ <code>?wh=</code> แบบ optional ด้วย <code>LINE_WEBHOOK_SECRET_TOKEN</code>) ดักจับคำสั่ง <code>ผูกบัญชี:OTP</code> (6 หลัก อายุ 10 นาที, Rate Limit 5 ครั้ง/10 นาที, Anti-overwrite &amp; Anti-duplicate) บันทึก LineUserId ลงชีต Users — ผู้ใช้ที่ผูกไว้เดิมไม่ถูกยกเลิก</div>
           <div>• <strong>Push Notification:</strong> ยิงการ์ด Flex Message เข้ามือถือผู้เกี่ยวข้องทันทีเมื่อโครงการอนุมัติ, โอนงบ, หรือมีนัดหมายใหม่</div>
           <div>• <strong>ระบบ Quick Reply:</strong> ผู้ใช้พิมพ์เรียกดู "วาระงานวันนี้", "โครงการของฉัน" หรือ "เมนูหลัก" ผ่านแชตบอทได้ทันที</div>
           <div>• <strong>ความปลอดภัย (Secret Storage):</strong> เก็บ <code>LINE_CHANNEL_SECRET</code> และ <code>LINE_ACCESS_TOKEN</code> ใน <code>Script Properties</code> (Auto-migrate จากชีต <code>SystemConfig</code> แล้วแทนค่าในชีตด้วย <code>[STORED_IN_SCRIPT_PROPERTIES]</code>) และส่งเฉพาะค่า Masked ให้หน้า Admin Config</div>
@@ -1048,7 +1048,7 @@
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-3 text-xs">
         <div class="p-3 rounded-xl border border-amber-500/30 bg-amber-500/10">
-          <div class="font-bold text-amber-700 dark:text-amber-300 mb-1">🔐 5 New Zero-Trust RPCs (รวม 161)</div>
+          <div class="font-bold text-amber-700 dark:text-amber-300 mb-1">🔐 5 New Zero-Trust RPCs (ณ รอบ ExpenseMaster รวม 161; ปัจจุบันรวม 163 หลังเพิ่ม LINE OTP RPCs)</div>
           <div class="text-slate-600 dark:text-slate-300">getExpenseMasterAdmin, saveExpenseMasterItem, toggleExpenseMasterStatus, deleteExpenseMasterItem, importExpenseMasterBatch</div>
         </div>
         <div class="p-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10">
@@ -1586,7 +1586,7 @@
           </defs>
           <rect x="20" y="70" width="180" height="70" rx="10" fill="var(--svg-node-bg)" stroke="#06c755" stroke-width="1.8" />
           <text x="110" y="95" fill="var(--svg-text)" font-size="11" font-weight="700" text-anchor="middle">1. ผู้ใช้พิมพ์ใน LINE OA</text>
-          <text x="110" y="112" fill="var(--svg-text-muted)" font-size="9" text-anchor="middle">พิมพ์ "ผูกบัญชี:username"</text>
+          <text x="110" y="112" fill="var(--svg-text-muted)" font-size="9" text-anchor="middle">พิมพ์ "ผูกบัญชี:OTP 6 หลัก"</text>
           <text x="110" y="126" fill="var(--svg-text-muted)" font-size="9" text-anchor="middle">ส่งคำขอผ่าน Webhook</text>
 
           <line x1="200" y1="105" x2="260" y2="105" stroke="#06c755" stroke-width="2" marker-end="url(#arr-line)" />
