@@ -2166,7 +2166,7 @@ var APP_LOGO_B64 = "logo.png";
         <b>S-MES</b> ระบบบริหารจัดการและประเมินผลเชิงยุทธศาสตร์<br>
         สงวนลิขสิทธิ์ &copy; 2026 สำนักงานศึกษาธิการจังหวัดสระบุรี<br>
         ออกแบบและพัฒนาระบบโดย : กลุ่มนโยบายและแผน<br>
-        <small id="portal-version-tag-login" style="color:#94a3b8; font-size:11px;">v2.24.4 (Build 103)</small>
+        <small id="portal-version-tag-login" style="color:#94a3b8; font-size:11px;">v2.25.0 (Build 104)</small>
       </div>
     </div>
     
@@ -7052,7 +7052,7 @@ var APP_LOGO_B64 = "logo.png";
           <b>S-MES</b> ระบบบริหารจัดการและประเมินผลเชิงยุทธศาสตร์<br>
           สงวนลิขสิทธิ์ &copy; 2026 สำนักงานศึกษาธิการจังหวัดสระบุรี<br>
           <span style="font-size: 11px; color: #94a3b8; display: inline-block; margin-top: 5px;">ออกแบบและพัฒนาระบบโดย : กลุ่มนโยบายและแผน</span><br>
-          <small id="portal-version-tag" style="color:#94a3b8; font-size:11px;">v2.24.4 (Build 103)</small>
+          <small id="portal-version-tag" style="color:#94a3b8; font-size:11px;">v2.25.0 (Build 104)</small>
         </div>
       </div>
       <button id="btn-back-to-top" onclick="scrollToTop()" style="display: none; position: fixed; bottom: 30px; right: 30px; z-index: 9999; border: none; outline: none; background-color: #f59e0b; color: white; cursor: pointer; padding: 15px; border-radius: 50%; font-size: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); transition: background-color 0.3s; width: 50px; height: 50px; align-items: center; justify-content: center;">
@@ -7826,7 +7826,8 @@ var APP_LOGO_B64 = "logo.png";
                                 'saveLedgerTransaction':           { timeout: 60000,  maxAttempts: 1, label: 'การบันทึกรายการในสมุดคุมเงิน' },
                                 'updateLedgerTransaction':         { timeout: 60000,  maxAttempts: 1, label: 'การแก้ไขรายการในสมุดคุมเงิน' },
                                 'deleteLedgerTransaction':         { timeout: 45000,  maxAttempts: 1, label: 'การลบรายการในสมุดคุมเงิน' },
-                                'getArchitectureHtml':             { timeout: 45000,  maxAttempts: 2, label: 'การโหลดแผนผังสถาปัตยกรรมระบบ' }
+                                'getArchitectureHtml':             { timeout: 45000,  maxAttempts: 2, label: 'การโหลดแผนผังสถาปัตยกรรมระบบ' },
+                                'getProtectedFile':                { timeout: 60000,  maxAttempts: 1, label: 'การเปิดเอกสารแนบผ่าน File Proxy' }
                             };
                             var profile = RPC_PROFILES[prop] || { timeout: 40000, maxAttempts: 3, label: 'การเชื่อมต่อ' };
                             var timeoutMs = profile.timeout;
@@ -11389,14 +11390,23 @@ function viewProjectDetails(projectId, scrollToId) {
           if(p.fileUrlsStr) { 
             try { 
                 var files = JSON.parse(p.fileUrlsStr); 
-                if(files.word && files.word.startsWith("http")) fileHtml += `<a href="${safeHttpUrl_(files.word)}" target="_blank" rel="noopener noreferrer" style="color:#2563eb; font-weight:bold; margin-right:15px; text-decoration:none;">📝 ไฟล์ Word</a>`; 
-                if(files.pdf && files.pdf.startsWith("http")) fileHtml += `<a href="${safeHttpUrl_(files.pdf)}" target="_blank" rel="noopener noreferrer" style="color:#dc2626; font-weight:bold; margin-right:15px; text-decoration:none;">📄 ไฟล์ PDF</a>`; 
+                var safePidAttr = String(p.id || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+                if(files.word && files.word.startsWith("http")) {
+                    var safeWordUrl = String(files.word).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+                    fileHtml += `<a href="#" onclick="return openProtectedFile('project', '${safePidAttr}', '${safeWordUrl}', 'ไฟล์ Word');" style="color:#2563eb; font-weight:bold; margin-right:15px; text-decoration:none;">📝 ดาวน์โหลดไฟล์ Word</a>`; 
+                }
+                if(files.pdf && files.pdf.startsWith("http")) {
+                    var safePdfUrl = String(files.pdf).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+                    fileHtml += `<a href="#" onclick="return openProtectedFile('project', '${safePidAttr}', '${safePdfUrl}', 'ไฟล์ PDF');" style="color:#dc2626; font-weight:bold; margin-right:15px; text-decoration:none;">📄 เปิดดูไฟล์ PDF</a>`; 
+                }
                 if(files.amendments && files.amendments.length > 0) {
                     var validAmendments = files.amendments.filter(function(am) { return am.url && am.url.startsWith("http"); });
                     if (validAmendments.length > 0) {
                         fileHtml += `<div style="margin-top:12px; padding-top:12px; border-top:1px dashed #cbd5e1;"><b style="color:#0ea5e9; font-size:13px;">📝 ประวัติเอกสารขอแก้ไขเพิ่มเติม:</b><ul style="margin-top:5px; margin-bottom:0; padding-left:20px; font-size:13px;">`;
                         validAmendments.forEach(function(am) { 
-                            fileHtml += `<li style="margin-bottom:4px;">${escapeHtml(am.title)} - <a href="${safeHttpUrl_(am.url)}" target="_blank" rel="noopener noreferrer" style="color:#0ea5e9; text-decoration:underline;">เปิดดูเอกสาร</a></li>`; 
+                            var safeAmUrl = String(am.url).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+                            var safeAmTitle = String(am.title || 'เอกสารแนบ').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+                            fileHtml += `<li style="margin-bottom:4px;">${escapeHtml(am.title)} - <a href="#" onclick="return openProtectedFile('project', '${safePidAttr}', '${safeAmUrl}', '${safeAmTitle}');" style="color:#0ea5e9; text-decoration:underline;">เปิดดูเอกสาร</a></li>`; 
                         });
                         fileHtml += `</ul></div>`;
                     }
@@ -12387,15 +12397,24 @@ function viewQuarterlyReport(projectId, arg2, arg3) {
             // จัดการไฟล์แนบ
             if(files.word || files.pdf || (files.amendments && files.amendments.length > 0) || (files.images && files.images.length > 0)) {
                var fHtml = "";
-               if(files.word) fHtml += `<a href="${safeHttpUrl_(files.word)}" target="_blank" rel="noopener noreferrer" style="margin-right:15px; color:#2563eb; font-weight:bold; text-decoration:none;">📝 ไฟล์ Word</a>`;
-               if(files.pdf) fHtml += `<a href="${safeHttpUrl_(files.pdf)}" target="_blank" rel="noopener noreferrer" style="margin-right:15px; color:#dc2626; font-weight:bold; text-decoration:none;">📄 ไฟล์ PDF</a>`;
+               var repRecId = String((r.projectId || '') + '::' + (r.quarter || '')).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+               if(files.word) {
+                  var safeRepWord = String(files.word).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+                  fHtml += `<a href="#" onclick="return openProtectedFile('report', '${repRecId}', '${safeRepWord}', 'ไฟล์รายงาน Word');" style="margin-right:15px; color:#2563eb; font-weight:bold; text-decoration:none;">📝 ดาวน์โหลดไฟล์ Word</a>`;
+               }
+               if(files.pdf) {
+                  var safeRepPdf = String(files.pdf).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+                  fHtml += `<a href="#" onclick="return openProtectedFile('report', '${repRecId}', '${safeRepPdf}', 'ไฟล์รายงาน PDF');" style="margin-right:15px; color:#dc2626; font-weight:bold; text-decoration:none;">📄 เปิดดูไฟล์ PDF</a>`;
+               }
                
                var attachments = files.amendments || files.images || [];
                if(attachments.length > 0) {
                   fHtml += `<div style="margin-top:10px;"><b>ภาพ/เอกสารแนบเพิ่มเติม:</b><div style="display:flex; gap:10px; margin-top:5px; flex-wrap:wrap;">`;
                   attachments.forEach(file => {
                      if(file.url) {
-                        fHtml += `<a href="${safeHttpUrl_(file.url)}" target="_blank" rel="noopener noreferrer" style="color:#0ea5e9; text-decoration:none; font-size:13px; display:inline-block; background:#f1f5f9; padding:4px 8px; border-radius:4px; border:1px solid #cbd5e1;">📎 ${escapeHtml(file.title || 'เอกสารแนบ')}</a>`;
+                        var safeRepAttUrl = String(file.url).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+                        var safeRepAttTitle = String(file.title || 'เอกสารแนบ').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+                        fHtml += `<a href="#" onclick="return openProtectedFile('report', '${repRecId}', '${safeRepAttUrl}', '${safeRepAttTitle}');" style="color:#0ea5e9; text-decoration:none; font-size:13px; display:inline-block; background:#f1f5f9; padding:4px 8px; border-radius:4px; border:1px solid #cbd5e1;">📎 ${escapeHtml(file.title || 'เอกสารแนบ')}</a>`;
                      }
                   });
                   fHtml += `</div></div>`;
@@ -12454,7 +12473,7 @@ function viewQuarterlyReport(projectId, arg2, arg3) {
 
             // ปุ่มลอยย้อนกลับ (คงเอาไว้ตามความต้องการ)
             var floatingBackBtn = `
-              <button onclick="goBackToPrevious()" style="position: fixed; bottom: 100px; right: 30px; background-color: #334155; color: white; padding: 12px 24px; border: none; border-radius: 50px; font-size: 15px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.3); z-index: 9999; display: flex; align-items: center; gap: 8px; width: fit-content; transition: all 0.2s ease-in-out;" onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 6px 15px rgba(0,0,0,0.4)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 12px rgba(0,0,0,0.3)';">
+              <button id="report-floating-back-btn" onclick="goBackToPrevious()" style="position: fixed; bottom: 100px; right: 30px; background-color: #334155; color: white; padding: 12px 24px; border: none; border-radius: 50px; font-size: 15px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.3); z-index: 9999; display: flex; align-items: center; gap: 8px; width: fit-content; transition: all 0.2s ease-in-out;" onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 6px 15px rgba(0,0,0,0.4)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 12px rgba(0,0,0,0.3)';">
                   ⬅️ ย้อนกลับ
               </button>
             `;
@@ -14430,6 +14449,284 @@ function openArchBlob_(docType) {
 function openArchNewTab(e) {
   if (e && e.preventDefault) e.preventDefault();
   openArchBlob_('arch');
+  return false;
+}
+
+var _protectedFilePreviewState = { blobUrl: '', fileName: '', mimeType: '' };
+var _protectedFilePreviewRenderId = 0;
+var _pdfJsLoadPromise = null;
+
+function ensurePdfJsLoaded_() {
+  if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+  if (_pdfJsLoadPromise) return _pdfJsLoadPromise;
+  var cdnBase = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+  _pdfJsLoadPromise = new Promise(function(resolve, reject) {
+    var script = document.createElement('script');
+    script.src = cdnBase + 'pdf.min.js';
+    script.async = true;
+    script.onload = function() {
+      if (window.pdfjsLib) {
+        try {
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc = cdnBase + 'pdf.worker.min.js';
+        } catch (ignore) {}
+        resolve(window.pdfjsLib);
+      } else {
+        _pdfJsLoadPromise = null;
+        reject(new Error('ไม่พบ pdfjsLib หลังโหลดสคริปต์'));
+      }
+    };
+    script.onerror = function() {
+      _pdfJsLoadPromise = null;
+      reject(new Error('ไม่สามารถโหลดตัวแสดงผล PDF (PDF.js) ได้'));
+    };
+    document.head.appendChild(script);
+  });
+  return _pdfJsLoadPromise;
+}
+
+function formatPreviewFileSize_(sizeBytes) {
+  if (!sizeBytes) return '';
+  return sizeBytes >= 1048576
+    ? (sizeBytes / 1048576).toFixed(2) + ' MB'
+    : (sizeBytes / 1024).toFixed(1) + ' KB';
+}
+
+function renderPdfPreviewWithPdfJs_(bytes, body, metaEl, baseMetaText, renderId) {
+  body.innerHTML = '<div style="color:#e2e8f0; font-size:14px; padding:48px 16px; text-align:center;">กำลังเตรียมหน้าเอกสาร PDF...</div>';
+  ensurePdfJsLoaded_()
+    .then(function(pdfjsLib) {
+      if (renderId !== _protectedFilePreviewRenderId) return null;
+      return pdfjsLib.getDocument({ data: bytes.slice(0), isEvalSupported: false }).promise;
+    })
+    .then(function(pdfDoc) {
+      if (!pdfDoc || renderId !== _protectedFilePreviewRenderId) return;
+      var numPages = pdfDoc.numPages || 0;
+      if (metaEl) metaEl.textContent = baseMetaText + (numPages ? ' • ' + numPages + ' หน้า' : '');
+      body.innerHTML = '';
+
+      var maxDisplayWidth = Math.max(320, Math.min(960, (body.clientWidth || 960) - 48));
+      var dpr = Math.min(2, window.devicePixelRatio || 1.5);
+
+      var renderNextPage = function(pageNum) {
+        if (renderId !== _protectedFilePreviewRenderId || pageNum > numPages) return;
+        pdfDoc.getPage(pageNum).then(function(page) {
+          if (renderId !== _protectedFilePreviewRenderId) return;
+          var baseViewport = page.getViewport({ scale: 1 });
+          var fitScale = maxDisplayWidth / (baseViewport.width || 1);
+          var renderViewport = page.getViewport({ scale: fitScale * dpr });
+
+          var wrap = document.createElement('div');
+          wrap.className = 'pfp-pdf-page-wrap';
+          wrap.style.cssText = 'display:flex; flex-direction:column; align-items:center; gap:6px; width:100%; max-width:' + Math.round(maxDisplayWidth) + 'px; flex-shrink:0;';
+
+          var label = document.createElement('div');
+          label.textContent = 'หน้า ' + pageNum + ' / ' + numPages;
+          label.style.cssText = 'font-size:11.5px; color:#cbd5e1; background:rgba(15,23,42,0.75); padding:2px 10px; border-radius:999px;';
+
+          var canvas = document.createElement('canvas');
+          canvas.width = Math.ceil(renderViewport.width);
+          canvas.height = Math.ceil(renderViewport.height);
+          canvas.style.cssText = 'width:100%; height:auto; background:#ffffff; border-radius:4px; box-shadow:0 10px 25px rgba(0,0,0,0.35); display:block;';
+
+          wrap.appendChild(label);
+          wrap.appendChild(canvas);
+          body.appendChild(wrap);
+
+          var ctx = canvas.getContext('2d');
+          page.render({ canvasContext: ctx, viewport: renderViewport }).promise
+            .then(function() { renderNextPage(pageNum + 1); })
+            .catch(function() { renderNextPage(pageNum + 1); });
+        }).catch(function() {
+          renderNextPage(pageNum + 1);
+        });
+      };
+
+      renderNextPage(1);
+    })
+    .catch(function(err) {
+      if (renderId !== _protectedFilePreviewRenderId) return;
+      body.innerHTML =
+        '<div style="color:#f8fafc; background:rgba(15,23,42,0.85); border:1px solid #475569; border-radius:10px; padding:28px 24px; max-width:460px; margin:auto; text-align:center;">' +
+        '<div style="font-size:32px; margin-bottom:10px;">📄</div>' +
+        '<div style="font-size:15px; font-weight:700; margin-bottom:6px;">ไม่สามารถพรีวิว PDF ในหน้านี้ได้</div>' +
+        '<div style="font-size:13px; color:#cbd5e1; margin-bottom:16px;">' + (err && err.message ? err.message : 'เบราว์เซอร์จำกัดการแสดงผล') + ' — กรุณากดปุ่ม <b>ดาวน์โหลด</b> หรือ <b>เปิดแท็บใหม่</b> ด้านล่าง</div>' +
+        '</div>';
+    });
+}
+
+function openProtectedFilePreviewModal_(blobUrl, fileName, mimeType, sizeBytes, pdfBytes) {
+  var modal = document.getElementById('protected-file-preview-modal');
+  var body = document.getElementById('pfp-modal-body');
+  var titleEl = document.getElementById('pfp-modal-title');
+  var iconEl = document.getElementById('pfp-modal-icon');
+  var metaEl = document.getElementById('pfp-modal-meta');
+  if (!modal || !body) {
+    var aFallback = document.createElement('a');
+    aFallback.href = blobUrl;
+    aFallback.download = fileName || 'document';
+    document.body.appendChild(aFallback);
+    aFallback.click();
+    aFallback.remove();
+    setTimeout(function() { URL.revokeObjectURL(blobUrl); }, 60000);
+    return;
+  }
+
+  _protectedFilePreviewRenderId += 1;
+  var currentRenderId = _protectedFilePreviewRenderId;
+
+  if (_protectedFilePreviewState.blobUrl && _protectedFilePreviewState.blobUrl !== blobUrl) {
+    try { URL.revokeObjectURL(_protectedFilePreviewState.blobUrl); } catch (ignore) {}
+  }
+  _protectedFilePreviewState = { blobUrl: blobUrl, fileName: fileName || 'document', mimeType: mimeType || '' };
+
+  if (titleEl) titleEl.textContent = fileName || 'พรีวิวเอกสาร';
+  var isImg = String(mimeType || '').indexOf('image/') === 0;
+  if (iconEl) iconEl.textContent = isImg ? '🖼️' : '📄';
+  var kbText = formatPreviewFileSize_(sizeBytes);
+  var baseMetaText = 'เปิดผ่าน Authenticated File Proxy' + (kbText ? ' • ' + kbText : '');
+  if (metaEl) metaEl.textContent = baseMetaText;
+
+  body.innerHTML = '';
+  body.scrollTop = 0;
+  var floatBack1 = document.getElementById('global-floating-back-btn');
+  var floatBack2 = document.getElementById('report-floating-back-btn');
+  if (floatBack1) floatBack1.style.visibility = 'hidden';
+  if (floatBack2) floatBack2.style.visibility = 'hidden';
+  modal.classList.remove('hidden');
+  modal.style.display = 'flex';
+
+  if (isImg) {
+    var img = document.createElement('img');
+    img.src = blobUrl;
+    img.alt = fileName || 'preview';
+    img.style.cssText = 'max-width: 100%; max-height: 100%; object-fit: contain; margin: auto; border-radius: 4px; box-shadow: 0 10px 25px rgba(0,0,0,0.35);';
+    body.appendChild(img);
+  } else if (pdfBytes && pdfBytes.length) {
+    renderPdfPreviewWithPdfJs_(pdfBytes, body, metaEl, baseMetaText, currentRenderId);
+  } else {
+    var iframe = document.createElement('iframe');
+    iframe.src = blobUrl;
+    iframe.title = fileName || 'PDF Preview';
+    iframe.style.cssText = 'width: 100%; height: 100%; border: none; background: #ffffff;';
+    body.appendChild(iframe);
+  }
+}
+
+function closeProtectedFilePreviewModal() {
+  _protectedFilePreviewRenderId += 1;
+  var modal = document.getElementById('protected-file-preview-modal');
+  var body = document.getElementById('pfp-modal-body');
+  if (body) body.innerHTML = '';
+  if (modal) {
+    modal.style.display = 'none';
+    modal.classList.add('hidden');
+  }
+  var floatBack1 = document.getElementById('global-floating-back-btn');
+  var floatBack2 = document.getElementById('report-floating-back-btn');
+  if (floatBack1) floatBack1.style.visibility = '';
+  if (floatBack2) floatBack2.style.visibility = '';
+  if (_protectedFilePreviewState.blobUrl) {
+    var oldUrl = _protectedFilePreviewState.blobUrl;
+    _protectedFilePreviewState = { blobUrl: '', fileName: '', mimeType: '' };
+    setTimeout(function() { try { URL.revokeObjectURL(oldUrl); } catch (ignore) {} }, 1000);
+  }
+}
+
+function downloadActiveProtectedFile() {
+  if (!_protectedFilePreviewState.blobUrl) return;
+  var a = document.createElement('a');
+  a.href = _protectedFilePreviewState.blobUrl;
+  a.download = _protectedFilePreviewState.fileName || 'document';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+
+function openActiveProtectedFileNewTab() {
+  if (!_protectedFilePreviewState.blobUrl) return;
+  var opened = window.open(_protectedFilePreviewState.blobUrl, '_blank');
+  if (!opened) {
+    Swal.fire({ toast: true, position: 'top-end', icon: 'info', title: 'เบราว์เซอร์บล็อกแท็บใหม่ กรุณากดดาวน์โหลดแทน', showConfirmButton: false, timer: 3000 });
+  }
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    var pfpModal = document.getElementById('protected-file-preview-modal');
+    if (pfpModal && pfpModal.style.display === 'flex') {
+      closeProtectedFilePreviewModal();
+    }
+  }
+});
+
+function openProtectedFile(module, recordId, fileUrl, displayName) {
+  var token = sessionStorage.getItem('eMENSCR_Token');
+  if (!token) {
+    Swal.fire('แจ้งเตือน', 'กรุณาเข้าสู่ระบบใหม่ก่อนเปิดไฟล์', 'warning');
+    return false;
+  }
+  var m = String(fileUrl || '').match(/\/(?:file|document|spreadsheets|presentation)\/d\/([-\w]{20,})/) ||
+          String(fileUrl || '').match(/[?&]id=([-\w]{20,})/) ||
+          String(fileUrl || '').match(/[-\w]{25,}/);
+  var fileId = m ? (m[1] || m[0]) : '';
+  if (!fileId) {
+    Swal.fire('ไม่พบไฟล์', 'ไม่สามารถอ่านรหัสไฟล์จากลิงก์นี้ได้', 'warning');
+    return false;
+  }
+
+  showLoading('กำลังเปิดไฟล์ผ่าน File Proxy...\n' + (displayName || ''));
+  google.script.run
+    .withSuccessHandler(function(res) {
+      hideLoading();
+      if (!res || !res.success || !res.base64) {
+        if (res && (res.tooLarge || res.isGoogleNative) && fileUrl && /^https?:\/\//i.test(fileUrl)) {
+          Swal.fire({
+            icon: 'info',
+            title: 'ไม่สามารถส่งผ่าน Proxy ได้',
+            text: res.message || 'ไฟล์ไม่รองรับการเปิดผ่าน Proxy',
+            showCancelButton: true,
+            confirmButtonText: 'เปิดลิงก์ต้นทางแทน',
+            cancelButtonText: 'ปิด'
+          }).then(function(ans) {
+            if (ans.isConfirmed) window.open(fileUrl, '_blank', 'noopener,noreferrer');
+          });
+        } else {
+          Swal.fire('เปิดไฟล์ไม่สำเร็จ', (res && res.message) ? res.message : 'ไม่สามารถเปิดไฟล์นี้ได้', 'error');
+        }
+        return;
+      }
+
+      try {
+        var binary = atob(res.base64);
+        var len = binary.length;
+        var bytes = new Uint8Array(len);
+        for (var i = 0; i < len; i++) bytes[i] = binary.charCodeAt(i);
+        var mime = res.mimeType || 'application/octet-stream';
+        var blob = new Blob([bytes], { type: mime });
+        var blobUrl = URL.createObjectURL(blob);
+        var fName = res.name || displayName || 'document';
+
+        if (mime === 'application/pdf' || mime.indexOf('image/') === 0) {
+          openProtectedFilePreviewModal_(blobUrl, fName, mime, res.size || len, mime === 'application/pdf' ? bytes : null);
+        } else {
+          var a = document.createElement('a');
+          a.href = blobUrl;
+          a.download = fName;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'ดาวน์โหลด ' + fName + ' แล้ว', showConfirmButton: false, timer: 2500 });
+          setTimeout(function() { URL.revokeObjectURL(blobUrl); }, 60000);
+        }
+      } catch (e) {
+        Swal.fire('เปิดไฟล์ไม่สำเร็จ', e.message || 'ไม่สามารถแปลงข้อมูลไฟล์ได้', 'error');
+      }
+    })
+    .withFailureHandler(function(err) {
+      hideLoading();
+      Swal.fire('เกิดข้อผิดพลาด', (err && err.message) ? err.message : 'ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้', 'error');
+    })
+    .getProtectedFile(token, module, recordId, fileId);
   return false;
 }
 
@@ -20927,8 +21224,12 @@ function renderPdevHistory() {
         // 🌟 [สร้างปุ่มดูหลักฐาน] ดึงไฟล์จาก Google Drive มาแสดงผลเป็นปุ่มกด
         var fileLinksHtml = '';
         if (r.fileUrls && r.fileUrls.length > 0) {
+            var safePdevRecId = String(r.recordId || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
             fileLinksHtml = '<div style="margin-top:8px;">' + r.fileUrls.map(function(f) {
-                return '<a href="' + safeHttpUrl_(f.url) + '" target="_blank" rel="noopener noreferrer" style="background:#10b981;color:white;padding:4px 8px;border-radius:4px;text-decoration:none;font-size:11px;font-weight:bold;display:inline-block;margin-right:4px;box-shadow:0 1px 2px rgba(0,0,0,0.1);transition:0.2s;">👁️ ดูหลักฐาน</a>';
+                var rawUrl = (typeof f === 'string') ? f : (f && f.url ? f.url : '');
+                var safePdevUrl = String(rawUrl).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+                var safePdevName = String((f && f.name) ? f.name : 'หลักฐานการอบรม').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+                return '<a href="#" onclick="return openProtectedFile(\'pdev\', \'' + safePdevRecId + '\', \'' + safePdevUrl + '\', \'' + safePdevName + '\');" style="background:#10b981;color:white;padding:4px 8px;border-radius:4px;text-decoration:none;font-size:11px;font-weight:bold;display:inline-block;margin-right:4px;box-shadow:0 1px 2px rgba(0,0,0,0.1);transition:0.2s;">👁️ ดูหลักฐาน</a>';
             }).join('') + '</div>';
         }
 
@@ -22202,8 +22503,12 @@ function openPdevStaffDetail(username, fullName) {
             // 🌟 สร้างปุ่มกดลิงก์หลักฐานแนบเกียรติบัตร
             var fileBtn = '<span style="color:#cbd5e1;">-</span>';
             if (r.fileUrls && r.fileUrls.length > 0) {
+                var safePdevSumId = String(r.recordId || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
                 fileBtn = r.fileUrls.map(function(f) {
-                    return '<a href="' + safeHttpUrl_(f.url) + '" target="_blank" rel="noopener noreferrer" style="background:#10b981;color:white;padding:4px 10px;border-radius:4px;text-decoration:none;font-size:11px;font-weight:bold;display:inline-block;margin:2px;box-shadow:0 1px 2px rgba(0,0,0,0.1);transition:0.2s;">👁️ เปิดดูหลักฐาน</a>';
+                    var rawUrl = (typeof f === 'string') ? f : (f && f.url ? f.url : '');
+                    var safePdevUrl = String(rawUrl).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+                    var safePdevName = String((f && f.name) ? f.name : 'หลักฐานการอบรม').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+                    return '<a href="#" onclick="return openProtectedFile(\'pdev\', \'' + safePdevSumId + '\', \'' + safePdevUrl + '\', \'' + safePdevName + '\');" style="background:#10b981;color:white;padding:4px 10px;border-radius:4px;text-decoration:none;font-size:11px;font-weight:bold;display:inline-block;margin:2px;box-shadow:0 1px 2px rgba(0,0,0,0.1);transition:0.2s;">👁️ เปิดดูหลักฐาน</a>';
                 }).join('');
             }
 
@@ -27835,6 +28140,15 @@ function openKmArticleReader(articleId, isPublicMode) {
     if (atts.length > 0) {
         attEl.innerHTML = '<div style="font-weight:700; font-size:13px; color:#0f172a; margin-bottom:8px;">📎 เอกสารและลิงก์ประกอบ (' + atts.length + ')</div>'
             + atts.map(function(f) {
+                var isDriveFile = !isPublicMode && String(f.fileType || '').toUpperCase() !== 'EXTERNAL_URL' && /https?:\/\/(?:drive|docs)\.google\.com\//i.test(String(f.fileUrl || ''));
+                if (isDriveFile) {
+                    var safeKmAid = String(art.articleId || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+                    var safeKmUrl = String(f.fileUrl || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+                    var safeKmName = String(f.fileName || 'เอกสาร KM').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+                    return '<a href="#" onclick="onKmAttachmentClick(\'' + kmEsc_(f.attachmentId) + '\', false); return openProtectedFile(\'km\', \'' + safeKmAid + '\', \'' + safeKmUrl + '\', \'' + safeKmName + '\');" style="display:flex; align-items:center; justify-content:space-between; padding:9px 12px; margin-bottom:6px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; color:#0f172a; text-decoration:none; font-size:13px;">'
+                        + '<span>📄 <b>' + kmEsc_(f.fileName) + '</b> <small style="color:#64748b;">(' + kmEsc_(f.fileType) + ' • โหลด ' + (f.downloadCount || 0) + ' ครั้ง)</small></span>'
+                        + '<span style="color:#0284c7; font-weight:700;">เปิดดู</span></a>';
+                }
                 return '<a href="' + kmEsc_(f.fileUrl) + '" target="_blank" rel="noopener noreferrer" onclick="onKmAttachmentClick(\'' + kmEsc_(f.attachmentId) + '\', ' + (isPublicMode ? 'true' : 'false') + ')" style="display:flex; align-items:center; justify-content:space-between; padding:9px 12px; margin-bottom:6px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; color:#0f172a; text-decoration:none; font-size:13px;">'
                     + '<span>📄 <b>' + kmEsc_(f.fileName) + '</b> <small style="color:#64748b;">(' + kmEsc_(f.fileType) + ' • โหลด ' + (f.downloadCount || 0) + ' ครั้ง)</small></span>'
                     + '<span style="color:#0284c7; font-weight:700;">เปิดดู ↗</span></a>';
@@ -29347,6 +29661,31 @@ document.querySelectorAll(".auto-logo-img").forEach(e => e.src = APP_LOGO_B64);
     </div>
   </div>
 
+<!-- ========================================== -->
+<!-- 📄 Protected File In-Page Preview Modal -->
+<!-- ========================================== -->
+<div id="protected-file-preview-modal" class="hidden" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(4px); z-index: 10050; display: none; justify-content: center; align-items: center; padding: 16px; box-sizing: border-box;" onclick="if(event.target === this) closeProtectedFilePreviewModal();">
+  <div style="background: white; width: 100%; max-width: 1080px; height: 90vh; max-height: 90vh; border-radius: 12px; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.35); display: flex; flex-direction: column;">
+    <div style="background: linear-gradient(135deg, #1e4a2d, #065f46); color: white; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-shrink: 0; position: relative; z-index: 2;">
+      <div style="min-width: 0; display: flex; align-items: center; gap: 8px;">
+        <span id="pfp-modal-icon" style="font-size: 18px;">📄</span>
+        <h3 id="pfp-modal-title" style="margin: 0; font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">พรีวิวเอกสาร</h3>
+      </div>
+      <button type="button" onclick="closeProtectedFilePreviewModal()" aria-label="ปิดพรีวิว" style="background: rgba(255,255,255,0.2); color: white; border: none; border-radius: 50%; width: 30px; height: 30px; cursor: pointer; font-size: 15px; font-weight: bold; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">✕</button>
+    </div>
+    <div id="pfp-modal-body" style="flex: 1 1 auto; min-height: 0; background: #1e293b; overflow-y: auto; overflow-x: auto; display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 16px; box-sizing: border-box; position: relative; z-index: 1;">
+      <!-- PDF.js canvases or Image populated dynamically -->
+    </div>
+    <div style="padding: 12px 20px; background: #f8fafc; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; flex-shrink: 0; position: relative; z-index: 2;">
+      <span id="pfp-modal-meta" style="font-size: 12px; color: #64748b;">เปิดผ่าน Authenticated File Proxy</span>
+      <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+        <button type="button" onclick="openActiveProtectedFileNewTab()" style="background: white; color: #1e4a2d; border: 1px solid #1e4a2d; padding: 7px 14px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 13px;">↗ เปิดแท็บใหม่</button>
+        <button type="button" onclick="downloadActiveProtectedFile()" style="background: #1e4a2d; color: white; border: none; padding: 7px 14px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 13px;">⬇ ดาวน์โหลด</button>
+        <button type="button" onclick="closeProtectedFilePreviewModal()" style="background: #64748b; color: white; border: none; padding: 7px 14px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 13px;">ปิดหน้าต่าง</button>
+      </div>
+    </div>
+  </div>
+</div>
 <!-- ========================================== -->
 <!-- MODAL: FORMULA & BENCHMARKS CRITERIA -->
 <!-- ========================================== -->
