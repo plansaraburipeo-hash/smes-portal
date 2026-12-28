@@ -2166,7 +2166,7 @@ var APP_LOGO_B64 = "logo.png";
         <b>S-MES</b> ระบบบริหารจัดการและประเมินผลเชิงยุทธศาสตร์<br>
         สงวนลิขสิทธิ์ &copy; 2026 สำนักงานศึกษาธิการจังหวัดสระบุรี<br>
         ออกแบบและพัฒนาระบบโดย : กลุ่มนโยบายและแผน<br>
-        <small id="portal-version-tag-login" style="color:#94a3b8; font-size:11px;">v2.26.0</small>
+        <small id="portal-version-tag-login" style="color:#94a3b8; font-size:11px;">v2.26.1</small>
       </div>
     </div>
     
@@ -7052,7 +7052,7 @@ var APP_LOGO_B64 = "logo.png";
           <b>S-MES</b> ระบบบริหารจัดการและประเมินผลเชิงยุทธศาสตร์<br>
           สงวนลิขสิทธิ์ &copy; 2026 สำนักงานศึกษาธิการจังหวัดสระบุรี<br>
           <span style="font-size: 11px; color: #94a3b8; display: inline-block; margin-top: 5px;">ออกแบบและพัฒนาระบบโดย : กลุ่มนโยบายและแผน</span><br>
-          <small id="portal-version-tag" style="color:#94a3b8; font-size:11px;">v2.26.0</small>
+          <small id="portal-version-tag" style="color:#94a3b8; font-size:11px;">v2.26.1</small>
         </div>
       </div>
       <button id="btn-back-to-top" onclick="scrollToTop()" style="display: none; position: fixed; bottom: 30px; right: 30px; z-index: 9999; border: none; outline: none; background-color: #f59e0b; color: white; cursor: pointer; padding: 15px; border-radius: 50%; font-size: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); transition: background-color 0.3s; width: 50px; height: 50px; align-items: center; justify-content: center;">
@@ -7827,7 +7827,7 @@ var APP_LOGO_B64 = "logo.png";
                                 'updateLedgerTransaction':         { timeout: 60000,  maxAttempts: 1, label: 'การแก้ไขรายการในสมุดคุมเงิน' },
                                 'deleteLedgerTransaction':         { timeout: 45000,  maxAttempts: 1, label: 'การลบรายการในสมุดคุมเงิน' },
                                 'getArchitectureHtml':             { timeout: 45000,  maxAttempts: 2, label: 'การโหลดแผนผังสถาปัตยกรรมระบบ' },
-                                'getProtectedFile':                { timeout: 60000,  maxAttempts: 1, label: 'การเปิดเอกสารแนบผ่าน File Proxy' }
+                                'getProtectedFile':                { timeout: 90000,  maxAttempts: 1, label: 'การเปิดเอกสารแนบ' }
                             };
                             var profile = RPC_PROFILES[prop] || { timeout: 40000, maxAttempts: 3, label: 'การเชื่อมต่อ' };
                             var timeoutMs = profile.timeout;
@@ -14601,7 +14601,7 @@ function openProtectedFilePreviewModal_(blobUrl, fileName, mimeType, sizeBytes, 
   var isImg = String(mimeType || '').indexOf('image/') === 0;
   if (iconEl) iconEl.textContent = isImg ? '🖼️' : '📄';
   var kbText = formatPreviewFileSize_(sizeBytes);
-  var baseMetaText = 'เปิดผ่าน Authenticated File Proxy' + (kbText ? ' • ' + kbText : '');
+  var baseMetaText = 'เปิดเอกสารอย่างปลอดภัย' + (kbText ? ' • ' + kbText : '');
   if (metaEl) metaEl.textContent = baseMetaText;
 
   body.innerHTML = '';
@@ -14692,7 +14692,7 @@ function openProtectedFile(module, recordId, fileUrl, displayName) {
     return false;
   }
 
-  showLoading('กำลังเปิดไฟล์ผ่าน File Proxy...\n' + (displayName || ''));
+  showLoading('กำลังโหลดเอกสาร...\n' + (displayName || ''));
   google.script.run
     .withSuccessHandler(function(res) {
       hideLoading();
@@ -14700,8 +14700,8 @@ function openProtectedFile(module, recordId, fileUrl, displayName) {
         if (res && (res.tooLarge || res.isGoogleNative) && fileUrl && /^https?:\/\//i.test(fileUrl)) {
           Swal.fire({
             icon: 'info',
-            title: 'ไม่สามารถส่งผ่าน Proxy ได้',
-            text: res.message || 'ไฟล์ไม่รองรับการเปิดผ่าน Proxy',
+            title: 'ไม่สามารถแสดงตัวอย่างในหน้านี้ได้',
+            text: res.message || 'ไฟล์นี้มีขนาดใหญ่หรือเป็นรูปแบบที่ไม่รองรับการแสดงตัวอย่างในหน้านี้ กรุณากดเปิดลิงก์ต้นทางแทน',
             showCancelButton: true,
             confirmButtonText: 'เปิดลิงก์ต้นทางแทน',
             cancelButtonText: 'ปิด'
@@ -29699,7 +29699,7 @@ document.querySelectorAll(".auto-logo-img").forEach(e => e.src = APP_LOGO_B64);
       <!-- PDF.js canvases or Image populated dynamically -->
     </div>
     <div style="padding: 12px 20px; background: #f8fafc; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; flex-shrink: 0; position: relative; z-index: 2;">
-      <span id="pfp-modal-meta" style="font-size: 12px; color: #64748b;">เปิดผ่าน Authenticated File Proxy</span>
+      <span id="pfp-modal-meta" style="font-size: 12px; color: #64748b;">เปิดเอกสารอย่างปลอดภัย</span>
       <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
         <button type="button" onclick="openActiveProtectedFileNewTab()" style="background: white; color: #1e4a2d; border: 1px solid #1e4a2d; padding: 7px 14px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 13px;">↗ เปิดแท็บใหม่</button>
         <button type="button" onclick="downloadActiveProtectedFile()" style="background: #1e4a2d; color: white; border: none; padding: 7px 14px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 13px;">⬇ ดาวน์โหลด</button>
