@@ -3136,7 +3136,7 @@ var APP_LOGO_B64 = "logo.png";
         <b>S-MES</b> ระบบบริหารจัดการและประเมินผลเชิงยุทธศาสตร์<br>
         สงวนลิขสิทธิ์ &copy; 2026 สำนักงานศึกษาธิการจังหวัดสระบุรี<br>
         ออกแบบและพัฒนาระบบโดย : กลุ่มนโยบายและแผน<br>
-        <small id="portal-version-tag-login" style="color:#94a3b8; font-size:11px;">v2.28.0</small>
+        <small id="portal-version-tag-login" style="color:#94a3b8; font-size:11px;">v2.28.1</small>
       </div>
     </div>
     
@@ -6134,11 +6134,11 @@ var APP_LOGO_B64 = "logo.png";
                     <thead>
                       <tr>
                         <th style="width: 10%;">วันที่</th>
-                        <th style="width: 30%;">ชื่อเอกสาร</th>
+                        <th style="width: 32%;">ชื่อเอกสาร</th>
                         <th style="width: 16%;">หมวดหมู่</th>
                         <th style="width: 8%; text-align: center;">ยอดโหลด</th>
                         <th style="width: 10%; text-align: center;">สถานะ</th>
-                        <th style="width: 26%; text-align: center;">จัดการ</th>
+                        <th style="width: 24%; min-width: 218px; text-align: center;">จัดการ</th>
                       </tr>
                     </thead>
                     <tbody id="admin-doc-list"></tbody>
@@ -8158,7 +8158,7 @@ var APP_LOGO_B64 = "logo.png";
           <b>S-MES</b> ระบบบริหารจัดการและประเมินผลเชิงยุทธศาสตร์<br>
           สงวนลิขสิทธิ์ &copy; 2026 สำนักงานศึกษาธิการจังหวัดสระบุรี<br>
           <span style="font-size: 11px; color: #94a3b8; display: inline-block; margin-top: 5px;">ออกแบบและพัฒนาระบบโดย : กลุ่มนโยบายและแผน</span><br>
-          <small id="portal-version-tag" style="color:#94a3b8; font-size:11px;">v2.28.0</small>
+          <small id="portal-version-tag" style="color:#94a3b8; font-size:11px;">v2.28.1</small>
         </div>
       </div>
       <button id="btn-back-to-top" onclick="scrollToTop()" style="display: none; position: fixed; bottom: 30px; right: 30px; z-index: 9999; border: none; outline: none; background-color: #f59e0b; color: white; cursor: pointer; padding: 15px; border-radius: 50%; font-size: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); transition: background-color 0.3s; width: 50px; height: 50px; align-items: center; justify-content: center;">
@@ -15770,16 +15770,17 @@ function renderGanttChart() {
         var toggleText = d.status === 'Active' ? 'ซ่อนเอกสาร' : 'เปิดเผยแพร่';
         var toggleColor = d.status === 'Active' ? '#f59e0b' : '#16a34a';
 
+        var actionBtnBase = 'display:inline-flex; align-items:center; justify-content:center; gap:4px; width:100%; box-sizing:border-box; height:28px; padding:4px 8px; font-size:11.5px; font-weight:600; line-height:1; border:none; border-radius:5px; margin:0; white-space:nowrap; text-decoration:none;';
         var previewBtn = safeUrl
-          ? '<a href="' + safeTxt(safeUrl) + '" target="_blank" rel="noopener noreferrer" style="display:inline-block; background:#0ea5e9; color:white; padding:4px 8px; font-size:12px; border-radius:4px; text-decoration:none; white-space:nowrap;">เปิดดู</a>'
-          : '<span style="display:inline-block; background:#cbd5e1; color:#64748b; padding:4px 8px; font-size:12px; border-radius:4px; white-space:nowrap;">ไม่มีลิงก์</span>';
+          ? '<a href="' + safeTxt(safeUrl) + '" target="_blank" rel="noopener noreferrer" style="' + actionBtnBase + ' background:#0ea5e9; color:#ffffff;">เปิดดู</a>'
+          : '<span style="' + actionBtnBase + ' background:#cbd5e1; color:#475569; cursor:not-allowed;">ไม่มีลิงก์</span>';
 
         var actionsHtml =
-          '<div style="display:flex; flex-wrap:wrap; gap:6px; justify-content:center; align-items:center;">' +
+          '<div style="display:grid; grid-template-columns:repeat(2, minmax(84px, 1fr)); gap:6px; max-width:210px; margin:0 auto;">' +
             previewBtn +
-            '<button type="button" data-doc-action="edit" data-doc-id="' + safeId + '" style="width:auto; background:#2563eb; color:white; padding:4px 8px; font-size:12px; border:none; border-radius:4px; margin:0; cursor:pointer; white-space:nowrap;">แก้ไข</button>' +
-            '<button type="button" data-doc-action="toggle" data-doc-id="' + safeId + '" style="width:auto; background:' + toggleColor + '; color:white; padding:4px 8px; font-size:12px; border:none; border-radius:4px; margin:0; cursor:pointer; white-space:nowrap;">' + toggleText + '</button>' +
-            '<button type="button" data-doc-action="delete" data-doc-id="' + safeId + '" style="width:auto; background:#ef4444; color:white; padding:4px 8px; font-size:12px; border:none; border-radius:4px; margin:0; cursor:pointer; white-space:nowrap;">ลบ</button>' +
+            '<button type="button" data-doc-action="edit" data-doc-id="' + safeId + '" style="' + actionBtnBase + ' background:#2563eb; color:#ffffff; cursor:pointer;">แก้ไข</button>' +
+            '<button type="button" data-doc-action="toggle" data-doc-id="' + safeId + '" style="' + actionBtnBase + ' background:' + toggleColor + '; color:#ffffff; cursor:pointer;">' + toggleText + '</button>' +
+            '<button type="button" data-doc-action="delete" data-doc-id="' + safeId + '" style="' + actionBtnBase + ' background:#ef4444; color:#ffffff; cursor:pointer;">ลบ</button>' +
           '</div>';
 
         return '<tr>' +
