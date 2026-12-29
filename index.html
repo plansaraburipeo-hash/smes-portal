@@ -3063,6 +3063,138 @@
     align-items: center;
   }
 
+  #admin-set .ss-rail-seg {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+    padding: 3px;
+    margin: 0 2px 8px;
+    border-radius: var(--ss-radius-md);
+    background: var(--ss-bg-subtle);
+    border: 1px solid var(--ss-border);
+  }
+
+  #admin-set .ss-rail-seg-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 32px;
+    padding: 4px 6px;
+    margin: 0;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--ss-text-secondary);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color var(--ss-dur-fast) var(--ss-ease-out),
+                color var(--ss-dur-fast) var(--ss-ease-out),
+                border-color var(--ss-dur-fast) var(--ss-ease-out);
+  }
+
+  #admin-set .ss-rail-seg-btn:hover {
+    color: var(--ss-text-primary);
+  }
+
+  #admin-set .ss-rail-seg-btn.is-active {
+    background: var(--ss-bg-surface);
+    color: var(--ss-accent-text);
+    border-color: var(--ss-border);
+    box-shadow: var(--ss-shadow-sm);
+  }
+
+  #admin-set .ss-rail-seg-count {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--ss-bg-rail);
+    color: var(--ss-text-muted);
+  }
+
+  #admin-set .ss-rail-seg-btn.is-active .ss-rail-seg-count {
+    background: var(--ss-accent-soft);
+    color: var(--ss-accent-text);
+  }
+
+  #admin-set .ss-rail-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0 2px 10px;
+  }
+
+  #admin-set .ss-rail-year-select {
+    width: 100%;
+    min-height: 34px;
+    padding: 0 10px;
+    margin: 0;
+    border: 1px solid var(--ss-border-strong);
+    border-radius: var(--ss-radius-sm);
+    background: var(--ss-bg-surface);
+    color: var(--ss-text-primary);
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+
+  #admin-set .ss-rail-search-wrap {
+    position: relative;
+  }
+
+  #admin-set .ss-rail-search-icon {
+    position: absolute;
+    left: 9px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--ss-text-muted);
+    pointer-events: none;
+  }
+
+  #admin-set .ss-rail-search-input {
+    width: 100%;
+    min-height: 34px;
+    padding: 0 10px 0 30px;
+    margin: 0;
+    border: 1px solid var(--ss-border-strong);
+    border-radius: var(--ss-radius-sm);
+    background: var(--ss-bg-surface);
+    color: var(--ss-text-primary);
+    font-size: 12.5px;
+    box-sizing: border-box;
+  }
+
+  #admin-set .ss-rail-empty {
+    padding: 18px 12px;
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--ss-text-muted);
+    line-height: 1.5;
+  }
+
+  #admin-set .ss-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  #admin-set .ss-archived-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ss-text-secondary);
+    background: var(--ss-bg-subtle);
+    border: 1px solid var(--ss-border-strong);
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
   #admin-set .ss-rail-list {
     display: flex;
     flex-direction: column;
@@ -3077,6 +3209,7 @@
   #admin-set .ss-rail-item {
     position: relative;
     display: flex;
+    flex-shrink: 0;
     align-items: flex-start;
     justify-content: space-between;
     gap: 8px;
@@ -4030,6 +4163,11 @@
     line-height: 1.45;
   }
 
+  #admin-set [hidden],
+  .ss-modal-backdrop [hidden] {
+    display: none !important;
+  }
+
   .ss-dirty-banner-actions {
     display: flex;
     gap: 6px;
@@ -4461,7 +4599,7 @@ var APP_LOGO_B64 = "logo.png";
         <b>S-MES</b> ระบบบริหารจัดการและประเมินผลเชิงยุทธศาสตร์<br>
         สงวนลิขสิทธิ์ &copy; 2026 สำนักงานศึกษาธิการจังหวัดสระบุรี<br>
         ออกแบบและพัฒนาระบบโดย : กลุ่มนโยบายและแผน<br>
-        <small id="portal-version-tag-login" style="color:#94a3b8; font-size:11px;">v2.29.0</small>
+        <small id="portal-version-tag-login" style="color:#94a3b8; font-size:11px;">v2.30.0</small>
       </div>
     </div>
     
@@ -7344,6 +7482,25 @@ var APP_LOGO_B64 = "logo.png";
                   <span>หมวดหมู่แผน</span>
                   <span class="tabular-nums" id="ss-rail-cat-count">0 หมวด</span>
                 </div>
+                <div class="ss-rail-seg" role="tablist" aria-label="สถานะหมวดหมู่">
+                  <button type="button" class="ss-rail-seg-btn is-active" id="ss-tab-active" role="tab" aria-selected="true" data-ss-lifecycle="active">
+                    <span>ใช้งานอยู่</span>
+                    <span class="ss-rail-seg-count tabular-nums" id="ss-rail-count-active">0</span>
+                  </button>
+                  <button type="button" class="ss-rail-seg-btn" id="ss-tab-archived" role="tab" aria-selected="false" data-ss-lifecycle="archived">
+                    <span>เก็บถาวร</span>
+                    <span class="ss-rail-seg-count tabular-nums" id="ss-rail-count-archived">0</span>
+                  </button>
+                </div>
+                <div class="ss-rail-controls">
+                  <select class="ss-rail-year-select" id="ss-rail-year" aria-label="กรองหมวดหมู่ตามปีงบประมาณ">
+                    <option value="all">ทุกปีงบประมาณ</option>
+                  </select>
+                  <div class="ss-rail-search-wrap">
+                    <svg class="ss-rail-search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    <input type="text" class="ss-rail-search-input" id="ss-rail-search" placeholder="ค้นหาชื่อหมวด…" aria-label="ค้นหาชื่อหมวด">
+                  </div>
+                </div>
                 <div class="ss-rail-list" id="ss-rail-list"></div>
                 <div class="ss-rail-footer">
                   <button type="button" class="ss-rail-add-btn" id="ss-btn-add-category">
@@ -7358,16 +7515,20 @@ var APP_LOGO_B64 = "logo.png";
                   <div class="ss-workspace-title-group">
                     <div class="ss-workspace-title-row">
                       <h3 class="ss-workspace-title" id="ss-workspace-title">ทั้งหมด</h3>
+                      <span class="ss-archived-pill" id="ss-workspace-archived-pill" hidden>เก็บถาวร</span>
                       <span class="ss-workspace-count tabular-nums" id="ss-workspace-count">0 รายการ</span>
                     </div>
                     <div class="ss-workspace-meta-row" id="ss-workspace-meta-row">
                       <span class="ss-autoblock-pill">Auto-Block (ช่วงละ 1,000)</span>
                     </div>
                   </div>
-                  <button type="button" class="ss-btn ss-btn-primary" id="ss-btn-open-add">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-                    เพิ่มรายการ
-                  </button>
+                  <div class="ss-header-actions">
+                    <button type="button" class="ss-btn ss-btn-secondary" id="ss-btn-toggle-cat-status" hidden>เก็บเข้าคลัง</button>
+                    <button type="button" class="ss-btn ss-btn-primary" id="ss-btn-open-add">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                      เพิ่มรายการ
+                    </button>
+                  </div>
                 </div>
 
                 <div class="ss-toolbar">
@@ -7533,6 +7694,26 @@ var APP_LOGO_B64 = "logo.png";
               <div class="ss-modal-footer">
                 <button type="button" class="ss-btn ss-btn-secondary" id="ss-btn-delete-cancel">ยกเลิก</button>
                 <button type="button" class="ss-btn ss-btn-danger" id="ss-btn-delete-confirm">ลบรายการ</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category Archive / Restore Confirmation Modal -->
+          <div class="ss-modal-backdrop" id="ss-status-modal" role="dialog" aria-modal="true" aria-labelledby="ss-status-modal-title">
+            <div class="ss-modal-dialog is-sm">
+              <div class="ss-modal-header">
+                <h3 class="ss-modal-title" id="ss-status-modal-title">เก็บหมวดหมู่เข้าคลัง</h3>
+                <button type="button" class="ss-icon-btn" id="ss-btn-close-status-modal" aria-label="ปิดหน้าต่าง">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                </button>
+              </div>
+              <div class="ss-modal-body">
+                <div class="ss-delete-summary" id="ss-status-summary"></div>
+                <div class="ss-warn-box" id="ss-status-warning"></div>
+              </div>
+              <div class="ss-modal-footer">
+                <button type="button" class="ss-btn ss-btn-secondary" id="ss-btn-status-cancel">ยกเลิก</button>
+                <button type="button" class="ss-btn ss-btn-primary" id="ss-btn-status-confirm">ยืนยัน</button>
               </div>
             </div>
           </div>
@@ -9603,7 +9784,7 @@ var APP_LOGO_B64 = "logo.png";
           <b>S-MES</b> ระบบบริหารจัดการและประเมินผลเชิงยุทธศาสตร์<br>
           สงวนลิขสิทธิ์ &copy; 2026 สำนักงานศึกษาธิการจังหวัดสระบุรี<br>
           <span style="font-size: 11px; color: #94a3b8; display: inline-block; margin-top: 5px;">ออกแบบและพัฒนาระบบโดย : กลุ่มนโยบายและแผน</span><br>
-          <small id="portal-version-tag" style="color:#94a3b8; font-size:11px;">v2.29.0</small>
+          <small id="portal-version-tag" style="color:#94a3b8; font-size:11px;">v2.30.0</small>
         </div>
       </div>
       <button id="btn-back-to-top" onclick="scrollToTop()" style="display: none; position: fixed; bottom: 30px; right: 30px; z-index: 9999; border: none; outline: none; background-color: #f59e0b; color: white; cursor: pointer; padding: 15px; border-radius: 50%; font-size: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); transition: background-color 0.3s; width: 50px; height: 50px; align-items: center; justify-content: center;">
@@ -9983,6 +10164,7 @@ var APP_LOGO_B64 = "logo.png";
             'deleteSettingAdmin':              ['master'],
             'updateSettingAdmin':              ['master'],
             'updateSettingCategoryInputType':  ['master'],
+            'setSettingCategoryStatus':        ['master'],
             'batchUpdateSettingOrders':        ['master'],
             'saveSystemConfig':        ['master'],
             'updateUserSystemStatus':  ['master'],
@@ -14489,6 +14671,7 @@ function openEditProjectForm(projectId) {
       globalSettingsData.forEach(function(item) {
         var skipTypes = ['แผนแม่บทภายใต้ยุทธศาสตร์ชาติ', 'แผนย่อยภายใต้แผนแม่บท', 'ห่วงโซ่คุณค่า (Value Chains)'];
         if (skipTypes.includes(item.type)) return;
+        if ((item.status || 'active').toString().trim().toLowerCase() === 'archived') return;
         if (isYearMatch(item.year, selectedYear)) {
           if (!grouped[item.type]) {
             grouped[item.type] = [];
@@ -14536,6 +14719,7 @@ function openEditProjectForm(projectId) {
           html += `</div>`; // ปิดกล่อง Scrollable
         }
         div.innerHTML = html;
+        if (type === "ยุทธศาสตร์ชาติ") { div.style.gridColumn = "span 2"; }
         container.appendChild(div);
         if (type === "ยุทธศาสตร์ชาติ") { container.appendChild(fvctDiv); fvctAppended = true; populateFvctMp(); }
       });
@@ -15634,6 +15818,9 @@ function doUpdateUser(username) {
 
     var ssState = {
       selectedCategory: 'ทั้งหมด',
+      lifecycleView: 'active', // 'active' | 'archived'
+      railYear: 'all',
+      railSearch: '',
       search: '',
       yearFilter: 'all',
       levelFilter: 'all',
@@ -15650,8 +15837,64 @@ function doUpdateUser(username) {
       initialSnapshot: null,
       deletingItem: null,
       inputTypeCat: null,
+      statusTargetCat: null,
+      statusTargetNext: null,
       busy: false
     };
+
+    function ssNormalizeStatus(item) {
+      var raw = String((item && item.status) || 'active').trim().toLowerCase();
+      return raw === 'archived' ? 'archived' : 'active';
+    }
+
+    function ssGetCategoryStatus(catName) {
+      var list = Array.isArray(globalSettingsData) ? globalSettingsData : [];
+      var found = 0;
+      var archivedCount = 0;
+      for (var i = 0; i < list.length; i++) {
+        if (String(list[i].type || '').trim() === catName) {
+          found++;
+          if (ssNormalizeStatus(list[i]) === 'archived') archivedCount++;
+        }
+      }
+      if (found === 0) return 'active';
+      return archivedCount === found ? 'archived' : 'active';
+    }
+
+    function ssGetLifecycleCounts() {
+      var active = 0;
+      var archived = 0;
+      for (var i = 0; i < ssState.categoryOrder.length; i++) {
+        if (ssGetCategoryStatus(ssState.categoryOrder[i]) === 'archived') archived++;
+        else active++;
+      }
+      return { active: active, archived: archived };
+    }
+
+    function ssCategoryMatchesRailYear(catName, railYear) {
+      if (!railYear || railYear === 'all') return true;
+      var list = Array.isArray(globalSettingsData) ? globalSettingsData : [];
+      for (var i = 0; i < list.length; i++) {
+        var it = list[i];
+        if (String(it.type || '').trim() !== catName) continue;
+        if (ssNormalizeStatus(it) !== ssState.lifecycleView) continue;
+        if (isYearMatch(it.year, railYear)) return true;
+      }
+      return false;
+    }
+
+    function ssGetVisibleRailCategories() {
+      var q = ssState.railSearch.trim().toLowerCase();
+      var out = [];
+      for (var i = 0; i < ssState.categoryOrder.length; i++) {
+        var name = ssState.categoryOrder[i];
+        if (ssGetCategoryStatus(name) !== ssState.lifecycleView) continue;
+        if (ssState.railYear !== 'all' && !ssCategoryMatchesRailYear(name, ssState.railYear)) continue;
+        if (q && name.toLowerCase().indexOf(q) === -1) continue;
+        out.push({ name: name, index: i });
+      }
+      return out;
+    }
 
     function ssEscapeHtml(str) {
       return String(str == null ? '' : str)
@@ -15906,7 +16149,13 @@ function doUpdateUser(username) {
       for (var i = 0; i < list.length; i++) {
         var item = list[i];
         var t = String(item.type || '').trim();
-        if (ssState.selectedCategory !== 'ทั้งหมด' && t !== ssState.selectedCategory) continue;
+        var itemStatus = ssNormalizeStatus(item);
+        if (ssState.selectedCategory === 'ทั้งหมด') {
+          if (itemStatus !== ssState.lifecycleView) continue;
+          if (ssState.railYear !== 'all' && !isYearMatch(item.year, ssState.railYear)) continue;
+        } else {
+          if (t !== ssState.selectedCategory) continue;
+        }
         if (ssState.yearFilter !== 'all' && !isYearMatch(item.year, ssState.yearFilter)) continue;
         if (ssState.levelFilter !== 'all' && String(item.level || '') !== ssState.levelFilter) continue;
         if (q) {
@@ -15978,18 +16227,68 @@ function doUpdateUser(username) {
     function ssRenderRail() {
       var railList = document.getElementById('ss-rail-list');
       var catCountEl = document.getElementById('ss-rail-cat-count');
+      var activeTabBtn = document.getElementById('ss-tab-active');
+      var archivedTabBtn = document.getElementById('ss-tab-archived');
+      var activeCountEl = document.getElementById('ss-rail-count-active');
+      var archivedCountEl = document.getElementById('ss-rail-count-archived');
+      var railYearSel = document.getElementById('ss-rail-year');
       if (!railList) return;
-      var total = Array.isArray(globalSettingsData) ? globalSettingsData.length : 0;
-      var cats = ssState.categoryOrder;
-      if (catCountEl) catCountEl.textContent = cats.length + ' หมวด';
+
+      var lifecycleCounts = ssGetLifecycleCounts();
+      if (activeCountEl) activeCountEl.textContent = String(lifecycleCounts.active);
+      if (archivedCountEl) archivedCountEl.textContent = String(lifecycleCounts.archived);
+      if (activeTabBtn) {
+        var isAct = ssState.lifecycleView === 'active';
+        activeTabBtn.classList.toggle('is-active', isAct);
+        activeTabBtn.setAttribute('aria-selected', isAct ? 'true' : 'false');
+      }
+      if (archivedTabBtn) {
+        var isArc = ssState.lifecycleView === 'archived';
+        archivedTabBtn.classList.toggle('is-active', isArc);
+        archivedTabBtn.setAttribute('aria-selected', isArc ? 'true' : 'false');
+      }
+
+      if (railYearSel) {
+        var rYears = ssExtractDistinctYears();
+        var prevRY = ssState.railYear;
+        var ryHtml = '<option value="all">ทุกปีงบประมาณ</option>';
+        for (var ry = 0; ry < rYears.length; ry++) {
+          ryHtml += '<option value="' + ssEscapeHtml(rYears[ry]) + '">ปี ' + ssEscapeHtml(rYears[ry]) + '</option>';
+        }
+        railYearSel.innerHTML = ryHtml;
+        if (prevRY !== 'all' && rYears.indexOf(prevRY) === -1) ssState.railYear = 'all';
+        railYearSel.value = ssState.railYear;
+      }
+
+      var visibleCats = ssGetVisibleRailCategories();
+      if (catCountEl) catCountEl.textContent = visibleCats.length + ' หมวด';
+
+      var allList = Array.isArray(globalSettingsData) ? globalSettingsData : [];
+      var viewItemTotal = 0;
+      for (var ti = 0; ti < allList.length; ti++) {
+        if (ssNormalizeStatus(allList[ti]) !== ssState.lifecycleView) continue;
+        if (ssState.railYear !== 'all' && !isYearMatch(allList[ti].year, ssState.railYear)) continue;
+        viewItemTotal++;
+      }
 
       var html =
         '<button type="button" class="ss-rail-item' + (ssState.selectedCategory === 'ทั้งหมด' ? ' is-active' : '') + '" data-ss-cat-all="1">' +
         '<span class="ss-rail-item-main"><span class="ss-rail-item-name">ทั้งหมด</span></span>' +
-        '<span class="ss-rail-count tabular-nums">' + total + '</span></button>';
+        '<span class="ss-rail-count tabular-nums">' + viewItemTotal + '</span></button>';
 
-      for (var i = 0; i < cats.length; i++) {
-        var info = ssAnalyzeCategory(cats[i]);
+      if (visibleCats.length === 0) {
+        var emptyMsg = ssState.lifecycleView === 'archived' && ssState.railSearch.trim() === '' && ssState.railYear === 'all'
+          ? 'ยังไม่มีหมวดหมู่ที่เก็บถาวร'
+          : 'ไม่พบหมวดหมู่ที่ตรงกับตัวกรอง';
+        html += '<div class="ss-rail-empty">' + emptyMsg + '</div>';
+        railList.innerHTML = html;
+        return;
+      }
+
+      var totalCatCount = ssState.categoryOrder.length;
+      for (var vi = 0; vi < visibleCats.length; vi++) {
+        var i = visibleCats[vi].index;
+        var info = ssAnalyzeCategory(visibleCats[vi].name);
         var isActive = ssState.selectedCategory === info.name;
         var isMoved = ssState.movedCat === info.name;
         var tags = '<span class="ss-rail-tag tabular-nums">#' + (i + 1) + ' · ' + info.blockBase + '</span>';
@@ -15998,7 +16297,7 @@ function doUpdateUser(username) {
         if (info.mixedInputTypes) tags += '<span class="ss-rail-tag is-warn">รูปแบบผสม</span>';
 
         var upDisabled = (i === 0 || ssState.busy) ? ' disabled' : '';
-        var downDisabled = (i === cats.length - 1 || ssState.busy) ? ' disabled' : '';
+        var downDisabled = (i === totalCatCount - 1 || ssState.busy) ? ' disabled' : '';
 
         html +=
           '<div class="ss-rail-item' + (isActive ? ' is-active' : '') + (isMoved ? ' is-moved' : '') + '" role="button" tabindex="0" data-ss-cat-idx="' + i + '" title="ช่วงเลขชีต ' + info.minOrder + '–' + info.maxOrder + '">' +
@@ -16024,21 +16323,32 @@ function doUpdateUser(username) {
 
     function ssRenderWorkspaceHeader() {
       var titleEl = document.getElementById('ss-workspace-title');
+      var archivedPill = document.getElementById('ss-workspace-archived-pill');
       var countEl = document.getElementById('ss-workspace-count');
       var metaRow = document.getElementById('ss-workspace-meta-row');
+      var statusBtn = document.getElementById('ss-btn-toggle-cat-status');
       if (!titleEl || !countEl || !metaRow) return;
 
       var isAll = ssState.selectedCategory === 'ทั้งหมด';
-      titleEl.textContent = isAll ? 'ทั้งหมด' : ssState.selectedCategory;
+      titleEl.textContent = isAll ? (ssState.lifecycleView === 'archived' ? 'หมวดหมู่ที่เก็บถาวร' : 'ทั้งหมด') : ssState.selectedCategory;
 
       if (isAll) {
-        var total = Array.isArray(globalSettingsData) ? globalSettingsData.length : 0;
-        countEl.textContent = total + ' รายการ';
+        if (archivedPill) archivedPill.hidden = true;
+        if (statusBtn) statusBtn.hidden = true;
+        var filteredAll = ssGetFilteredItems();
+        countEl.textContent = filteredAll.length + ' รายการ';
         metaRow.innerHTML =
           '<span class="ss-autoblock-pill">Auto-Block (ช่วงละ 1,000)</span>' +
-          '<span style="color:var(--ss-text-muted);font-size:12.5px;">เลือกหมวดหมู่ทางซ้ายเพื่อแก้ไขรูปแบบการเลือกหรือสลับลำดับรายการ</span>';
+          '<span style="color:var(--ss-text-muted);font-size:12.5px;">เลือกหมวดหมู่ทางซ้ายเพื่อแก้ไขรูปแบบการเลือก เก็บเข้าคลัง หรือสลับลำดับรายการ</span>';
       } else {
         var info = ssAnalyzeCategory(ssState.selectedCategory);
+        var catStatus = ssGetCategoryStatus(ssState.selectedCategory);
+        var isArchived = catStatus === 'archived';
+        if (archivedPill) archivedPill.hidden = !isArchived;
+        if (statusBtn) {
+          statusBtn.hidden = false;
+          statusBtn.textContent = isArchived ? 'นำกลับมาใช้งาน' : 'เก็บเข้าคลัง';
+        }
         countEl.textContent = info.count + ' รายการ';
         var typeLabel = info.inputType.toLowerCase() === 'dropdown' ? 'Dropdown (ข้อเดียว)' : 'Checkbox (หลายข้อ)';
         var html =
@@ -16676,7 +16986,8 @@ function doUpdateUser(username) {
           year: year,
           level: level,
           order: 999999,
-          inputType: inputType
+          inputType: inputType,
+          status: 'active'
         };
         var prevAddSnapshot = globalSettingsData.slice();
         var prevAddOrders = globalSettingsData.map(function(it) { return it.order; });
@@ -16924,6 +17235,83 @@ function doUpdateUser(username) {
         .deleteSettingAdmin(token, item.type, item.detail);
     }
 
+    function ssOpenStatusModal(catName, nextStatus) {
+      var modal = document.getElementById('ss-status-modal');
+      if (!modal || !catName) return;
+      ssState.statusTargetCat = catName;
+      ssState.statusTargetNext = nextStatus === 'archived' ? 'archived' : 'active';
+      var isArchive = ssState.statusTargetNext === 'archived';
+      var info = ssAnalyzeCategory(catName);
+
+      document.getElementById('ss-status-modal-title').textContent = isArchive ? 'เก็บหมวดหมู่เข้าคลัง' : 'นำหมวดหมู่กลับมาใช้งาน';
+      document.getElementById('ss-status-summary').innerHTML =
+        '<div class="ss-delete-summary-row"><span class="ss-delete-summary-label">หมวดหมู่</span><span class="ss-delete-summary-value">' + ssEscapeHtml(catName) + '</span></div>' +
+        '<div class="ss-delete-summary-row"><span class="ss-delete-summary-label">จำนวนรายการ</span><span class="ss-delete-summary-value tabular-nums">' + info.count + ' รายการ</span></div>';
+
+      var warnIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4M12 17h.01"/></svg>';
+      document.getElementById('ss-status-warning').innerHTML = isArchive
+        ? warnIcon + '<span>หมวดหมู่นี้จะถูกซ่อนจากแบบฟอร์มเสนอโครงการและแถบหมวดหมู่ที่ใช้งานอยู่ <strong>โดยไม่ลบข้อมูลใดๆ</strong> โครงการเดิมยังคงข้อความที่บันทึกไว้ครบถ้วน และสามารถนำกลับมาใช้งานได้ทุกเมื่อ</span>'
+        : warnIcon + '<span>หมวดหมู่นี้จะกลับมาแสดงในแถบ “ใช้งานอยู่” และในแบบฟอร์มเสนอโครงการอีกครั้ง</span>';
+
+      var confirmBtn = document.getElementById('ss-btn-status-confirm');
+      if (confirmBtn) confirmBtn.textContent = isArchive ? 'เก็บเข้าคลัง' : 'นำกลับมาใช้งาน';
+
+      modal.classList.add('is-open');
+      setTimeout(function() {
+        var cancelBtn = document.getElementById('ss-btn-status-cancel');
+        if (cancelBtn) cancelBtn.focus();
+      }, 60);
+    }
+
+    function ssCloseStatusModal() {
+      var modal = document.getElementById('ss-status-modal');
+      if (modal) modal.classList.remove('is-open');
+      ssState.statusTargetCat = null;
+      ssState.statusTargetNext = null;
+    }
+
+    function ssConfirmStatusChange() {
+      if (ssState.busy || !ssState.statusTargetCat || !ssState.statusTargetNext) return;
+      var catName = ssState.statusTargetCat;
+      var newStatus = ssState.statusTargetNext;
+      var token = sessionStorage.getItem('eMENSCR_Token');
+      var confirmBtn = document.getElementById('ss-btn-status-confirm');
+
+      ssState.busy = true;
+      if (confirmBtn) confirmBtn.disabled = true;
+      if (window.SmesCache && typeof window.SmesCache.invalidateStores === 'function') {
+        window.SmesCache.invalidateStores(['master']);
+      }
+
+      google.script.run
+        .withSuccessHandler(function(res) {
+          ssState.busy = false;
+          if (confirmBtn) confirmBtn.disabled = false;
+          if (res && res.success) {
+            for (var i = 0; i < globalSettingsData.length; i++) {
+              if (String(globalSettingsData[i].type || '').trim() === catName) {
+                globalSettingsData[i].status = newStatus;
+              }
+            }
+            ssCloseStatusModal();
+            if (ssState.selectedCategory === catName && newStatus !== ssState.lifecycleView) {
+              ssState.selectedCategory = 'ทั้งหมด';
+            }
+            settingsPage = 1;
+            ssRenderAll();
+            ssShowToast(newStatus === 'archived' ? 'เก็บหมวดหมู่เข้าคลังเรียบร้อย' : 'นำหมวดหมู่กลับมาใช้งานเรียบร้อย');
+          } else {
+            ssShowToast('ดำเนินการไม่สำเร็จ: ' + ((res && res.message) ? res.message : 'ไม่ทราบสาเหตุ'), true);
+          }
+        })
+        .withFailureHandler(function(err) {
+          ssState.busy = false;
+          if (confirmBtn) confirmBtn.disabled = false;
+          ssShowToast('ข้อผิดพลาดจากเซิร์ฟเวอร์: ' + ((err && err.message) ? err.message : String(err)), true);
+        })
+        .setSettingCategoryStatus(token, catName, newStatus);
+    }
+
     function ssBindEventsOnce() {
       if (ssState.initialized) return;
       var root = document.getElementById('admin-set');
@@ -16983,6 +17371,53 @@ function doUpdateUser(username) {
 
       var btnOpenAdd = document.getElementById('ss-btn-open-add');
       if (btnOpenAdd) btnOpenAdd.addEventListener('click', function() { ssOpenAddModal(false); });
+
+      var btnToggleStatus = document.getElementById('ss-btn-toggle-cat-status');
+      if (btnToggleStatus) {
+        btnToggleStatus.addEventListener('click', function() {
+          if (ssState.selectedCategory === 'ทั้งหมด') return;
+          var cur = ssGetCategoryStatus(ssState.selectedCategory);
+          ssOpenStatusModal(ssState.selectedCategory, cur === 'archived' ? 'active' : 'archived');
+        });
+      }
+
+      var tabActiveBtn = document.getElementById('ss-tab-active');
+      var tabArchivedBtn = document.getElementById('ss-tab-archived');
+      if (tabActiveBtn) {
+        tabActiveBtn.addEventListener('click', function() {
+          if (ssState.lifecycleView === 'active') return;
+          ssState.lifecycleView = 'active';
+          ssState.selectedCategory = 'ทั้งหมด';
+          settingsPage = 1;
+          ssRenderAll();
+        });
+      }
+      if (tabArchivedBtn) {
+        tabArchivedBtn.addEventListener('click', function() {
+          if (ssState.lifecycleView === 'archived') return;
+          ssState.lifecycleView = 'archived';
+          ssState.selectedCategory = 'ทั้งหมด';
+          settingsPage = 1;
+          ssRenderAll();
+        });
+      }
+
+      var railYearSel = document.getElementById('ss-rail-year');
+      if (railYearSel) {
+        railYearSel.addEventListener('change', function() {
+          ssState.railYear = railYearSel.value;
+          settingsPage = 1;
+          ssRenderAll();
+        });
+      }
+
+      var railSearchEl = document.getElementById('ss-rail-search');
+      if (railSearchEl) {
+        railSearchEl.addEventListener('input', function() {
+          ssState.railSearch = railSearchEl.value;
+          ssRenderRail();
+        });
+      }
 
       var metaRow = document.getElementById('ss-workspace-meta-row');
       if (metaRow) {
@@ -17178,6 +17613,20 @@ function doUpdateUser(username) {
       var btnConfirmDel = document.getElementById('ss-btn-delete-confirm');
       if (btnConfirmDel) btnConfirmDel.addEventListener('click', ssConfirmDelete);
 
+      // Status (Archive / Restore) Modal events
+      var statusModal = document.getElementById('ss-status-modal');
+      if (statusModal) {
+        statusModal.addEventListener('click', function(e) {
+          if (e.target === statusModal) ssCloseStatusModal();
+        });
+      }
+      var btnCloseStatus = document.getElementById('ss-btn-close-status-modal');
+      if (btnCloseStatus) btnCloseStatus.addEventListener('click', ssCloseStatusModal);
+      var btnCancelStatus = document.getElementById('ss-btn-status-cancel');
+      if (btnCancelStatus) btnCancelStatus.addEventListener('click', ssCloseStatusModal);
+      var btnConfirmStatus = document.getElementById('ss-btn-status-confirm');
+      if (btnConfirmStatus) btnConfirmStatus.addEventListener('click', ssConfirmStatusChange);
+
       // Keyboard shortcuts (scoped to active #admin-set)
       document.addEventListener('keydown', function(e) {
         var mod = document.getElementById('admin-set');
@@ -17185,13 +17634,15 @@ function doUpdateUser(username) {
         var itemOpen = itemModal && itemModal.classList.contains('is-open');
         var delOpen = delModal && delModal.classList.contains('is-open');
         var itOpen = itModal && itModal.classList.contains('is-open');
+        var stOpen = statusModal && statusModal.classList.contains('is-open');
 
         if (e.key === 'Escape') {
+          if (stOpen) { ssCloseStatusModal(); return; }
           if (delOpen) { ssCloseDeleteModal(); return; }
           if (itOpen) { ssCloseInputTypeModal(); return; }
           if (itemOpen) { ssRequestCloseItemModal(false); return; }
         }
-        if (e.altKey && (e.key === 'n' || e.key === 'N') && !itemOpen && !delOpen && !itOpen) {
+        if (e.altKey && (e.key === 'n' || e.key === 'N') && !itemOpen && !delOpen && !itOpen && !stOpen) {
           e.preventDefault();
           ssOpenAddModal(false);
           return;
