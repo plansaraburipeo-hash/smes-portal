@@ -121,11 +121,26 @@
       100% { background-position: 0% 50%; }
   }
 
-  /* GLOBAL SCROLLBAR */
-  ::-webkit-scrollbar { width: 8px; height: 8px; }
-  ::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.1); border-radius: 4px; }
-  ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.5); border-radius: 4px; border: 2px solid transparent; background-clip: padding-box; }
-  ::-webkit-scrollbar-thumb:hover { background-color: rgba(148, 163, 184, 0.8); }
+  /* CLEAN MINIMAL GLOBAL SCROLLBAR */
+  * { scrollbar-width: thin; scrollbar-color: rgba(100, 116, 139, 0.25) transparent; }
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.25); border-radius: 999px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(30, 74, 45, 0.45); }
+  ::-webkit-scrollbar-corner { background: transparent; }
+
+  /* Hide visual scrollbar on sidebar nav (still smooth-scrollable) */
+  .sidebar, .sidebar-menu, .gwp-gantt-scroll {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .sidebar::-webkit-scrollbar,
+  .sidebar-menu::-webkit-scrollbar,
+  .gwp-gantt-scroll::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
 
   /* ------------------------------------------- */
   /* 🌟 GLASSMORPHISM BASE UTILITY 🌟            */
@@ -1254,10 +1269,11 @@
   /* ------------------------------------------- */
   /* MICRO-INTERACTIONS & UTILS */
   /* ------------------------------------------- */
-  ::-webkit-scrollbar { width: 6px; height: 6px; }
-  ::-webkit-scrollbar-track { background: rgba(255,255,255,0.1); border-radius: 10px; }
-  ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, rgba(148,163,184,0.4), rgba(99,102,241,0.3)) !important; border-radius: 10px; }
-  ::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, rgba(100,116,139,0.7), rgba(99,102,241,0.6)) !important; }
+  /* Minimal scrollbar override (replaces legacy purple gradient) */
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.25); border-radius: 999px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(30, 74, 45, 0.45); }
 
   .app-section:not(.hidden) { animation: sectionFadeIn var(--duration-normal) var(--ease-out) forwards; }
   @keyframes sectionFadeIn {
@@ -1974,6 +1990,960 @@
           font-size: 11px;
       }
   }
+
+  /* =========================================== */
+  /* 🗂️ GROUP OPERATIONAL WORKPLAN (v2.27.0)     */
+  /* =========================================== */
+  /* Global design tokens for Group Workplan (available in both workspace AND modals) */
+  :root {
+      --gwp-brand: #1e4a2d;
+      --gwp-brand-mid: #2d6a4f;
+      --gwp-brand-soft: #ecfdf5;
+      --gwp-brand-border: #bbf7d0;
+      --gwp-surface: #ffffff;
+      --gwp-surface-sub: #f8fafc;
+      --gwp-border: #e2e8f0;
+      --gwp-text: #0f172a;
+      --gwp-muted: #64748b;
+  }
+
+  .gwp-shell {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+  }
+
+  .gwp-header-card {
+      background: var(--gwp-surface);
+      border: 1px solid var(--gwp-border);
+      border-top: 4px solid var(--gwp-brand);
+      border-radius: 12px;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+  }
+  .gwp-header-title h3 {
+      margin: 0;
+      font-size: 19px;
+      color: var(--gwp-brand);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+  }
+  .gwp-header-title p {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--gwp-muted);
+  }
+  .gwp-subtitle-chip {
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--gwp-brand-soft);
+      color: var(--gwp-brand-mid);
+      border: 1px solid var(--gwp-brand-border);
+      padding: 2px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+  }
+  .gwp-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+  }
+
+  .gwp-btn {
+      width: auto;
+      margin: 0;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+  }
+  .gwp-btn:active { transform: scale(0.98); }
+  .gwp-btn-primary { background: var(--gwp-brand); color: #ffffff; }
+  .gwp-btn-primary:hover { background: var(--gwp-brand-mid); }
+  .gwp-btn-outline { background: #ffffff; color: var(--gwp-brand); border-color: #a7f3d0; }
+  .gwp-btn-outline:hover { background: var(--gwp-brand-soft); border-color: var(--gwp-brand-mid); }
+  .gwp-btn-accent { background: #0f766e; color: #ffffff; }
+  .gwp-btn-accent:hover { background: #115e59; }
+  .gwp-btn-secondary { background: #f1f5f9; color: #334155; border-color: #e2e8f0; }
+  .gwp-btn-secondary:hover { background: #e2e8f0; }
+  .gwp-btn-danger { background: #fef2f2; color: #dc2626; border-color: #fecaca; }
+  .gwp-btn-danger:hover { background: #fee2e2; }
+  .gwp-btn-icon { background: #f8fafc; color: #334155; border-color: #cbd5e1; padding: 8px 10px; }
+  .gwp-btn-icon:hover { background: #e2e8f0; }
+
+  /* KPI Strip */
+  .gwp-kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+  }
+  .gwp-kpi-card {
+      background: var(--gwp-surface);
+      border: 1px solid var(--gwp-border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+      border-left: 4px solid var(--gwp-brand);
+  }
+  .gwp-kpi-project { border-left-color: #1e4a2d; }
+  .gwp-kpi-routine { border-left-color: #0284c7; }
+  .gwp-kpi-adhoc { border-left-color: #d97706; }
+  .gwp-kpi-alert { border-left-color: #dc2626; }
+  .gwp-kpi-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gwp-muted);
+  }
+  .gwp-kpi-value {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--gwp-text);
+      margin: 4px 0 2px;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+  }
+  .gwp-kpi-meta {
+      font-size: 11.5px;
+      color: #64748b;
+      font-variant-numeric: tabular-nums;
+  }
+
+  /* Toolbar & View Switcher */
+  .gwp-toolbar {
+      background: var(--gwp-surface);
+      border: 1px solid var(--gwp-border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-sm);
+  }
+  .gwp-filters {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex: 1;
+      min-width: 260px;
+  }
+  .gwp-filters select,
+  .gwp-search-input {
+      width: auto;
+      margin: 0;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 12.5px;
+      max-width: 220px;
+  }
+  .gwp-search-input {
+      min-width: 200px;
+      flex: 1;
+      max-width: 280px;
+  }
+  .gwp-toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin: 0;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+  }
+  .gwp-toggle-pill input { width: auto; margin: 0; }
+
+  .gwp-view-switcher {
+      display: inline-flex;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 10px;
+      gap: 4px;
+      flex-shrink: 0;
+  }
+  .gwp-view-btn {
+      width: auto;
+      margin: 0;
+      padding: 6px 12px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: #475569;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: none;
+  }
+  .gwp-view-btn.active {
+      background: #ffffff;
+      color: var(--gwp-brand);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+  }
+
+  .gwp-content-card {
+      background: var(--gwp-surface);
+      border: 1px solid var(--gwp-border);
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+  }
+
+  /* FE-011 Compliant Thai Status Pills */
+  .gwp-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.3;
+      white-space: nowrap;
+      flex-shrink: 0;
+      border: 1px solid transparent;
+  }
+  .gwp-status-not-started { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+  .gwp-status-ongoing { background: #dbeafe; color: #1d4ed8; border-color: #93c5fd; }
+  .gwp-status-done { background: #dcfce7; color: #15803d; border-color: #86efac; }
+  .gwp-status-postponed { background: #fef3c7; color: #b45309; border-color: #fcd34d; }
+  .gwp-status-cancelled { background: #f1f5f9; color: #64748b; border-color: #94a3b8; text-decoration: line-through; }
+
+  .gwp-type-project { background: #ecfdf5; color: #1e4a2d; border-color: #86efac; }
+  .gwp-type-routine { background: #e0f2fe; color: #0369a1; border-color: #7dd3fc; }
+  .gwp-type-adhoc { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+
+  .gwp-sync-synced { background: #f0fdf4; color: #15803d; border-color: #bbf7d0; }
+  .gwp-sync-out { background: #fff7ed; color: #c2410c; border-color: #fdba74; }
+  .gwp-sync-orphaned { background: #fef2f2; color: #b91c1c; border-color: #fca5a5; }
+  .gwp-sync-archived { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+  .gwp-sync-pending { background: #eff6ff; color: #1e40af; border-color: #bfdbfe; }
+
+  /* List / Plan vs Actual Matrix */
+  .gwp-group-block {
+      border: 1px solid var(--gwp-border);
+      border-radius: 10px;
+      margin-bottom: 12px;
+      overflow: hidden;
+  }
+  .gwp-group-header {
+      background: #f8fafc;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      gap: 10px;
+      border-bottom: 1px solid var(--gwp-border);
+  }
+  .gwp-group-header:hover { background: #f1f5f9; }
+  .gwp-group-title {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--gwp-brand);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+  }
+  .gwp-group-count {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #475569;
+      background: #e2e8f0;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+  }
+  /* Neutralize legacy global button:hover purple gradient inside Group Workplan */
+  .gwp-btn:hover,
+  .gwp-btn:focus {
+      transform: none;
+      box-shadow: none;
+      background-image: none;
+  }
+  .gwp-btn-primary:hover { background: var(--gwp-brand-mid) !important; color: #ffffff !important; box-shadow: 0 2px 8px rgba(30, 74, 45, 0.2) !important; }
+  .gwp-btn-outline:hover { background: var(--gwp-brand-soft) !important; color: var(--gwp-brand) !important; border-color: var(--gwp-brand-mid) !important; }
+  .gwp-btn-accent:hover { background: #115e59 !important; color: #ffffff !important; }
+  .gwp-btn-secondary:hover { background: #e2e8f0 !important; color: #0f172a !important; }
+  .gwp-btn-danger:hover { background: #fee2e2 !important; color: #b91c1c !important; }
+  .gwp-btn-icon:hover { background: #e2e8f0 !important; color: #0f172a !important; }
+  .gwp-btn-xs { padding: 5px 10px; font-size: 12px; }
+  .gwp-view-btn:hover { background: rgba(30, 74, 45, 0.08) !important; color: var(--gwp-brand) !important; transform: none !important; box-shadow: none !important; }
+  .gwp-view-btn.active:hover { background: #ffffff !important; color: var(--gwp-brand) !important; }
+  .gwp-modal-close:hover { background: rgba(255, 255, 255, 0.22) !important; color: #ffffff !important; transform: none !important; box-shadow: none !important; }
+
+  .gwp-matrix-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+  }
+  .gwp-matrix-table {
+      width: 100%;
+      min-width: 820px;
+      border-collapse: collapse;
+      table-layout: auto;
+      font-size: 12.5px;
+  }
+  .gwp-matrix-table th {
+      background: #1e4a2d !important;
+      color: #ffffff !important;
+      padding: 10px 10px;
+      text-align: left;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+  }
+  .gwp-matrix-table td {
+      padding: 10px 10px;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: middle;
+      overflow-wrap: break-word;
+  }
+  .gwp-col-title { width: 32%; min-width: 240px; }
+  .gwp-col-base { width: 13%; min-width: 105px; }
+  .gwp-col-status { width: 16%; min-width: 145px; }
+  .gwp-col-pct { width: 13%; min-width: 115px; }
+  .gwp-col-owner { width: 10%; min-width: 85px; }
+  .gwp-col-sync { width: 9%; min-width: 90px; }
+  .gwp-col-act { width: 7%; min-width: 68px; text-align: center; }
+  .gwp-td-title { min-width: 240px; max-width: 420px; }
+  .gwp-td-assignee { white-space: nowrap; }
+  .gwp-td-action { text-align: center; white-space: nowrap; }
+  .gwp-matrix-table tr:hover td { background: #f8fafc; }
+  .gwp-item-title-btn {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 2px 4px !important;
+      margin: -2px -4px !important;
+      border-radius: 6px;
+      text-align: left;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.45;
+      color: #0f172a !important;
+      cursor: pointer;
+      display: block;
+      width: fit-content;
+      max-width: 100%;
+      white-space: normal !important;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+      transform: none !important;
+      transition: color 0.15s ease, background-color 0.15s ease;
+  }
+  .gwp-item-title-btn:hover {
+      background: #ecfdf5 !important;
+      color: #1e4a2d !important;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      box-shadow: none !important;
+      transform: none !important;
+  }
+  .gwp-item-title-btn:focus-visible {
+      outline: 2px solid #2d6a4f !important;
+      outline-offset: 2px;
+      background: #ecfdf5 !important;
+      color: #1e4a2d !important;
+  }
+
+  /* Responsive Matrix -> Stacked Cards on Tablet / Mobile */
+  @media (max-width: 1024px) {
+      .gwp-matrix-scroll { overflow-x: visible; }
+      .gwp-matrix-table,
+      .gwp-matrix-table thead,
+      .gwp-matrix-table tbody,
+      .gwp-matrix-table tr,
+      .gwp-matrix-table td {
+          display: block;
+          width: 100%;
+          min-width: 0 !important;
+          max-width: none !important;
+          box-sizing: border-box;
+      }
+      .gwp-matrix-table thead { display: none; }
+      .gwp-matrix-table tr {
+          padding: 12px 14px;
+          border-bottom: 1px solid #e2e8f0;
+          background: #ffffff;
+      }
+      .gwp-matrix-table tr:last-child { border-bottom: none; }
+      .gwp-matrix-table td {
+          border: none;
+          padding: 4px 0;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 10px;
+      }
+      .gwp-matrix-table td::before {
+          content: attr(data-label);
+          font-size: 11.5px;
+          font-weight: 600;
+          color: #64748b;
+          flex-shrink: 0;
+      }
+      .gwp-matrix-table td.gwp-td-title {
+          display: block;
+          padding-bottom: 8px;
+          margin-bottom: 6px;
+          border-bottom: 1px dashed #e2e8f0;
+      }
+      .gwp-matrix-table td.gwp-td-title::before { display: none; }
+      .gwp-matrix-table td.gwp-td-action {
+          justify-content: flex-end;
+          padding-top: 8px;
+      }
+      .gwp-matrix-table td.gwp-td-action::before { display: none; }
+  }
+  .gwp-baseline-text { color: #475569; font-size: 12px; }
+  .gwp-progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 110px;
+  }
+  .gwp-progress-track {
+      flex: 1;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+  }
+  .gwp-progress-fill {
+      height: 100%;
+      background: #2d6a4f;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+  }
+  .gwp-progress-num {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #1e293b;
+      min-width: 34px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+  }
+  .gwp-inline-status {
+      margin: 0;
+      padding: 5px 8px;
+      border-radius: 7px;
+      border: 1px solid #cbd5e1;
+      font-size: 12px;
+      background: #ffffff;
+      color: #0f172a;
+      width: auto;
+      max-width: 185px;
+  }
+
+  /* Mini Dual-Bar Group Gantt */
+  .gwp-gantt-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+  }
+  .gwp-gantt-table {
+      width: 100%;
+      min-width: 900px;
+      table-layout: fixed;
+      border-collapse: collapse;
+      font-size: 12px;
+  }
+  .gwp-gantt-table th {
+      background: #1e4a2d !important;
+      color: #ffffff !important;
+      padding: 8px 4px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.2);
+      white-space: nowrap;
+  }
+  .gwp-gantt-title-th {
+      width: 34%;
+      text-align: left !important;
+      padding-left: 12px !important;
+  }
+  .gwp-gantt-month-th { width: 5.5%; }
+  .gwp-gantt-table th.gwp-gantt-cur-month {
+      background: #b45309 !important;
+      color: #ffffff !important;
+  }
+  .gwp-gantt-group-row td {
+      background: #f0fdf4 !important;
+      border: 1px solid #bbf7d0 !important;
+      padding: 8px 12px !important;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+  }
+  .gwp-gantt-group-row:hover td {
+      background: #dcfce7 !important;
+  }
+  .gwp-gantt-group-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+  }
+  .gwp-gantt-group-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      font-weight: 700;
+      font-size: 12.5px;
+      color: #1e4a2d;
+      line-height: 1.4;
+  }
+  .gwp-gantt-title-cell {
+      width: 34%;
+      padding: 8px 10px 8px 18px !important;
+      vertical-align: top !important;
+      overflow: hidden;
+      word-break: break-word;
+  }
+  .gwp-gantt-submeta {
+      margin-top: 5px;
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+  }
+  .gwp-gantt-track-cell {
+      padding: 4px 0 !important;
+      position: relative;
+      vertical-align: middle !important;
+  }
+  .gwp-gantt-item-row:hover td { background: #f8fafc; }
+  .gwp-gantt-table td {
+      border: 1px solid #e2e8f0;
+      padding: 6px 4px;
+      position: relative;
+      vertical-align: middle;
+  }
+  .gwp-gantt-month-cell {
+      width: 5.5%;
+      height: 36px;
+      padding: 0 !important;
+  }
+  .gwp-gantt-month-cell.is-current {
+      background: rgba(245, 158, 11, 0.08);
+      border-left: 2px solid #f59e0b;
+      border-right: 2px solid #f59e0b;
+  }
+  .gwp-dual-track {
+      position: relative;
+      height: 28px;
+      width: 100%;
+  }
+  .gwp-bar-baseline {
+      position: absolute;
+      top: 3px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.45);
+      border: 1px dashed #64748b;
+      box-sizing: border-box;
+  }
+  .gwp-bar-actual {
+      position: absolute;
+      top: 15px;
+      height: 10px;
+      border-radius: 999px;
+      background: #2d6a4f;
+  }
+  .gwp-bar-actual.is-ongoing { background: #2563eb; }
+  .gwp-bar-actual.is-postponed { background: #d97706; }
+  .gwp-bar-actual.is-cancelled { background: #64748b; opacity: 0.65; }
+  .gwp-bar-actual.is-not-started { background: #94a3b8; }
+  .gwp-gantt-now-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: #f59e0b;
+      z-index: 2;
+      pointer-events: none;
+  }
+  .gwp-gantt-legend {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: #475569;
+      margin-bottom: 10px;
+      align-items: center;
+  }
+  .gwp-legend-dot {
+      display: inline-block;
+      width: 18px;
+      height: 8px;
+      border-radius: 999px;
+      margin-right: 4px;
+      vertical-align: middle;
+  }
+
+  /* Kanban Board */
+  .gwp-kanban-toolbar {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 10px;
+  }
+  .gwp-kanban-board {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      padding-bottom: 6px;
+      align-items: start;
+  }
+  .gwp-kanban-board.gwp-kanban-cols-5 {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  @media (max-width: 1180px) {
+      .gwp-kanban-board,
+      .gwp-kanban-board.gwp-kanban-cols-5 {
+          display: flex;
+          overflow-x: auto;
+          scroll-snap-type: x proximity;
+      }
+      .gwp-kanban-col {
+          min-width: 240px;
+          flex: 1 0 240px;
+          scroll-snap-align: start;
+      }
+  }
+  .gwp-kanban-col {
+      min-width: 0;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      max-height: 68vh;
+  }
+  .gwp-kanban-col-head {
+      padding: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+  }
+  .gwp-kanban-cards {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow-y: auto;
+  }
+  .gwp-kanban-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 9px;
+      padding: 10px 12px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      cursor: pointer;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .gwp-kanban-card:hover {
+      border-color: #2d6a4f;
+      box-shadow: 0 4px 10px rgba(30, 74, 45, 0.1);
+  }
+  .gwp-kanban-card-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #0f172a;
+      margin: 6px 0;
+      line-height: 1.4;
+  }
+  .gwp-kanban-card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: #64748b;
+      gap: 6px;
+      flex-wrap: wrap;
+  }
+
+  /* Modals */
+  .gwp-modal-lg { max-width: 820px; width: 95%; padding: 0; overflow: hidden; border-radius: 14px; }
+  .gwp-modal-md { max-width: 620px; width: 95%; padding: 0; overflow: hidden; border-radius: 14px; }
+  .gwp-modal-header {
+      background: linear-gradient(135deg, #1e4a2d, #2d6a4f);
+      color: #ffffff;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+  }
+  .gwp-modal-header h3 { margin: 0; font-size: 17px; color: #ffffff !important; }
+  .gwp-modal-header p { margin: 3px 0 0; font-size: 12px; color: rgba(255,255,255,0.88); }
+  .gwp-modal-close {
+      width: auto;
+      margin: 0;
+      background: rgba(255,255,255,0.18);
+      color: #ffffff;
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 8px;
+      padding: 5px 12px;
+      cursor: pointer;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: none;
+  }
+  .gwp-modal-body {
+      padding: 18px 20px;
+      max-height: 68vh;
+      overflow-y: auto;
+      background: #ffffff;
+  }
+  /* Admin-Config-Style Grouped Checkbox Assignee Picker */
+  .gwp-picker-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+  }
+  .gwp-picker-search {
+      width: 100%;
+      padding: 7px 10px !important;
+      border: 1px solid #cbd5e1 !important;
+      border-radius: 8px !important;
+      font-size: 12.5px !important;
+      background: #f8fafc !important;
+      box-sizing: border-box;
+  }
+  .gwp-picker-summary {
+      font-size: 12px;
+      font-weight: 600;
+      color: #065f46;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 7px;
+      padding: 5px 10px;
+  }
+  .gwp-picker-list {
+      max-height: 210px;
+      overflow-y: auto;
+      padding-right: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+  }
+  .gwp-picker-group-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 10px;
+      background: #ecfdf5;
+      border: 1px solid #6ee7b7;
+      font-size: 12px;
+      font-weight: 700;
+      color: #065f46;
+      margin-top: 6px;
+      margin-bottom: 2px;
+      border-radius: 6px;
+      gap: 8px;
+  }
+  .gwp-picker-group-head:first-child { margin-top: 0; }
+  .gwp-picker-group-cnt {
+      font-size: 11px;
+      font-weight: 500;
+      color: #047857;
+      margin-left: 4px;
+  }
+  .gwp-picker-selectall {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      font-size: 11px;
+      color: #065f46;
+      margin: 0;
+      font-weight: 500;
+      white-space: nowrap;
+  }
+  .gwp-picker-selectall input {
+      width: 13px;
+      height: 13px;
+      accent-color: #10b981;
+      cursor: pointer;
+      margin: 0;
+  }
+
+  .gwp-modal-footer {
+      padding: 12px 20px;
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+  }
+  .gwp-modal-footer-split { justify-content: space-between; }
+  .gwp-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+  }
+  .gwp-field { display: flex; flex-direction: column; gap: 4px; }
+  .gwp-field-full { grid-column: 1 / -1; }
+  .gwp-field label { margin: 0; font-size: 12px; font-weight: 600; color: #334155; }
+  .gwp-field input, .gwp-field select, .gwp-field textarea {
+      margin: 0;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 13px;
+      color: #0f172a;
+      background: #ffffff;
+      box-sizing: border-box;
+  }
+  .gwp-range-row { display: flex; align-items: center; gap: 10px; }
+  .gwp-range-row input[type="range"] { flex: 1; padding: 0; }
+  .gwp-range-row input[type="number"] { width: 72px; text-align: right; font-variant-numeric: tabular-nums; }
+  .gwp-detail-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .gwp-baseline-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid #64748b;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+  }
+  .gwp-baseline-title { font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 6px; }
+  .gwp-baseline-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      font-size: 12px;
+      color: #475569;
+  }
+  .gwp-warn-box {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      margin-bottom: 12px;
+  }
+  .gwp-pull-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+  }
+  .gwp-pull-list { display: flex; flex-direction: column; gap: 10px; }
+  .gwp-pull-proj {
+      border: 1px solid #e2e8f0;
+      border-radius: 9px;
+      overflow: hidden;
+  }
+  .gwp-pull-proj-head {
+      background: #f8fafc;
+      padding: 9px 12px;
+      font-weight: 700;
+      font-size: 13px;
+      color: #1e4a2d;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+  }
+  .gwp-pull-act {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-top: 1px solid #f1f5f9;
+      font-size: 12.5px;
+  }
+  .gwp-pull-act input[type="checkbox"] { width: auto; margin: 0; }
+  .gwp-logs-section {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid #e2e8f0;
+  }
+  .gwp-logs-header h4 { margin: 0 0 8px; font-size: 13.5px; color: #1e293b; }
+  .gwp-note-composer {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr auto;
+      gap: 8px;
+      margin-bottom: 10px;
+  }
+  .gwp-note-composer input { margin: 0; padding: 7px 10px; font-size: 12.5px; border-radius: 8px; border: 1px solid #cbd5e1; }
+  .gwp-logs-list { display: flex; flex-direction: column; gap: 6px; max-height: 220px; overflow-y: auto; }
+  .gwp-log-row {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12px;
+  }
+  .gwp-log-meta { font-size: 11px; color: #64748b; margin-top: 2px; }
+  .gwp-muted { font-size: 12px; color: #64748b; }
+  .gwp-empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: #64748b;
+      font-size: 13.5px;
+  }
+
+  @media (max-width: 1024px) {
+      .gwp-kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+      .gwp-kpi-strip { grid-template-columns: 1fr; }
+      .gwp-form-grid { grid-template-columns: 1fr; }
+      .gwp-baseline-grid { grid-template-columns: 1fr; }
+      .gwp-note-composer { grid-template-columns: 1fr; }
+      .gwp-header-card { padding: 12px 14px; }
+      .gwp-toolbar { padding: 10px 12px; }
+      .gwp-filters select, .gwp-search-input { max-width: 100%; width: 100%; }
+  }
 </style>
 
 <script>
@@ -2166,7 +3136,7 @@ var APP_LOGO_B64 = "logo.png";
         <b>S-MES</b> ระบบบริหารจัดการและประเมินผลเชิงยุทธศาสตร์<br>
         สงวนลิขสิทธิ์ &copy; 2026 สำนักงานศึกษาธิการจังหวัดสระบุรี<br>
         ออกแบบและพัฒนาระบบโดย : กลุ่มนโยบายและแผน<br>
-        <small id="portal-version-tag-login" style="color:#94a3b8; font-size:11px;">v2.26.2</small>
+        <small id="portal-version-tag-login" style="color:#94a3b8; font-size:11px;">v2.27.0</small>
       </div>
     </div>
     
@@ -2396,6 +3366,7 @@ var APP_LOGO_B64 = "logo.png";
     <span class="icon">🧮</span> <span class="text">จัดสรร/โยกงบประมาณ</span>
   </button></li>
   <li><button type="button" class="menu-item" id="menu-gantt" onclick="switchAppSection('gantt')">📅 ติดตามแผนงาน (Gantt)</button></li>
+  <li><button type="button" class="menu-item" id="menu-group-workplan" onclick="switchAppSection('group-workplan')" title="แผนการปฏิบัติงานจริงรายกลุ่มงาน (กิจกรรมโครงการ งานประจำ และงานเฉพาะกิจ)">🗂️ แผนงานรายกลุ่ม</button></li>
   <li><button type="button" class="menu-item" id="menu-activity-plan" onclick="switchAppSection('activity-plan')">💰 วางแผนกิจกรรม</button></li>
   <li><button type="button" class="menu-item" id="menu-public-projects" onclick="switchAppSection('public-projects')">
     <span class="icon">🌐</span> <span class="text">โครงการทั้งหมด</span>
@@ -4026,6 +4997,95 @@ var APP_LOGO_B64 = "logo.png";
                   <tr><td colspan="13" class="loading">กำลังดึงข้อมูลแผนงาน...</td></tr>
                 </tbody>
               </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- 🗂️ ระบบแผนการปฏิบัติงานและการติดตามผลรายกลุ่มงาน (Group Operational Workplan) -->
+        <div id="app-group-workplan" class="app-section hidden">
+          <div class="gwp-shell">
+            <!-- Header & Actions -->
+            <div class="gwp-header-card">
+              <div class="gwp-header-title">
+                <h3>🗂️ แผนงานรายกลุ่ม <span class="gwp-subtitle-chip" id="gwp-active-group-chip">กำลังโหลด...</span></h3>
+                <p>ติดตามผลการปฏิบัติงานจริงแยกตาม 3 ประเภท: กิจกรรมโครงการ (Model 2), งานประจำ และงานเฉพาะกิจ</p>
+              </div>
+              <div class="gwp-header-actions">
+                <button type="button" class="gwp-btn gwp-btn-primary" id="btn-gwp-add-item" onclick="openGwpQuickAddModal()">➕ เพิ่มงานกลุ่ม</button>
+                <button type="button" class="gwp-btn gwp-btn-outline" id="btn-gwp-pull-sync" onclick="openGwpPullModal()">🔄 ดึงกิจกรรมจาก Gantt</button>
+                <button type="button" class="gwp-btn gwp-btn-accent hidden" id="btn-gwp-push-gantt" onclick="openGwpPushModal()" title="เฉพาะเจ้าของโครงการหรือ Admin เท่านั้น">📤 ซิงค์สถานะกลับ Gantt</button>
+                <button type="button" class="gwp-btn gwp-btn-icon hidden" id="btn-gwp-admins" onclick="openGwpAdminsModal()" title="จัดการผู้ดูแลแผนงานรายกลุ่ม (GroupWorkAdmins)" aria-label="จัดการผู้ดูแลแผนงานรายกลุ่ม">⚙️</button>
+              </div>
+            </div>
+
+            <!-- Segmented KPI Strip (3 Separate Buckets + Overdue/Drift) -->
+            <div class="gwp-kpi-strip" id="gwp-kpi-strip">
+              <div class="gwp-kpi-card gwp-kpi-project">
+                <div class="gwp-kpi-label">📋 กิจกรรมโครงการ (Model 2)</div>
+                <div class="gwp-kpi-value" id="gwp-kpi-proj-pct">0%</div>
+                <div class="gwp-kpi-meta" id="gwp-kpi-proj-meta">0 / 0 รายการเสร็จสิ้น</div>
+              </div>
+              <div class="gwp-kpi-card gwp-kpi-routine">
+                <div class="gwp-kpi-label">🔁 งานประจำกลุ่ม</div>
+                <div class="gwp-kpi-value" id="gwp-kpi-routine-count">0</div>
+                <div class="gwp-kpi-meta" id="gwp-kpi-routine-meta">เสร็จสิ้น 0 • กำลังทำ 0</div>
+              </div>
+              <div class="gwp-kpi-card gwp-kpi-adhoc">
+                <div class="gwp-kpi-label">⚡ งานเฉพาะกิจ / สั่งการ</div>
+                <div class="gwp-kpi-value" id="gwp-kpi-adhoc-count">0</div>
+                <div class="gwp-kpi-meta" id="gwp-kpi-adhoc-meta">เสร็จสิ้น 0 • กำลังทำ 0</div>
+              </div>
+              <div class="gwp-kpi-card gwp-kpi-alert">
+                <div class="gwp-kpi-label">⚠️ เลยกำหนด / รอซิงค์</div>
+                <div class="gwp-kpi-value" id="gwp-kpi-alert-count">0</div>
+                <div class="gwp-kpi-meta" id="gwp-kpi-alert-meta">เลยกำหนด 0 • แผนเปลี่ยน 0</div>
+              </div>
+            </div>
+
+            <!-- Local Filter Bar & View Switcher -->
+            <div class="gwp-toolbar">
+              <div class="gwp-filters">
+                <select id="gwp-filter-type" onchange="renderGroupWorkplanView()" aria-label="ประเภทงาน">
+                  <option value="all">ทุกประเภทงาน</option>
+                  <option value="PROJECT">📋 กิจกรรมโครงการ</option>
+                  <option value="ROUTINE">🔁 งานประจำ</option>
+                  <option value="ADHOC">⚡ งานเฉพาะกิจ</option>
+                </select>
+                <select id="gwp-filter-project" onchange="renderGroupWorkplanView()" aria-label="โครงการแม่">
+                  <option value="all">ทุกโครงการ</option>
+                </select>
+                <select id="gwp-filter-status" onchange="renderGroupWorkplanView()" aria-label="สถานะ">
+                  <option value="all">ทุกสถานะ</option>
+                  <option value="ยังไม่ได้ดำเนินการ">ยังไม่ได้ดำเนินการ</option>
+                  <option value="อยู่ระหว่างดำเนินการ">อยู่ระหว่างดำเนินการ</option>
+                  <option value="เสร็จสิ้น">เสร็จสิ้น</option>
+                  <option value="เลื่อนการดำเนินงาน">เลื่อนการดำเนินงาน</option>
+                  <option value="ยกเลิกกิจกรรม">ยกเลิกกิจกรรม</option>
+                </select>
+                <select id="gwp-filter-assignee" onchange="renderGroupWorkplanView()" aria-label="ผู้รับผิดชอบ">
+                  <option value="all">ผู้รับผิดชอบทั้งหมด</option>
+                </select>
+                <label class="gwp-toggle-pill" title="แสดงเฉพาะรายการที่แผนต้นทางเปลี่ยนแปลงหรือรอซิงค์">
+                  <input type="checkbox" id="gwp-filter-drift" onchange="renderGroupWorkplanView()">
+                  <span>เฉพาะ Drift / รอซิงค์</span>
+                </label>
+                <input type="text" id="gwp-filter-search" oninput="renderGroupWorkplanView()" placeholder="🔍 ค้นหาชื่อกิจกรรม / แท็ก / เลขคำสั่ง..." class="gwp-search-input">
+              </div>
+
+              <div class="gwp-view-switcher" role="tablist" aria-label="มุมมองแผนงานรายกลุ่ม">
+                <button type="button" class="gwp-view-btn active" id="gwp-tab-list" onclick="switchGwpView('list')" role="tab" aria-selected="true">📋 ตารางแผน vs จริง</button>
+                <button type="button" class="gwp-view-btn" id="gwp-tab-gantt" onclick="switchGwpView('gantt')" role="tab" aria-selected="false">📅 Gantt กลุ่ม</button>
+                <button type="button" class="gwp-view-btn" id="gwp-tab-kanban" onclick="switchGwpView('kanban')" role="tab" aria-selected="false">🗂️ Kanban</button>
+              </div>
+            </div>
+
+            <!-- Main View Container -->
+            <div class="gwp-content-card">
+              <div id="gwp-view-list" class="gwp-view-panel">
+                <div class="loading">กำลังโหลดข้อมูลแผนงานรายกลุ่ม...</div>
+              </div>
+              <div id="gwp-view-gantt" class="gwp-view-panel hidden"></div>
+              <div id="gwp-view-kanban" class="gwp-view-panel hidden"></div>
             </div>
           </div>
         </div>
@@ -7052,7 +8112,7 @@ var APP_LOGO_B64 = "logo.png";
           <b>S-MES</b> ระบบบริหารจัดการและประเมินผลเชิงยุทธศาสตร์<br>
           สงวนลิขสิทธิ์ &copy; 2026 สำนักงานศึกษาธิการจังหวัดสระบุรี<br>
           <span style="font-size: 11px; color: #94a3b8; display: inline-block; margin-top: 5px;">ออกแบบและพัฒนาระบบโดย : กลุ่มนโยบายและแผน</span><br>
-          <small id="portal-version-tag" style="color:#94a3b8; font-size:11px;">v2.26.2</small>
+          <small id="portal-version-tag" style="color:#94a3b8; font-size:11px;">v2.27.0</small>
         </div>
       </div>
       <button id="btn-back-to-top" onclick="scrollToTop()" style="display: none; position: fixed; bottom: 30px; right: 30px; z-index: 9999; border: none; outline: none; background-color: #f59e0b; color: white; cursor: pointer; padding: 15px; border-radius: 50%; font-size: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); transition: background-color 0.3s; width: 50px; height: 50px; align-items: center; justify-content: center;">
@@ -7285,7 +8345,7 @@ var APP_LOGO_B64 = "logo.png";
     // ==========================================
     window.SmesCache = (function() {
         var DB_NAME = 'SMES_OfflineCache_DB';
-        var DB_VERSION = 1;
+        var DB_VERSION = 2;
         var isSupported = typeof window !== 'undefined' && 'indexedDB' in window;
         var dbPromise = null;
         var memoryCache = new Map();
@@ -7299,6 +8359,7 @@ var APP_LOGO_B64 = "logo.png";
             reports:  'reports_store',
             oit:      'oit_store',
             km:       'km_store',
+            groupWorkplan: 'groupWorkplan_store',
             general:  'general_store'
         };
 
@@ -7363,7 +8424,14 @@ var APP_LOGO_B64 = "logo.png";
             'getKmGroupAdmins':        { store: 'km',       ttl: 30 },
             'getPublicKmCatalog':      { store: 'km',       ttl: 30 },
             'getKmArticleFeedbacks':   { store: 'km',       ttl: 10 },
-            'getKmActionPlans':        { store: 'km',       ttl: 30 }
+            'getKmActionPlans':        { store: 'km',       ttl: 30 },
+
+            // Group Operational Workplan (TTL: 15-30 Mins)
+            'getGroupWorkplanWorkspace':      { store: 'groupWorkplan', ttl: 15 },
+            'getGroupWorkplanSummary':        { store: 'groupWorkplan', ttl: 15 },
+            'getGroupWorkplanSyncCandidates': { store: 'groupWorkplan', ttl: 15 },
+            'getGroupWorkItemLogs':           { store: 'groupWorkplan', ttl: 15 },
+            'getGroupWorkAdmins':             { store: 'groupWorkplan', ttl: 30 }
         };
 
         var MUTATION_MAP = {
@@ -7442,7 +8510,18 @@ var APP_LOGO_B64 = "logo.png";
             'saveKmArticleFeedback':       ['km'],
             'seedRecommendedKmCategories': ['km'],
             'saveKmActionPlan':            ['km'],
-            'deleteKmActionPlan':          ['km']
+            'deleteKmActionPlan':          ['km'],
+
+            // Group Operational Workplan Mutations
+            'pullProjectActivitiesToWorkplan': ['groupWorkplan'],
+            'syncWorkplanBaseline':            ['groupWorkplan'],
+            'saveGroupWorkItem':               ['groupWorkplan'],
+            'updateGroupWorkItemStatus':       ['groupWorkplan'],
+            'deleteGroupWorkItem':             ['groupWorkplan'],
+            'addGroupWorkItemNote':            ['groupWorkplan'],
+            'saveGroupWorkAdmin':              ['groupWorkplan'],
+            'carryOverGroupWorkItems':         ['groupWorkplan'],
+            'pushWorkplanStatusToGantt':       ['groupWorkplan', 'reports', 'projects']
         };
 
         function getDb() {
@@ -8554,11 +9633,11 @@ function switchAppSection(section) {
     
     var globalFilterBox = document.getElementById('global-filter-box'); 
     if (globalFilterBox) { 
-        globalFilterBox.style.display = (section === 'overview' || section === 'projects' || section === 'reports' || section === 'gantt' || section === 'docs' || section === 'public-projects') ? 'flex' : 'none'; 
+        globalFilterBox.style.display = (section === 'overview' || section === 'projects' || section === 'reports' || section === 'gantt' || section === 'group-workplan' || section === 'docs' || section === 'public-projects') ? 'flex' : 'none'; 
     }
     var groupFilterBox = document.getElementById('group-filter-container'); 
     if (groupFilterBox) { 
-        groupFilterBox.style.display = (section === 'overview' || section === 'gantt') ? 'block' : 'none'; 
+        groupFilterBox.style.display = (section === 'overview' || section === 'gantt' || section === 'group-workplan') ? 'block' : 'none'; 
     }
     
     var tracker = document.getElementById('form-nav-tracker');
@@ -8578,6 +9657,11 @@ function switchAppSection(section) {
         var bt = document.getElementById('breadcrumb-text'); if(bt) bt.innerText = "หน้าแรก / ติดตามแผนงาน"; 
         var pt = document.getElementById('page-title-text'); if(pt) pt.innerText = "Gantt Chart (ภาพรวม)"; 
         loadGanttTrackingData(); 
+    }
+    else if (section === 'group-workplan') {
+        var bt = document.getElementById('breadcrumb-text'); if(bt) bt.innerText = "หน้าแรก / แผนงานรายกลุ่ม";
+        var pt = document.getElementById('page-title-text'); if(pt) pt.innerText = "แผนงานรายกลุ่ม (Group Operational Workplan)";
+        loadGroupWorkplanWorkspace();
     }
     else if (section === 'docs') { 
         var bt = document.getElementById('breadcrumb-text'); if(bt) bt.innerText = "หน้าแรก / เอกสารเผยแพร่"; 
@@ -13392,6 +14476,7 @@ function doLogout() {
           if (window.SmesCache && typeof window.SmesCache.clearAll === 'function') {
               window.SmesCache.clearAll();
           }
+          if (typeof resetGroupWorkplanState_ === 'function') resetGroupWorkplanState_();
 
           sessionStorage.removeItem('eMENSCR_Token'); 
           sessionStorage.removeItem('eMENSCR_Role'); 
@@ -13818,6 +14903,8 @@ function doSaveNewPassword() {
       var sourceLabel = "ระบบคำนวณอัตโนมัติ";
       if (source === 'quick_modal') {
         sourceLabel = "⚡ อัปเดตด่วนหน้างาน (Quick Modal)";
+      } else if (source === 'group_workplan') {
+        sourceLabel = "🗂️ แผนงานรายกลุ่ม (Group Workplan)";
       } else if (source === 'quarterly_report') {
         sourceLabel = "📋 รายงานผลไตรมาส (ทางการ)";
       }
@@ -13997,7 +15084,7 @@ function doSaveNewPassword() {
           <td style="padding:10px; text-align:center; font-weight:600; color:#64748b;">${idx+1}</td>
           <td style="padding:10px; font-weight:600; color:#1e293b;">
             ${safeTxt(a.name)}
-            ${item.updatedAt ? `<div style="font-size:10px; color:#94a3b8; font-weight:normal; margin-top:2px;">🕒 ล่าสุด: ${new Date(item.updatedAt).toLocaleDateString('th-TH')} (${item.source === 'quick_modal' ? '⚡ Quick' : '📋 รายงาน'})</div>` : ''}
+            ${item.updatedAt ? `<div style="font-size:10px; color:#94a3b8; font-weight:normal; margin-top:2px;">🕒 ล่าสุด: ${new Date(item.updatedAt).toLocaleDateString('th-TH')} (${item.source === 'quick_modal' ? '⚡ Quick' : (item.source === 'group_workplan' ? '🗂️ แผนกลุ่ม' : '📋 รายงาน')})</div>` : ''}
           </td>
           <td style="padding:10px; text-align:center; color:#64748b; font-size:12px;">${safeTxt(a.duration || '-')}</td>
           <td style="padding:10px; text-align:center;">
@@ -29602,6 +30689,1346 @@ function renderPublicKmCatalog() {
             + '</div>';
     }).join('');
 }
+
+// ============================================================================
+// 🗂️ GROUP OPERATIONAL WORKPLAN & EXECUTION TRACKER (v2.27.0)
+// Option A RBAC: pushWorkplanStatusToGantt is strictly Project Owner || Admin
+// ============================================================================
+var gwpState = {
+    view: 'list',
+    items: [],
+    projects: [],
+    summary: null,
+    permissions: { isAdmin: false, isGroupHead: false, isCoordinator: false, canEdit: true, canPushAny: false, managedGroupIds: [] },
+    syncCandidates: [],
+    admins: [],
+    collapsedGroups: {},
+    showCancelledKanban: false,
+    currentItemId: null,
+    fiscalYear: '',
+    groupFilter: 'all'
+};
+
+var GWP_STATUSES = [
+    'ยังไม่ได้ดำเนินการ',
+    'อยู่ระหว่างดำเนินการ',
+    'เสร็จสิ้น',
+    'เลื่อนการดำเนินงาน',
+    'ยกเลิกกิจกรรม'
+];
+
+var GWP_FISCAL_MONTHS = [
+    { label: 'ต.ค.', calMonth: 9 },
+    { label: 'พ.ย.', calMonth: 10 },
+    { label: 'ธ.ค.', calMonth: 11 },
+    { label: 'ม.ค.', calMonth: 0 },
+    { label: 'ก.พ.', calMonth: 1 },
+    { label: 'มี.ค.', calMonth: 2 },
+    { label: 'เม.ย.', calMonth: 3 },
+    { label: 'พ.ค.', calMonth: 4 },
+    { label: 'มิ.ย.', calMonth: 5 },
+    { label: 'ก.ค.', calMonth: 6 },
+    { label: 'ส.ค.', calMonth: 7 },
+    { label: 'ก.ย.', calMonth: 8 }
+];
+
+var GWP_GROUP_NAME_TO_ID = {
+    'กลุ่มนโยบายและแผน': 'GRP_PLAN',
+    'กลุ่มอำนวยการ': 'GRP_ADMIN',
+    'กลุ่มบริหารงานบุคคล': 'GRP_HR',
+    'กลุ่มพัฒนาการศึกษา': 'GRP_DEV',
+    'กลุ่มนิเทศ ติดตาม และประเมินผล': 'GRP_SUPERVISE',
+    'กลุ่มส่งเสริมการศึกษาเอกชน': 'GRP_PRIVATE',
+    'กลุ่มลูกเสือ ยุวกาชาด และกิจการนักเรียน': 'GRP_SCOUT',
+    'หน่วยตรวจสอบภายใน': 'GRP_AUDIT',
+    'อื่นๆ': 'GRP_OTHER'
+};
+
+function gwpEsc_(v) {
+    return typeof escapeHtml === 'function' ? escapeHtml(v === null || v === undefined ? '' : String(v)) : String(v || '');
+}
+
+function gwpToken_() {
+    return sessionStorage.getItem('eMENSCR_Token') || sessionStorage.getItem('token') || '';
+}
+
+function gwpCurrentRole_() {
+    return String(sessionStorage.getItem('eMENSCR_Role') || 'User').trim();
+}
+
+function gwpCurrentUser_() {
+    return String(sessionStorage.getItem('eMENSCR_User') || sessionStorage.getItem('eMENSCR_Username') || '').trim();
+}
+
+function gwpResolveGroupId_(nameOrId) {
+    var val = String(nameOrId || '').trim();
+    if (!val || val === 'all') return 'all';
+    if (val.indexOf('GRP_') === 0) return val;
+    return GWP_GROUP_NAME_TO_ID[val] || 'GRP_OTHER';
+}
+
+function gwpGetGlobalFilters_() {
+    var yrEl = document.getElementById('global-year-filter');
+    var grpEl = document.getElementById('global-group-filter');
+    var fy = yrEl && yrEl.value ? String(yrEl.value).trim() : String((new Date()).getFullYear() + 543);
+    var grpName = grpEl && grpEl.value ? String(grpEl.value).trim() : 'all';
+    return { fiscalYear: fy, groupName: grpName, groupId: gwpResolveGroupId_(grpName) };
+}
+
+function gwpNormItem_(raw) {
+    if (!raw) return null;
+    var meta = raw.checklistAndEvidence || raw.checklist_and_evidence || {};
+    if (typeof meta === 'string') {
+        try { meta = JSON.parse(meta); } catch (e) { meta = {}; }
+    }
+    var assignees = raw.assigneeUsernames || raw.assignee_usernames || [];
+    if (typeof assignees === 'string') {
+        try { assignees = JSON.parse(assignees); } catch (e) { assignees = assignees.split(',').map(function(s){ return s.trim(); }).filter(Boolean); }
+    }
+    var collabs = raw.collabGroupIds || raw.collab_group_ids || [];
+    if (typeof collabs === 'string') {
+        try { collabs = JSON.parse(collabs); } catch (e) { collabs = []; }
+    }
+    return {
+        itemId: raw.itemId || raw.item_id || '',
+        fiscalYear: String(raw.fiscalYear || raw.fiscal_year || ''),
+        groupId: raw.groupId || raw.group_id || '',
+        groupName: raw.groupName || raw.group_name || raw.groupId || '',
+        sourceType: String(raw.sourceType || raw.source_type || 'ROUTINE').toUpperCase(),
+        refKey: raw.refKey || raw.ref_key || '',
+        projectId: raw.projectId || raw.project_id || '',
+        projectName: raw.projectNameSnapshot || raw.project_name_snapshot || raw.projectName || '',
+        activityUid: raw.activityUid || raw.activity_uid || '',
+        activityIndex: raw.activityIndexSnapshot !== undefined ? raw.activityIndexSnapshot : raw.activity_index_snapshot,
+        syncState: String(raw.syncState || raw.sync_state || 'LOCAL').toUpperCase(),
+        title: raw.title || '',
+        workstreamTag: raw.workstreamTag || raw.workstream_tag || '',
+        recurrenceType: raw.recurrenceType || raw.recurrence_type || 'NONE',
+        originRef: raw.originRef || raw.origin_ref || '',
+        planDurationText: raw.planDurationText || raw.plan_duration_text || '',
+        planStartDate: raw.planStartDate || raw.plan_start_date || '',
+        planEndDate: raw.planEndDate || raw.plan_end_date || '',
+        planBudget: raw.planBudget !== undefined ? raw.planBudget : (raw.plan_budget || 0),
+        actualStartDate: raw.actualStartDate || raw.actual_start_date || '',
+        actualEndDate: raw.actualEndDate || raw.actual_end_date || '',
+        officialStatus: raw.officialStatus || raw.official_status || 'ยังไม่ได้ดำเนินการ',
+        actualPct: Math.max(0, Math.min(100, Number(raw.actualPct !== undefined ? raw.actualPct : (raw.actual_pct || 0)) || 0)),
+        priority: String(raw.priority || 'MEDIUM').toUpperCase(),
+        assignees: Array.isArray(assignees) ? assignees : [],
+        collabGroupIds: Array.isArray(collabs) ? collabs : [],
+        actualNote: raw.actualNote || raw.actual_note || '',
+        meta: meta || {},
+        canPush: Boolean(raw.can_push_gantt || raw.canPush || raw.can_push),
+        canEdit: raw.can_edit !== false && raw.canEdit !== false,
+        canDelete: raw.can_delete !== false && raw.canDelete !== false,
+        isCollabView: Boolean(raw.is_collab_view || raw.isCollabView),
+        isProjectOwner: Boolean(raw.isProjectOwner || raw.is_project_owner || raw.can_push_gantt),
+        isPendingPush: Boolean(raw.isPendingPush || raw.is_pending_push || (raw.lastPushedStatus && raw.lastPushedStatus !== (raw.officialStatus || raw.official_status))),
+        isOverdue: Boolean(raw.isOverdue || raw.is_overdue),
+        updatedBy: raw.updatedBy || raw.updated_by || '',
+        updatedAt: raw.updatedAt || raw.updated_at || '',
+        isActive: raw.isActive !== false && raw.is_active !== false
+    };
+}
+
+function gwpStatusClass_(st) {
+    if (st === 'เสร็จสิ้น') return 'gwp-status-done';
+    if (st === 'อยู่ระหว่างดำเนินการ') return 'gwp-status-ongoing';
+    if (st === 'เลื่อนการดำเนินงาน') return 'gwp-status-postponed';
+    if (st === 'ยกเลิกกิจกรรม') return 'gwp-status-cancelled';
+    return 'gwp-status-not-started';
+}
+
+function gwpTypeBadge_(type) {
+    if (type === 'PROJECT') return '<span class="gwp-pill gwp-type-project">📋 โครงการ</span>';
+    if (type === 'ADHOC') return '<span class="gwp-pill gwp-type-adhoc">⚡ เฉพาะกิจ</span>';
+    return '<span class="gwp-pill gwp-type-routine">🔁 งานประจำ</span>';
+}
+
+function gwpSyncBadge_(item) {
+    if (item.sourceType !== 'PROJECT') return '';
+    if (item.syncState === 'OUT_OF_SYNC') return '<span class="gwp-pill gwp-sync-out" title="แผนต้นทางใน Gantt เปลี่ยนแปลง">⚠️ แผนเปลี่ยน</span>';
+    if (item.syncState === 'ORPHANED') return '<span class="gwp-pill gwp-sync-orphaned" title="ไม่พบกิจกรรมในโครงการต้นทาง">❗ ต้นทางหาย</span>';
+    if (item.syncState === 'ARCHIVED_PROJECT') return '<span class="gwp-pill gwp-sync-archived" title="โครงการต้นทางถูกจัดเก็บแล้ว">📦 จัดเก็บแล้ว</span>';
+    if (item.isPendingPush) {
+        if (gwpState.permissions.isAdmin || item.isProjectOwner || item.canPush) {
+            return '<span class="gwp-pill gwp-sync-pending" title="สถานะต่างจากที่ซิงค์ล่าสุด กดซิงค์กลับ Gantt ได้">📤 รอซิงค์</span>';
+        }
+        return '<span class="gwp-pill gwp-sync-pending" title="เฉพาะเจ้าของโครงการหรือ Admin เท่านั้นที่ซิงค์กลับ Gantt ได้">รอเจ้าของโครงการ/Admin ซิงค์</span>';
+    }
+    return '<span class="gwp-pill gwp-sync-synced">✓ ซิงค์แล้ว</span>';
+}
+
+function gwpCheckIsOverdue_(item) {
+    if (item.isOverdue) return true;
+    if (item.officialStatus === 'เสร็จสิ้น' || item.officialStatus === 'ยกเลิกกิจกรรม') return false;
+    var target = item.actualEndDate || item.planEndDate;
+    if (!target) return false;
+    var d = new Date(target);
+    if (isNaN(d.getTime())) return false;
+    var today = new Date();
+    today.setHours(0, 0, 0, 0);
+    return d < today;
+}
+
+function loadGroupWorkplanWorkspace(forceRefresh) {
+    var container = document.getElementById('gwp-view-list');
+    if (container) container.innerHTML = '<div class="loading">กำลังโหลดข้อมูลแผนงานรายกลุ่ม...</div>';
+    var f = gwpGetGlobalFilters_();
+    gwpState.fiscalYear = f.fiscalYear;
+    gwpState.groupFilter = f.groupId;
+
+    var chip = document.getElementById('gwp-active-group-chip');
+    if (chip) chip.innerText = (f.groupName === 'all' ? 'ทุกกลุ่มงาน' : f.groupName) + ' • ปีงบ ' + f.fiscalYear;
+
+    if (forceRefresh && window.SmesCache && typeof window.SmesCache.invalidateStores === 'function') {
+        window.SmesCache.invalidateStores(['groupWorkplan']);
+    }
+
+    var token = gwpToken_();
+    if (typeof google === 'undefined' || !google.script || !google.script.run) {
+        if (container) container.innerHTML = '<div class="gwp-empty-state">ไม่สามารถเชื่อมต่อระบบเซิร์ฟเวอร์ได้</div>';
+        return;
+    }
+
+    google.script.run
+        .withSuccessHandler(function(res) {
+            if (!res || res.success === false) {
+                var msg = (res && (res.message || res.error)) ? res.message || res.error : 'ไม่สามารถโหลดข้อมูลแผนงานรายกลุ่มได้';
+                if (container) container.innerHTML = '<div class="gwp-empty-state">⚠️ ' + gwpEsc_(msg) + '</div>';
+                return;
+            }
+            var data = res.data || res;
+            var rawItems = data.items || [];
+            gwpState.items = rawItems.map(gwpNormItem_).filter(function(x) { return x && x.isActive; });
+            gwpState.projects = data.projects || [];
+            gwpState.summary = data.summary || data.kpi || null;
+
+            var isAdmin = (gwpCurrentRole_() === 'Admin') || Boolean(data.permissions && data.permissions.isAdmin);
+            var hasPushableItem = gwpState.items.some(function(it) { return it.sourceType === 'PROJECT' && (it.canPush || it.isProjectOwner); });
+            var canPushAny = isAdmin || Boolean(data.permissions && (data.permissions.canPushToGantt || data.permissions.canPushAny)) || hasPushableItem;
+            gwpState.permissions = {
+                isAdmin: isAdmin,
+                isGroupHead: Boolean(data.permissions && data.permissions.isGroupHead),
+                isCoordinator: Boolean(data.permissions && data.permissions.isCoordinator),
+                canEdit: !(data.permissions && data.permissions.canEdit === false),
+                canPushAny: canPushAny,
+                managedGroupIds: (data.permissions && data.permissions.managedGroupIds) || []
+            };
+            gwpState.allUsers = Array.isArray(data.allUsers) ? data.allUsers : (Array.isArray(data.members) ? data.members : []);
+            gwpState.currentGroupId = data.currentGroupId || f.groupId || '';
+
+            var pushBtn = document.getElementById('btn-gwp-push-gantt');
+            if (pushBtn) pushBtn.classList.toggle('hidden', !canPushAny);
+            var admBtn = document.getElementById('btn-gwp-admins');
+            if (admBtn) admBtn.classList.toggle('hidden', !isAdmin);
+
+            populateGwpFilterDropdowns_();
+            renderGwpKpiStrip_();
+            renderGroupWorkplanView();
+        })
+        .withFailureHandler(function(err) {
+            var msg = (err && err.message) ? err.message : String(err || 'เกิดข้อผิดพลาด');
+            if (container) container.innerHTML = '<div class="gwp-empty-state">⚠️ โหลดข้อมูลล้มเหลว: ' + gwpEsc_(msg) + '</div>';
+        })
+        .getGroupWorkplanWorkspace(token, { fiscalYear: f.fiscalYear, groupId: f.groupId, groupName: f.groupName });
+}
+
+function populateGwpFilterDropdowns_() {
+    var projSel = document.getElementById('gwp-filter-project');
+    if (projSel) {
+        var curP = projSel.value || 'all';
+        var projMap = {};
+        gwpState.items.forEach(function(it) {
+            if (it.projectId) projMap[it.projectId] = it.projectName || it.projectId;
+        });
+        var pOpts = '<option value="all">ทุกโครงการ</option>';
+        Object.keys(projMap).sort().forEach(function(pid) {
+            pOpts += '<option value="' + gwpEsc_(pid) + '">' + gwpEsc_(projMap[pid]) + '</option>';
+        });
+        projSel.innerHTML = pOpts;
+        projSel.value = projMap[curP] ? curP : 'all';
+    }
+
+    var assSel = document.getElementById('gwp-filter-assignee');
+    if (assSel) {
+        var curA = assSel.value || 'all';
+        var assSet = {};
+        gwpState.items.forEach(function(it) {
+            (it.assignees || []).forEach(function(u) { if (u) assSet[u] = true; });
+        });
+        var aOpts = '<option value="all">ผู้รับผิดชอบทั้งหมด</option>';
+        Object.keys(assSet).sort().forEach(function(u) {
+            aOpts += '<option value="' + gwpEsc_(u) + '">' + gwpEsc_(u) + '</option>';
+        });
+        assSel.innerHTML = aOpts;
+        assSel.value = assSet[curA] ? curA : 'all';
+    }
+}
+
+function renderGwpKpiStrip_() {
+    var items = gwpState.items;
+    var proj = items.filter(function(i) { return i.sourceType === 'PROJECT' && i.officialStatus !== 'ยกเลิกกิจกรรม'; });
+    var projDone = proj.filter(function(i) { return i.officialStatus === 'เสร็จสิ้น'; }).length;
+    var projPct = proj.length ? Math.round((projDone / proj.length) * 100) : 0;
+
+    var rout = items.filter(function(i) { return i.sourceType === 'ROUTINE'; });
+    var routDone = rout.filter(function(i) { return i.officialStatus === 'เสร็จสิ้น'; }).length;
+    var routOngoing = rout.filter(function(i) { return i.officialStatus === 'อยู่ระหว่างดำเนินการ'; }).length;
+
+    var adhoc = items.filter(function(i) { return i.sourceType === 'ADHOC'; });
+    var adhocDone = adhoc.filter(function(i) { return i.officialStatus === 'เสร็จสิ้น'; }).length;
+    var adhocOngoing = adhoc.filter(function(i) { return i.officialStatus === 'อยู่ระหว่างดำเนินการ'; }).length;
+
+    var overdue = items.filter(gwpCheckIsOverdue_).length;
+    var drift = items.filter(function(i) { return i.syncState === 'OUT_OF_SYNC' || i.syncState === 'ORPHANED' || i.isPendingPush; }).length;
+
+    var set = function(id, txt) { var el = document.getElementById(id); if (el) el.innerText = txt; };
+    set('gwp-kpi-proj-pct', projPct + '%');
+    set('gwp-kpi-proj-meta', projDone + ' / ' + proj.length + ' รายการเสร็จสิ้น');
+    set('gwp-kpi-routine-count', String(rout.length));
+    set('gwp-kpi-routine-meta', 'เสร็จสิ้น ' + routDone + ' • กำลังทำ ' + routOngoing);
+    set('gwp-kpi-adhoc-count', String(adhoc.length));
+    set('gwp-kpi-adhoc-meta', 'เสร็จสิ้น ' + adhocDone + ' • กำลังทำ ' + adhocOngoing);
+    set('gwp-kpi-alert-count', String(overdue + drift));
+    set('gwp-kpi-alert-meta', 'เลยกำหนด ' + overdue + ' • แผนเปลี่ยน/รอซิงค์ ' + drift);
+}
+
+function getFilteredGwpItems_() {
+    var fType = (document.getElementById('gwp-filter-type') || {}).value || 'all';
+    var fProj = (document.getElementById('gwp-filter-project') || {}).value || 'all';
+    var fStat = (document.getElementById('gwp-filter-status') || {}).value || 'all';
+    var fAss  = (document.getElementById('gwp-filter-assignee') || {}).value || 'all';
+    var fDrift = Boolean((document.getElementById('gwp-filter-drift') || {}).checked);
+    var q = String((document.getElementById('gwp-filter-search') || {}).value || '').trim().toLowerCase();
+
+    return gwpState.items.filter(function(it) {
+        if (fType !== 'all' && it.sourceType !== fType) return false;
+        if (fProj !== 'all' && it.projectId !== fProj) return false;
+        if (fStat !== 'all' && it.officialStatus !== fStat) return false;
+        if (fAss !== 'all' && (it.assignees || []).indexOf(fAss) === -1) return false;
+        if (fDrift && !(it.syncState === 'OUT_OF_SYNC' || it.syncState === 'ORPHANED' || it.isPendingPush)) return false;
+        if (q) {
+            var hay = [it.title, it.projectName, it.workstreamTag, it.originRef, it.actualNote, (it.assignees || []).join(' ')].join(' ').toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+    });
+}
+
+function switchGwpView(view) {
+    gwpState.view = view;
+    ['list', 'gantt', 'kanban'].forEach(function(v) {
+        var tab = document.getElementById('gwp-tab-' + v);
+        var panel = document.getElementById('gwp-view-' + v);
+        if (tab) {
+            tab.classList.toggle('active', v === view);
+            tab.setAttribute('aria-selected', v === view ? 'true' : 'false');
+        }
+        if (panel) panel.classList.toggle('hidden', v !== view);
+    });
+    renderGroupWorkplanView();
+}
+
+function renderGroupWorkplanView() {
+    var items = getFilteredGwpItems_();
+    if (gwpState.view === 'gantt') renderGwpGanttView_(items);
+    else if (gwpState.view === 'kanban') renderGwpKanbanView_(items);
+    else renderGwpListView_(items);
+}
+
+function toggleGwpGroupCollapse(key) {
+    gwpState.collapsedGroups[key] = !gwpState.collapsedGroups[key];
+    renderGroupWorkplanView();
+}
+
+function renderGwpListView_(items) {
+    var host = document.getElementById('gwp-view-list');
+    if (!host) return;
+    if (!items.length) {
+        host.innerHTML = '<div class="gwp-empty-state">📭 ยังไม่มีรายการแผนงานที่ตรงกับเงื่อนไข — กด <b>"➕ เพิ่มงานกลุ่ม"</b> หรือ <b>"🔄 ดึงกิจกรรมจาก Gantt"</b> เพื่อเริ่มต้น</div>';
+        return;
+    }
+
+    var buckets = {};
+    items.forEach(function(it) {
+        var key = it.sourceType === 'PROJECT' ? ('PROJ:' + (it.projectId || 'NONE')) : (it.sourceType === 'ROUTINE' ? 'ROUTINE' : 'ADHOC');
+        if (!buckets[key]) {
+            var label = it.sourceType === 'PROJECT' ? ('📋 ' + (it.projectName || it.projectId || 'กิจกรรมโครงการ'))
+                : (it.sourceType === 'ROUTINE' ? '🔁 งานประจำกลุ่ม' : '⚡ งานเฉพาะกิจ / สั่งการ');
+            buckets[key] = { key: key, label: label, items: [] };
+        }
+        buckets[key].items.push(it);
+    });
+
+    var keys = Object.keys(buckets).sort(function(a, b) {
+        var rank = function(k) { return k.indexOf('PROJ:') === 0 ? 1 : (k === 'ROUTINE' ? 2 : 3); };
+        return rank(a) - rank(b) || a.localeCompare(b);
+    });
+
+    var html = keys.map(function(k) {
+        var b = buckets[k];
+        var collapsed = Boolean(gwpState.collapsedGroups[k]);
+        var rows = b.items.map(function(it) {
+            var statusOpts = GWP_STATUSES.map(function(s) {
+                return '<option value="' + gwpEsc_(s) + '"' + (it.officialStatus === s ? ' selected' : '') + '>' + gwpEsc_(s) + '</option>';
+            }).join('');
+            var baseText = it.planDurationText || ((it.planStartDate || it.planEndDate) ? (gwpEsc_(it.planStartDate || '-') + ' → ' + gwpEsc_(it.planEndDate || '-')) : '-');
+            var overdueFlag = gwpCheckIsOverdue_(it) ? ' <span class="gwp-pill gwp-sync-orphaned">เลยกำหนด</span>' : '';
+            var readOnlyAttr = (it.syncState === 'ARCHIVED_PROJECT') ? ' disabled' : '';
+            return '<tr>'
+                + '<td data-label="กิจกรรม / ภารกิจ" class="gwp-td-title">'
+                + '<button type="button" class="gwp-item-title-btn" onclick="openGwpDetailModal(\'' + gwpEsc_(it.itemId) + '\')">' + gwpEsc_(it.title) + '</button>'
+                + '<div style="display:flex; gap:5px; flex-wrap:wrap; margin-top:4px; align-items:center;">'
+                + gwpTypeBadge_(it.sourceType)
+                + (it.workstreamTag ? '<span class="gwp-muted">#' + gwpEsc_(it.workstreamTag) + '</span>' : '')
+                + (it.originRef ? '<span class="gwp-muted">อ้างอิง: ' + gwpEsc_(it.originRef) + '</span>' : '')
+                + overdueFlag
+                + '</div>'
+                + '</td>'
+                + '<td data-label="แผนตั้งต้น" class="gwp-baseline-text">' + gwpEsc_(baseText) + '</td>'
+                + '<td data-label="สถานะจริง">'
+                + '<select class="gwp-inline-status" aria-label="เปลี่ยนสถานะ ' + gwpEsc_(it.title) + '"' + readOnlyAttr + ' onchange="quickUpdateGwpStatus(\'' + gwpEsc_(it.itemId) + '\', this.value)">' + statusOpts + '</select>'
+                + '</td>'
+                + '<td data-label="ความก้าวหน้า">'
+                + '<div class="gwp-progress-wrap"><div class="gwp-progress-track"><div class="gwp-progress-fill" style="width:' + it.actualPct + '%"></div></div><span class="gwp-progress-num">' + it.actualPct + '%</span></div>'
+                + '</td>'
+                + '<td data-label="ผู้รับผิดชอบ" class="gwp-td-assignee">' + gwpEsc_((it.assignees || []).join(', ') || '-') + '</td>'
+                + '<td data-label="ซิงค์">' + gwpSyncBadge_(it) + '</td>'
+                + '<td data-label="จัดการ" class="gwp-td-action"><button type="button" class="gwp-btn gwp-btn-secondary gwp-btn-xs" onclick="openGwpDetailModal(\'' + gwpEsc_(it.itemId) + '\')">แก้ไข</button></td>'
+                + '</tr>';
+        }).join('');
+
+        return '<div class="gwp-group-block">'
+            + '<div class="gwp-group-header" onclick="toggleGwpGroupCollapse(\'' + gwpEsc_(k) + '\')">'
+            + '<div class="gwp-group-title"><span>' + (collapsed ? '▸' : '▾') + '</span><span>' + gwpEsc_(b.label) + '</span></div>'
+            + '<span class="gwp-group-count">' + b.items.length + ' รายการ</span>'
+            + '</div>'
+            + (collapsed ? '' : (
+                '<div class="gwp-matrix-scroll">'
+                + '<table class="gwp-matrix-table"><thead><tr>'
+                + '<th class="gwp-col-title">กิจกรรม / ภารกิจ</th>'
+                + '<th class="gwp-col-base">แผนตั้งต้น (Baseline)</th>'
+                + '<th class="gwp-col-status">สถานะจริง (Model 2)</th>'
+                + '<th class="gwp-col-pct">ความก้าวหน้า</th>'
+                + '<th class="gwp-col-owner">ผู้รับผิดชอบ</th>'
+                + '<th class="gwp-col-sync">ซิงค์</th>'
+                + '<th class="gwp-col-act">จัดการ</th>'
+                + '</tr></thead><tbody>' + rows + '</tbody></table></div>'
+            ))
+            + '</div>';
+    }).join('');
+
+    host.innerHTML = html;
+}
+
+function gwpMonthSpanPct_(startStr, endStr, fyAdStart) {
+    if (!startStr && !endStr) return null;
+    var s = startStr ? new Date(startStr) : new Date(endStr);
+    var e = endStr ? new Date(endStr) : new Date(startStr);
+    if (isNaN(s.getTime()) || isNaN(e.getTime())) return null;
+    var fyStart = new Date(fyAdStart, 9, 1); // Oct 1
+    var fyEnd = new Date(fyAdStart + 1, 8, 30, 23, 59, 59); // Sep 30
+    var totalMs = fyEnd.getTime() - fyStart.getTime();
+    var cStart = Math.max(fyStart.getTime(), s.getTime());
+    var cEnd = Math.min(fyEnd.getTime(), e.getTime());
+    if (cEnd < fyStart.getTime() || cStart > fyEnd.getTime()) return null;
+    var left = ((cStart - fyStart.getTime()) / totalMs) * 100;
+    var width = Math.max(2.5, ((cEnd - cStart) / totalMs) * 100);
+    if (left + width > 100) width = 100 - left;
+    return { left: left, width: width };
+}
+
+function renderGwpGanttView_(items) {
+    var host = document.getElementById('gwp-view-gantt');
+    if (!host) return;
+    if (!items.length) {
+        host.innerHTML = '<div class="gwp-empty-state">ไม่มีรายการสำหรับแสดง Gantt กลุ่ม</div>';
+        return;
+    }
+    var fyBe = parseInt(gwpState.fiscalYear, 10) || ((new Date()).getFullYear() + 543);
+    var fyAdStart = fyBe - 543 - 1;
+    var now = new Date();
+    var curCalMonth = now.getMonth();
+    var fyStartMs = new Date(fyAdStart, 9, 1).getTime();
+    var fyEndMs = new Date(fyAdStart + 1, 8, 30, 23, 59, 59).getTime();
+    var nowPct = ((now.getTime() - fyStartMs) / (fyEndMs - fyStartMs)) * 100;
+    var showNowLine = nowPct >= 0 && nowPct <= 100;
+
+    var headMonths = GWP_FISCAL_MONTHS.map(function(m) {
+        return '<th class="gwp-gantt-month-th' + (m.calMonth === curCalMonth ? ' gwp-gantt-cur-month' : '') + '">' + m.label + '</th>';
+    }).join('');
+
+    // Group items by parent Project / Routine / Ad-hoc so activities never float anonymously
+    var buckets = {};
+    items.forEach(function(it) {
+        var key = it.sourceType === 'PROJECT' ? ('PROJ:' + (it.projectId || 'NONE')) : (it.sourceType === 'ROUTINE' ? 'ROUTINE' : 'ADHOC');
+        if (!buckets[key]) {
+            var label = it.sourceType === 'PROJECT' ? ('📋 ' + (it.projectName || it.projectId || 'กิจกรรมโครงการ'))
+                : (it.sourceType === 'ROUTINE' ? '🔁 งานประจำกลุ่ม' : '⚡ งานเฉพาะกิจ / สั่งการ');
+            buckets[key] = { key: key, label: label, items: [], sourceType: it.sourceType };
+        }
+        buckets[key].items.push(it);
+    });
+
+    var keys = Object.keys(buckets).sort(function(a, b) {
+        var rank = function(k) { return k.indexOf('PROJ:') === 0 ? 1 : (k === 'ROUTINE' ? 2 : 3); };
+        return rank(a) - rank(b) || a.localeCompare(b);
+    });
+
+    var bodyHtml = keys.map(function(k) {
+        var b = buckets[k];
+        var gKey = 'GANTT:' + k;
+        var collapsed = Boolean(gwpState.collapsedGroups[gKey]);
+        var groupHeaderRow = '<tr class="gwp-gantt-group-row" onclick="toggleGwpGroupCollapse(\'' + gwpEsc_(gKey) + '\')">'
+            + '<td colspan="13">'
+            + '<div class="gwp-gantt-group-head">'
+            + '<span class="gwp-gantt-group-label"><span>' + (collapsed ? '▸' : '▾') + '</span><span>' + gwpEsc_(b.label) + '</span></span>'
+            + '<span class="gwp-group-count">' + b.items.length + ' รายการ</span>'
+            + '</div></td></tr>';
+
+        if (collapsed) return groupHeaderRow;
+
+        var rows = b.items.map(function(it) {
+            var bBar = gwpMonthSpanPct_(it.planStartDate, it.planEndDate, fyAdStart);
+            var aBar = gwpMonthSpanPct_(it.actualStartDate || it.planStartDate, it.actualEndDate || it.planEndDate, fyAdStart);
+            var aCls = 'gwp-bar-actual';
+            if (it.officialStatus === 'อยู่ระหว่างดำเนินการ') aCls += ' is-ongoing';
+            else if (it.officialStatus === 'เลื่อนการดำเนินงาน') aCls += ' is-postponed';
+            else if (it.officialStatus === 'ยกเลิกกิจกรรม') aCls += ' is-cancelled';
+            else if (it.officialStatus === 'ยังไม่ได้ดำเนินการ') aCls += ' is-not-started';
+
+            var barHtml = '<div class="gwp-dual-track">'
+                + (bBar ? '<div class="gwp-bar-baseline" style="left:' + bBar.left.toFixed(1) + '%; width:' + bBar.width.toFixed(1) + '%;" title="Baseline: ' + gwpEsc_(gwpFormatThaiDate_(it.planStartDate) || '-') + ' ถึง ' + gwpEsc_(gwpFormatThaiDate_(it.planEndDate) || '-') + '"></div>' : '')
+                + (aBar ? '<div class="' + aCls + '" style="left:' + aBar.left.toFixed(1) + '%; width:' + aBar.width.toFixed(1) + '%;" title="Actual: ' + gwpEsc_(it.officialStatus) + ' (' + it.actualPct + '%)"></div>' : '')
+                + (showNowLine ? '<div class="gwp-gantt-now-line" style="left:' + nowPct.toFixed(1) + '%;"></div>' : '')
+                + '</div>';
+
+            return '<tr class="gwp-gantt-item-row">'
+                + '<td class="gwp-gantt-title-cell">'
+                + '<button type="button" class="gwp-item-title-btn" title="' + gwpEsc_(it.title) + '" onclick="openGwpDetailModal(\'' + gwpEsc_(it.itemId) + '\')">' + gwpEsc_(it.title) + '</button>'
+                + '<div class="gwp-gantt-submeta">'
+                + '<span class="gwp-pill ' + gwpStatusClass_(it.officialStatus) + '" style="font-size:10.5px;">' + gwpEsc_(it.officialStatus) + '</span>'
+                + '<span class="gwp-muted">' + it.actualPct + '%</span>'
+                + '</div></td>'
+                + '<td colspan="12" class="gwp-gantt-track-cell">' + barHtml + '</td>'
+                + '</tr>';
+        }).join('');
+
+        return groupHeaderRow + rows;
+    }).join('');
+
+    host.innerHTML = '<div class="gwp-gantt-legend">'
+        + '<span><span class="gwp-legend-dot" style="background:rgba(148,163,184,0.45); border:1px dashed #64748b;"></span>แผนตั้งต้น (Baseline)</span>'
+        + '<span><span class="gwp-legend-dot" style="background:#2d6a4f;"></span>เสร็จสิ้น</span>'
+        + '<span><span class="gwp-legend-dot" style="background:#2563eb;"></span>อยู่ระหว่างดำเนินการ</span>'
+        + '<span><span class="gwp-legend-dot" style="background:#d97706;"></span>เลื่อนการดำเนินงาน</span>'
+        + '<span><span class="gwp-legend-dot" style="background:#f59e0b; width:3px; height:12px;"></span>เดือนปัจจุบัน</span>'
+        + '</div>'
+        + '<div class="gwp-gantt-scroll"><table class="gwp-gantt-table"><thead><tr><th class="gwp-gantt-title-th">โครงการ / กิจกรรม / สถานะ</th>' + headMonths + '</tr></thead><tbody>' + bodyHtml + '</tbody></table></div>';
+}
+
+function toggleGwpKanbanCancelled() {
+    gwpState.showCancelledKanban = !gwpState.showCancelledKanban;
+    renderGroupWorkplanView();
+}
+
+function gwpFormatThaiDate_(val) {
+    if (!val) return '';
+    var s = String(val).trim();
+    if (!s) return '';
+    var months = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+    var m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (m) {
+        var yr = parseInt(m[1], 10);
+        var mo = parseInt(m[2], 10) - 1;
+        var dy = parseInt(m[3], 10);
+        if (mo >= 0 && mo < 12) return dy + ' ' + months[mo] + ' ' + (yr + 543);
+    }
+    var d = new Date(s);
+    if (!isNaN(d.getTime())) {
+        return d.getDate() + ' ' + months[d.getMonth()] + ' ' + (d.getFullYear() + 543);
+    }
+    return s;
+}
+
+function renderGwpKanbanView_(items) {
+    var host = document.getElementById('gwp-view-kanban');
+    if (!host) return;
+    var cols = gwpState.showCancelledKanban ? GWP_STATUSES : GWP_STATUSES.slice(0, 4);
+
+    var boardHtml = cols.map(function(st) {
+        var colItems = items.filter(function(i) { return i.officialStatus === st; });
+        var cards = colItems.map(function(it) {
+            var dueTxt = gwpFormatThaiDate_(it.planEndDate) || it.planDurationText || '';
+            return '<div class="gwp-kanban-card" onclick="openGwpDetailModal(\'' + gwpEsc_(it.itemId) + '\')">'
+                + '<div style="display:flex; justify-content:space-between; gap:4px; align-items:center; flex-wrap:wrap;">' + gwpTypeBadge_(it.sourceType) + gwpSyncBadge_(it) + '</div>'
+                + '<div class="gwp-kanban-card-title">' + gwpEsc_(it.title) + '</div>'
+                + '<div class="gwp-progress-wrap" style="margin-bottom:6px;"><div class="gwp-progress-track"><div class="gwp-progress-fill" style="width:' + it.actualPct + '%"></div></div><span class="gwp-progress-num">' + it.actualPct + '%</span></div>'
+                + '<div class="gwp-kanban-card-meta"><span>👤 ' + gwpEsc_((it.assignees || []).join(', ') || '-') + '</span><span>' + gwpEsc_(dueTxt) + '</span></div>'
+                + '</div>';
+        }).join('');
+
+        return '<div class="gwp-kanban-col">'
+            + '<div class="gwp-kanban-col-head"><span>' + gwpEsc_(st) + '</span><span class="gwp-group-count">' + colItems.length + '</span></div>'
+            + '<div class="gwp-kanban-cards">' + (cards || '<div class="gwp-muted" style="text-align:center; padding:16px 6px;">ไม่มีรายการ</div>') + '</div>'
+            + '</div>';
+    }).join('');
+
+    var boardCls = gwpState.showCancelledKanban ? 'gwp-kanban-board gwp-kanban-cols-5' : 'gwp-kanban-board gwp-kanban-cols-4';
+    host.innerHTML = '<div class="gwp-kanban-toolbar">'
+        + '<label class="gwp-toggle-pill"><input type="checkbox" ' + (gwpState.showCancelledKanban ? 'checked' : '') + ' onchange="toggleGwpKanbanCancelled()"><span>แสดงคอลัมน์ "ยกเลิกกิจกรรม"</span></label>'
+        + '</div><div class="' + boardCls + '">' + boardHtml + '</div>';
+}
+
+function quickUpdateGwpStatus(itemId, newStatus) {
+    var item = gwpState.items.find(function(x) { return x.itemId === itemId; });
+    if (!item) return;
+    var payload = {
+        itemId: item.itemId,
+        official_status: newStatus,
+        actual_pct: newStatus === 'เสร็จสิ้น' ? 100 : item.actualPct,
+        expectedUpdatedAt: item.updatedAt
+    };
+    google.script.run
+        .withSuccessHandler(function(res) {
+            if (!res || res.success === false) {
+                if (typeof Swal !== 'undefined') Swal.fire('อัปเดตไม่สำเร็จ', (res && res.message) || 'กรุณาโหลดข้อมูลใหม่', 'error');
+                loadGroupWorkplanWorkspace(true);
+                return;
+            }
+            if (typeof Swal !== 'undefined') Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'อัปเดตสถานะเรียบร้อย', showConfirmButton: false, timer: 1800 });
+            loadGroupWorkplanWorkspace(true);
+        })
+        .withFailureHandler(function(err) {
+            if (typeof Swal !== 'undefined') Swal.fire('เกิดข้อผิดพลาด', (err && err.message) || String(err), 'error');
+            loadGroupWorkplanWorkspace(true);
+        })
+        .updateGroupWorkItemStatus(gwpToken_(), payload);
+}
+
+function closeGwpModal(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.add('hidden');
+}
+
+function openGwpModal_(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove('hidden');
+}
+
+// ---------- Modal 1: Pull / Sync Drawer ----------
+function openGwpPullModal() {
+    var cnt = document.getElementById('gwp-pull-selected-count');
+    if (cnt) cnt.innerText = 'เลือกแล้ว 0 กิจกรรม';
+    var search = document.getElementById('gwp-pull-search');
+    if (search) search.value = '';
+    openGwpModal_('modal-gwp-pull');
+    loadGwpSyncCandidates(false);
+}
+
+function loadGwpSyncCandidates(force) {
+    var body = document.getElementById('gwp-pull-body');
+    if (body) body.innerHTML = '<div class="loading">กำลังตรวจสอบกิจกรรมโครงการ...</div>';
+    var f = gwpGetGlobalFilters_();
+    var gid = f.groupId === 'all' ? 'GRP_PLAN' : f.groupId;
+    if (force && window.SmesCache) window.SmesCache.invalidateStores(['groupWorkplan']);
+    google.script.run
+        .withSuccessHandler(function(res) {
+            if (!res || res.success === false) {
+                if (body) body.innerHTML = '<div class="gwp-empty-state">⚠️ ' + gwpEsc_((res && res.message) || 'โหลดรายการโครงการไม่สำเร็จ') + '</div>';
+                return;
+            }
+            var data = res.data || res;
+            gwpState.syncCandidates = data.candidates || data.projects || [];
+            renderGwpPullCandidates();
+        })
+        .withFailureHandler(function(err) {
+            if (body) body.innerHTML = '<div class="gwp-empty-state">⚠️ ' + gwpEsc_((err && err.message) || String(err)) + '</div>';
+        })
+        .getGroupWorkplanSyncCandidates(gwpToken_(), gid, f.fiscalYear);
+}
+
+function renderGwpPullCandidates() {
+    var body = document.getElementById('gwp-pull-body');
+    if (!body) return;
+    var q = String((document.getElementById('gwp-pull-search') || {}).value || '').trim().toLowerCase();
+    var list = gwpState.syncCandidates || [];
+    if (!list.length) {
+        body.innerHTML = '<div class="gwp-empty-state">ไม่พบโครงการที่อนุมัติหรือเสร็จสิ้นสำหรับกลุ่มงานนี้</div>';
+        updateGwpPullCount_();
+        return;
+    }
+    var html = list.map(function(proj) {
+        var pid = proj.projectId || proj.project_id || '';
+        var pName = proj.projectName || proj.project_name || pid;
+        var acts = (proj.activities || []).filter(function(a) {
+            if (!q) return true;
+            return pName.toLowerCase().indexOf(q) > -1 || String(a.name || a.title || '').toLowerCase().indexOf(q) > -1;
+        });
+        if (!acts.length) return '';
+        var actHtml = acts.map(function(a, idx) {
+            var aIdx = a.activityIndex !== undefined ? a.activityIndex : (a.index !== undefined ? a.index : idx);
+            var pulled = Boolean(a.alreadyPulled || a.exists || a.linkedItemId || (a.candidateState && a.candidateState !== 'NEW' && a.candidateState !== 'AVAILABLE'));
+            var key = gwpEsc_(pid + '|' + aIdx);
+            return '<label class="gwp-pull-act">'
+                + '<input type="checkbox" class="gwp-pull-cb" value="' + key + '"' + (pulled ? ' disabled' : '') + ' onchange="updateGwpPullCount_()">'
+                + '<span style="flex:1;"><b>' + gwpEsc_(a.name || a.title || '-') + '</b> <span class="gwp-muted">(' + gwpEsc_(a.duration || '-') + ')</span></span>'
+                + (pulled ? '<span class="gwp-pill gwp-sync-synced">ดึงแล้ว</span>' : '')
+                + '</label>';
+        }).join('');
+        return '<div class="gwp-pull-proj"><div class="gwp-pull-proj-head"><span>📋 ' + gwpEsc_(pName) + '</span><span class="gwp-group-count">' + gwpEsc_(proj.status || 'อนุมัติ') + '</span></div>' + actHtml + '</div>';
+    }).join('');
+    body.innerHTML = html || '<div class="gwp-empty-state">ไม่พบกิจกรรมที่ตรงกับคำค้นหา</div>';
+    updateGwpPullCount_();
+}
+
+function updateGwpPullCount_() {
+    var cbs = document.querySelectorAll('.gwp-pull-cb:checked');
+    var el = document.getElementById('gwp-pull-selected-count');
+    if (el) el.innerText = 'เลือกแล้ว ' + cbs.length + ' กิจกรรม';
+}
+
+function submitGwpPullActivities() {
+    var cbs = Array.prototype.slice.call(document.querySelectorAll('.gwp-pull-cb:checked'));
+    if (!cbs.length) {
+        if (typeof Swal !== 'undefined') Swal.fire('ยังไม่ได้เลือกกิจกรรม', 'กรุณาเลือกอย่างน้อย 1 กิจกรรม', 'info');
+        return;
+    }
+    var selections = cbs.map(function(cb) {
+        var parts = cb.value.split('|');
+        return { projectId: parts[0], activityIndex: parseInt(parts[1], 10) };
+    });
+    var f = gwpGetGlobalFilters_();
+    var gid = f.groupId === 'all' ? 'GRP_PLAN' : f.groupId;
+    google.script.run
+        .withSuccessHandler(function(res) {
+            if (!res || res.success === false) {
+                if (typeof Swal !== 'undefined') Swal.fire('ดึงข้อมูลไม่สำเร็จ', (res && res.message) || 'กรุณาลองใหม่', 'error');
+                return;
+            }
+            closeGwpModal('modal-gwp-pull');
+            if (typeof Swal !== 'undefined') Swal.fire('สำเร็จ', (res.message || ('ดึงกิจกรรมเรียบร้อย ' + selections.length + ' รายการ')), 'success');
+            loadGroupWorkplanWorkspace(true);
+        })
+        .withFailureHandler(function(err) {
+            if (typeof Swal !== 'undefined') Swal.fire('เกิดข้อผิดพลาด', (err && err.message) || String(err), 'error');
+        })
+        .pullProjectActivitiesToWorkplan(gwpToken_(), { groupId: gid, fiscalYear: f.fiscalYear, selections: selections });
+}
+
+// ---------- Shared Admin-Config-Style Assignee Checklist Picker ----------
+function gwpGetPickerUsers_() {
+    if (Array.isArray(gwpState.allUsers) && gwpState.allUsers.length) return gwpState.allUsers;
+    if (Array.isArray(gwpState.adminUsers) && gwpState.adminUsers.length) return gwpState.adminUsers;
+    return [];
+}
+
+function renderGwpAssigneeChecklist_(prefix, selectedUsernames, keyword) {
+    var container = document.getElementById('gwp-' + prefix + '-assignees-list');
+    var hidden = document.getElementById('gwp-' + prefix + '-assignees');
+    if (!container || !hidden) return;
+
+    var selected = Array.isArray(selectedUsernames)
+        ? selectedUsernames.map(function(s) { return String(s || '').trim(); }).filter(Boolean)
+        : String(selectedUsernames || '').split(',').map(function(s) { return s.trim(); }).filter(Boolean);
+    var selectedSet = {};
+    selected.forEach(function(u) { selectedSet[u.toLowerCase()] = u; });
+
+    hidden.value = selected.join(',');
+    container._selectedSet = selectedSet;
+
+    var users = gwpGetPickerUsers_();
+    var kw = String(keyword || '').trim().toLowerCase();
+    var filtered = users.filter(function(u) {
+        if (!kw) return true;
+        var dn = String(u.displayName || u.name || '').toLowerCase();
+        var un = String(u.username || '').toLowerCase();
+        var gn = String(u.groupName || u.group || '').toLowerCase();
+        return dn.indexOf(kw) > -1 || un.indexOf(kw) > -1 || gn.indexOf(kw) > -1;
+    });
+
+    if (!filtered.length) {
+        container.innerHTML = '<div style="color:#94a3b8; font-size:12.5px; padding:12px; text-align:center;">ไม่พบบุคลากรที่ตรงกับคำค้นหา</div>';
+        updateGwpAssigneeSummary_(prefix);
+        return;
+    }
+
+    var targetGid = gwpState.currentGroupId || '';
+    var buckets = {};
+    filtered.forEach(function(u) {
+        var gName = u.groupName || u.group || 'อื่นๆ';
+        var gid = u.groupId || 'GRP_OTHER';
+        var gKey = gid + '|' + gName;
+        if (!buckets[gKey]) buckets[gKey] = { gid: gid, gName: gName, list: [] };
+        buckets[gKey].list.push(u);
+    });
+
+    var keys = Object.keys(buckets).sort(function(a, b) {
+        var ba = buckets[a], bb = buckets[b];
+        if (targetGid && ba.gid === targetGid && bb.gid !== targetGid) return -1;
+        if (targetGid && bb.gid === targetGid && ba.gid !== targetGid) return 1;
+        return ba.gName.localeCompare(bb.gName, 'th');
+    });
+
+    var html = '';
+    keys.forEach(function(k, idx) {
+        var b = buckets[k];
+        var grpIdx = idx + 1;
+        var grpClass = 'gwp-chk-' + prefix + '-' + grpIdx;
+        var headerChkId = 'gwp-hdr-' + prefix + '-' + grpIdx;
+        var countId = 'gwp-cnt-' + prefix + '-' + grpIdx;
+        var totalInGrp = b.list.length;
+        var checkedInGrp = b.list.filter(function(u) { return Boolean(selectedSet[u.username.toLowerCase()]); }).length;
+        var allChecked = totalInGrp > 0 && checkedInGrp === totalInGrp;
+        var grpTitle = b.gName + (targetGid && b.gid === targetGid ? ' (กลุ่มนี้)' : '');
+
+        html += '<div class="gwp-picker-group-head">'
+              + '<span style="flex:1;">📂 ' + gwpEsc_(grpTitle) + ' <span id="' + countId + '" class="gwp-picker-group-cnt">(เลือกแล้ว ' + checkedInGrp + '/' + totalInGrp + ')</span></span>'
+              + '<label class="gwp-picker-selectall">'
+              + '<input type="checkbox" id="' + headerChkId + '"' + (allChecked ? ' checked' : '')
+              + ' onchange="toggleGwpPickerGroup_(\'' + prefix + '\', \'' + grpClass + '\', this.checked, \'' + countId + '\', ' + totalInGrp + ')"> เลือกทั้งหมด'
+              + '</label></div>';
+
+        b.list.sort(function(x, y) {
+            return String(x.displayName || x.username).localeCompare(String(y.displayName || y.username), 'th');
+        }).forEach(function(u) {
+            var isChecked = Boolean(selectedSet[u.username.toLowerCase()]);
+            html += '<label class="admin-card-label' + (isChecked ? ' checked-km' : '') + '">'
+                  + '<input type="checkbox" class="gwp-assignee-chk ' + grpClass + '" data-prefix="' + prefix + '" value="' + gwpEsc_(u.username) + '"' + (isChecked ? ' checked' : '')
+                  + ' onchange="onGwpAssigneeToggle_(\'' + prefix + '\', this, \'' + grpClass + '\', \'' + headerChkId + '\', \'' + countId + '\', ' + totalInGrp + ')"'
+                  + ' style="width:15px; height:15px; accent-color:#10b981; cursor:pointer; flex-shrink:0;">'
+                  + '<span style="flex:1;"><b style="color:#1e293b;">' + gwpEsc_(u.displayName || u.username) + '</b> <span style="color:#64748b; font-size:11px;">(' + gwpEsc_(u.username) + ')</span></span>'
+                  + '</label>';
+        });
+    });
+    container.innerHTML = html;
+    updateGwpAssigneeSummary_(prefix);
+}
+
+function onGwpAssigneeToggle_(prefix, chkEl, grpClass, headerChkId, countId, totalInGrp) {
+    var container = document.getElementById('gwp-' + prefix + '-assignees-list');
+    var selectedSet = (container && container._selectedSet) || {};
+    var uLow = String(chkEl.value || '').toLowerCase();
+    if (chkEl.checked) selectedSet[uLow] = chkEl.value;
+    else delete selectedSet[uLow];
+    if (container) container._selectedSet = selectedSet;
+    if (chkEl.parentElement) chkEl.parentElement.classList.toggle('checked-km', chkEl.checked);
+
+    var grpCbs = document.querySelectorAll('.' + grpClass);
+    var checkedCount = 0;
+    grpCbs.forEach(function(c) { if (c.checked) checkedCount++; });
+    var hdr = document.getElementById(headerChkId);
+    if (hdr) hdr.checked = (totalInGrp > 0 && checkedCount === totalInGrp);
+    var cntEl = document.getElementById(countId);
+    if (cntEl) cntEl.innerText = '(เลือกแล้ว ' + checkedCount + '/' + totalInGrp + ')';
+    updateGwpAssigneeSummary_(prefix);
+}
+
+function toggleGwpPickerGroup_(prefix, grpClass, isChecked, countId, totalInGrp) {
+    var container = document.getElementById('gwp-' + prefix + '-assignees-list');
+    var selectedSet = (container && container._selectedSet) || {};
+    var grpCbs = document.querySelectorAll('.' + grpClass);
+    grpCbs.forEach(function(c) {
+        c.checked = isChecked;
+        var uLow = String(c.value || '').toLowerCase();
+        if (isChecked) selectedSet[uLow] = c.value;
+        else delete selectedSet[uLow];
+        if (c.parentElement) c.parentElement.classList.toggle('checked-km', isChecked);
+    });
+    if (container) container._selectedSet = selectedSet;
+    var cntEl = document.getElementById(countId);
+    if (cntEl) cntEl.innerText = '(เลือกแล้ว ' + (isChecked ? totalInGrp : 0) + '/' + totalInGrp + ')';
+    updateGwpAssigneeSummary_(prefix);
+}
+
+function filterGwpAssigneeChecklist_(prefix, keyword) {
+    var container = document.getElementById('gwp-' + prefix + '-assignees-list');
+    var selectedSet = (container && container._selectedSet) || {};
+    var selectedArr = Object.keys(selectedSet).map(function(k) { return selectedSet[k]; });
+    renderGwpAssigneeChecklist_(prefix, selectedArr, keyword);
+}
+
+function updateGwpAssigneeSummary_(prefix) {
+    var container = document.getElementById('gwp-' + prefix + '-assignees-list');
+    var hidden = document.getElementById('gwp-' + prefix + '-assignees');
+    var summary = document.getElementById('gwp-' + prefix + '-assignees-summary');
+    var selectedSet = (container && container._selectedSet) || {};
+    var names = Object.keys(selectedSet).map(function(k) { return selectedSet[k]; });
+    if (hidden) hidden.value = names.join(',');
+    if (summary) {
+        summary.innerText = names.length > 0
+            ? ('✅ เลือกแล้ว ' + names.length + ' คน: ' + names.join(', '))
+            : 'ยังไม่ได้เลือกผู้รับผิดชอบ';
+    }
+}
+
+// ---------- Modal 2: Quick-Add Routine / Ad-hoc ----------
+function openGwpQuickAddModal() {
+    var form = document.getElementById('gwp-quick-add-form');
+    if (form) form.reset();
+    toggleGwpAddTypeFields();
+    var sInput = document.getElementById('gwp-add-assignees-search');
+    if (sInput) sInput.value = '';
+    var me = (gwpState.currentUser && gwpState.currentUser.username) ? [gwpState.currentUser.username] : [];
+    renderGwpAssigneeChecklist_('add', me, '');
+    openGwpModal_('modal-gwp-quick-add');
+}
+
+function toggleGwpAddTypeFields() {
+    var t = (document.getElementById('gwp-add-type') || {}).value || 'ROUTINE';
+    var recW = document.getElementById('gwp-add-recurrence-wrap');
+    var oriW = document.getElementById('gwp-add-origin-wrap');
+    if (recW) recW.classList.toggle('hidden', t !== 'ROUTINE');
+    if (oriW) oriW.classList.toggle('hidden', t !== 'ADHOC');
+}
+
+function submitGwpQuickAdd(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    var f = gwpGetGlobalFilters_();
+    var gid = f.groupId === 'all' ? 'GRP_PLAN' : f.groupId;
+    var assignees = String((document.getElementById('gwp-add-assignees') || {}).value || '').split(',').map(function(s) { return s.trim(); }).filter(Boolean);
+    var payload = {
+        fiscal_year: f.fiscalYear,
+        group_id: gid,
+        source_type: document.getElementById('gwp-add-type').value,
+        priority: document.getElementById('gwp-add-priority').value,
+        title: document.getElementById('gwp-add-title-input').value.trim(),
+        recurrence_type: document.getElementById('gwp-add-recurrence').value,
+        origin_ref: document.getElementById('gwp-add-origin').value.trim(),
+        workstream_tag: document.getElementById('gwp-add-tag').value.trim(),
+        plan_start_date: document.getElementById('gwp-add-start').value,
+        plan_end_date: document.getElementById('gwp-add-end').value,
+        assignee_usernames: assignees,
+        actual_note: document.getElementById('gwp-add-note').value.trim(),
+        official_status: 'ยังไม่ได้ดำเนินการ',
+        actual_pct: 0
+    };
+    google.script.run
+        .withSuccessHandler(function(res) {
+            if (!res || res.success === false) {
+                if (typeof Swal !== 'undefined') Swal.fire('บันทึกไม่สำเร็จ', (res && res.message) || 'กรุณาตรวจสอบข้อมูล', 'error');
+                return;
+            }
+            closeGwpModal('modal-gwp-quick-add');
+            if (typeof Swal !== 'undefined') Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'เพิ่มงานกลุ่มเรียบร้อย', showConfirmButton: false, timer: 1800 });
+            loadGroupWorkplanWorkspace(true);
+        })
+        .withFailureHandler(function(err) {
+            if (typeof Swal !== 'undefined') Swal.fire('เกิดข้อผิดพลาด', (err && err.message) || String(err), 'error');
+        })
+        .saveGroupWorkItem(gwpToken_(), payload);
+}
+
+// ---------- Modal 3: Item Detail / Edit + Logs ----------
+function resetGroupWorkplanState_() {
+    if (typeof gwpState === 'object' && gwpState) {
+        gwpState.items = [];
+        gwpState.projects = [];
+        gwpState.allUsers = [];
+        gwpState.adminUsers = [];
+        gwpState.admins = [];
+        gwpState.syncCandidates = [];
+        gwpState.currentItemId = null;
+        gwpState.currentGroupId = '';
+        gwpState.permissions = { isAdmin: false, isExecutive: false, canEdit: false, canPushAny: false, managedGroupIds: [] };
+    }
+    var pushBtn = document.getElementById('btn-gwp-push-gantt');
+    if (pushBtn) pushBtn.classList.add('hidden');
+    var admBtn = document.getElementById('btn-gwp-admins');
+    if (admBtn) admBtn.classList.add('hidden');
+    var listHost = document.getElementById('gwp-view-list');
+    if (listHost) listHost.innerHTML = '';
+    var ganttHost = document.getElementById('gwp-view-gantt');
+    if (ganttHost) ganttHost.innerHTML = '';
+    var kanbanHost = document.getElementById('gwp-view-kanban');
+    if (kanbanHost) kanbanHost.innerHTML = '';
+}
+
+function openGwpDetailModal(itemId) {
+    var it = gwpState.items.find(function(x) { return x.itemId === itemId; });
+    if (!it) return;
+    gwpState.currentItemId = it.itemId;
+    document.getElementById('gwp-detail-title').innerText = it.title;
+    document.getElementById('gwp-detail-subtitle').innerText = (it.projectName ? (it.projectName + ' • ') : '') + 'รหัส: ' + it.itemId;
+    document.getElementById('gwp-detail-badges').innerHTML = gwpTypeBadge_(it.sourceType) + ' <span class="gwp-pill ' + gwpStatusClass_(it.officialStatus) + '">' + gwpEsc_(it.officialStatus) + '</span> ' + gwpSyncBadge_(it);
+
+    var baseBox = document.getElementById('gwp-detail-baseline-box');
+    var baseGrid = document.getElementById('gwp-detail-baseline-grid');
+    if (it.sourceType === 'PROJECT' && baseBox && baseGrid) {
+        baseBox.classList.remove('hidden');
+        baseGrid.innerHTML = '<div><b>ห้วงเวลาแผน:</b> ' + gwpEsc_(it.planDurationText || '-') + '</div>'
+            + '<div><b>วันเริ่ม-สิ้นสุด:</b> ' + gwpEsc_((it.planStartDate || '-') + ' → ' + (it.planEndDate || '-')) + '</div>'
+            + '<div><b>งบประมาณแผน:</b> ' + Number(it.planBudget || 0).toLocaleString('th-TH') + ' บาท</div>';
+    } else if (baseBox) {
+        baseBox.classList.add('hidden');
+    }
+
+    document.getElementById('gwp-det-item-id').value = it.itemId;
+    document.getElementById('gwp-det-updated-at').value = it.updatedAt;
+    document.getElementById('gwp-det-title-input').value = it.title;
+    document.getElementById('gwp-det-title-input').readOnly = (it.sourceType === 'PROJECT');
+    document.getElementById('gwp-det-status').value = it.officialStatus;
+    document.getElementById('gwp-det-pct').value = it.actualPct;
+    document.getElementById('gwp-det-pct-range').value = it.actualPct;
+    document.getElementById('gwp-det-actual-start').value = it.actualStartDate;
+    document.getElementById('gwp-det-actual-end').value = it.actualEndDate;
+    document.getElementById('gwp-det-priority').value = it.priority;
+    var detSearch = document.getElementById('gwp-det-assignees-search');
+    if (detSearch) detSearch.value = '';
+    renderGwpAssigneeChecklist_('det', it.assignees || [], '');
+    document.getElementById('gwp-det-note').value = it.actualNote;
+
+    var delBtn = document.getElementById('btn-gwp-det-delete');
+    if (delBtn) delBtn.classList.toggle('hidden', it.syncState === 'ARCHIVED_PROJECT' || !it.canDelete);
+    var syncBtn = document.getElementById('btn-gwp-det-sync-baseline');
+    if (syncBtn) syncBtn.classList.toggle('hidden', !(it.sourceType === 'PROJECT' && it.syncState === 'OUT_OF_SYNC'));
+    var saveBtn = document.getElementById('btn-gwp-det-save');
+    if (saveBtn) saveBtn.disabled = (it.syncState === 'ARCHIVED_PROJECT');
+
+    openGwpModal_('modal-gwp-detail');
+    loadGwpItemLogs_(it.itemId);
+}
+
+function submitGwpDetailSave(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    var itemId = document.getElementById('gwp-det-item-id').value;
+    var it = gwpState.items.find(function(x) { return x.itemId === itemId; });
+    if (!it) return;
+    var payload = {
+        item_id: itemId,
+        expectedUpdatedAt: document.getElementById('gwp-det-updated-at').value,
+        title: document.getElementById('gwp-det-title-input').value.trim(),
+        official_status: document.getElementById('gwp-det-status').value,
+        actual_pct: Math.max(0, Math.min(100, Number(document.getElementById('gwp-det-pct').value) || 0)),
+        actual_start_date: document.getElementById('gwp-det-actual-start').value,
+        actual_end_date: document.getElementById('gwp-det-actual-end').value,
+        priority: document.getElementById('gwp-det-priority').value,
+        assignee_usernames: document.getElementById('gwp-det-assignees').value.split(',').map(function(s){ return s.trim(); }).filter(Boolean),
+        actual_note: document.getElementById('gwp-det-note').value.trim()
+    };
+    google.script.run
+        .withSuccessHandler(function(res) {
+            if (!res || res.success === false) {
+                if (typeof Swal !== 'undefined') Swal.fire('บันทึกไม่สำเร็จ', (res && res.message) || 'ข้อมูลอาจถูกแก้ไขโดยผู้ใช้อื่น กรุณาโหลดใหม่', 'error');
+                return;
+            }
+            closeGwpModal('modal-gwp-detail');
+            if (typeof Swal !== 'undefined') Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'บันทึกเรียบร้อย', showConfirmButton: false, timer: 1800 });
+            loadGroupWorkplanWorkspace(true);
+        })
+        .withFailureHandler(function(err) {
+            if (typeof Swal !== 'undefined') Swal.fire('เกิดข้อผิดพลาด', (err && err.message) || String(err), 'error');
+        })
+        .saveGroupWorkItem(gwpToken_(), payload);
+}
+
+function loadGwpItemLogs_(itemId) {
+    var box = document.getElementById('gwp-detail-logs');
+    if (!box) return;
+    box.innerHTML = '<div class="gwp-muted">กำลังโหลดประวัติ...</div>';
+    google.script.run
+        .withSuccessHandler(function(res) {
+            var logs = (res && (res.data || res.logs)) || [];
+            if (logs.logs) logs = logs.logs;
+            if (!Array.isArray(logs) || !logs.length) {
+                box.innerHTML = '<div class="gwp-muted">ยังไม่มีประวัติการดำเนินการ</div>';
+                return;
+            }
+            box.innerHTML = logs.map(function(l) {
+                var detailTxt = l.field_summary || l.note || l.detail || ((l.old_value || l.new_value) ? ((l.old_value || '-') + ' → ' + (l.new_value || '-')) : '-');
+                var rawTs = l.timestamp || l.createdAt || l.created_at || '';
+                var tsLabel = rawTs ? gwpFormatThaiDate_(rawTs) + ((String(rawTs).indexOf('T') > -1) ? (' ' + new Date(rawTs).toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' })) : '') : '-';
+                return '<div class="gwp-log-row">'
+                    + '<div><b>' + gwpEsc_(l.action || l.action_type || 'UPDATE') + '</b>: ' + gwpEsc_(detailTxt) + '</div>'
+                    + '<div class="gwp-log-meta">👤 ' + gwpEsc_(l.actorUsername || l.actor_username || '-') + ' • 🕒 ' + gwpEsc_(tsLabel) + '</div>'
+                    + '</div>';
+            }).join('');
+        })
+        .withFailureHandler(function() {
+            box.innerHTML = '<div class="gwp-muted">ไม่สามารถโหลดประวัติได้</div>';
+        })
+        .getGroupWorkItemLogs(gwpToken_(), itemId);
+}
+
+function submitGwpQuickNote() {
+    var note = String((document.getElementById('gwp-quick-note-text') || {}).value || '').trim();
+    var url = String((document.getElementById('gwp-quick-note-url') || {}).value || '').trim();
+    if (!note && !url) return;
+    if (url && url.indexOf('https://') !== 0) {
+        if (typeof Swal !== 'undefined') Swal.fire('URL ไม่ถูกต้อง', 'ลิงก์หลักฐานต้องขึ้นต้นด้วย https:// เท่านั้น', 'warning');
+        return;
+    }
+    var evidence = url ? [{ label: 'หลักฐาน', url: url }] : [];
+    google.script.run
+        .withSuccessHandler(function(res) {
+            if (!res || res.success === false) {
+                if (typeof Swal !== 'undefined') Swal.fire('เพิ่มบันทึกไม่สำเร็จ', (res && res.message) || '', 'error');
+                return;
+            }
+            document.getElementById('gwp-quick-note-text').value = '';
+            document.getElementById('gwp-quick-note-url').value = '';
+            if (res.data && res.data.updated_at) {
+                var updEl = document.getElementById('gwp-det-updated-at');
+                if (updEl) updEl.value = res.data.updated_at;
+                var localIt = gwpState.items.find(function(x) { return x.itemId === gwpState.currentItemId; });
+                if (localIt) {
+                    localIt.updatedAt = res.data.updated_at;
+                    if (res.data.actual_note !== undefined) localIt.actualNote = res.data.actual_note;
+                }
+            }
+            if (res.data && res.data.actual_note !== undefined) {
+                var noteEl = document.getElementById('gwp-det-note');
+                if (noteEl && note) noteEl.value = res.data.actual_note;
+            }
+            loadGwpItemLogs_(gwpState.currentItemId);
+        })
+        .addGroupWorkItemNote(gwpToken_(), gwpState.currentItemId, note, JSON.stringify(evidence));
+}
+
+function deleteCurrentGwpItem() {
+    var itemId = gwpState.currentItemId;
+    if (!itemId) return;
+    var doDelete = function(reason) {
+        google.script.run
+            .withSuccessHandler(function(res) {
+                if (!res || res.success === false) {
+                    if (typeof Swal !== 'undefined') Swal.fire('ลบไม่สำเร็จ', (res && res.message) || '', 'error');
+                    return;
+                }
+                closeGwpModal('modal-gwp-detail');
+                loadGroupWorkplanWorkspace(true);
+            })
+            .deleteGroupWorkItem(gwpToken_(), itemId, reason || 'ลบโดยผู้ใช้');
+    };
+    if (typeof Swal !== 'undefined') {
+        Swal.fire({ title: 'ยืนยันการลบรายการ?', input: 'text', inputPlaceholder: 'ระบุเหตุผล (ถ้ามี)', showCancelButton: true, confirmButtonColor: '#dc2626', confirmButtonText: 'ลบรายการ', cancelButtonText: 'ยกเลิก' })
+            .then(function(r) { if (r.isConfirmed) doDelete(r.value); });
+    } else if (confirm('ยืนยันการลบรายการนี้?')) {
+        doDelete('');
+    }
+}
+
+function syncCurrentGwpBaseline() {
+    var itemId = gwpState.currentItemId;
+    if (!itemId) return;
+    var it = gwpState.items.find(function(x) { return x.itemId === itemId; });
+    google.script.run
+        .withSuccessHandler(function(res) {
+            if (!res || res.success === false) {
+                if (typeof Swal !== 'undefined') Swal.fire('ซิงค์ Baseline ไม่สำเร็จ', (res && res.message) || '', 'error');
+                return;
+            }
+            closeGwpModal('modal-gwp-detail');
+            loadGroupWorkplanWorkspace(true);
+        })
+        .syncWorkplanBaseline(gwpToken_(), { itemId: itemId, action: 'SYNC', updateTitle: true, expectedUpdatedAt: it ? it.updatedAt : '' });
+}
+
+// ---------- Modal 4: Push Status to Gantt (Option A: Project Owner || Admin ONLY) ----------
+function openGwpPushModal() {
+    if (!gwpState.permissions.canPushAny) {
+        if (typeof Swal !== 'undefined') Swal.fire('ไม่มีสิทธิ์ซิงค์', 'เฉพาะเจ้าของโครงการหรือ Admin เท่านั้นที่สามารถซิงค์สถานะกลับ Gantt ได้', 'warning');
+        return;
+    }
+    var warn = document.getElementById('gwp-push-override-warn');
+    if (warn) warn.classList.toggle('hidden', !gwpState.permissions.isAdmin);
+    renderGwpPushCandidates();
+    openGwpModal_('modal-gwp-push');
+}
+
+function renderGwpPushCandidates() {
+    var body = document.getElementById('gwp-push-body');
+    if (!body) return;
+    var pushable = gwpState.items.filter(function(it) {
+        return it.sourceType === 'PROJECT' && it.syncState !== 'ARCHIVED_PROJECT' && (gwpState.permissions.isAdmin || it.isProjectOwner || it.canPush);
+    });
+    if (!pushable.length) {
+        body.innerHTML = '<div class="gwp-empty-state">ไม่มีกิจกรรมโครงการที่คุณมีสิทธิ์ซิงค์กลับ Gantt</div>';
+        updateGwpPushCount_();
+        return;
+    }
+    body.innerHTML = pushable.map(function(it) {
+        return '<label class="gwp-pull-act" style="border:1px solid #e2e8f0; border-radius:8px;">'
+            + '<input type="checkbox" class="gwp-push-cb" value="' + gwpEsc_(it.itemId) + '" checked onchange="updateGwpPushCount_()">'
+            + '<div style="flex:1;"><b>' + gwpEsc_(it.title) + '</b><div class="gwp-muted">' + gwpEsc_(it.projectName || it.projectId) + '</div></div>'
+            + '<span class="gwp-pill ' + gwpStatusClass_(it.officialStatus) + '">' + gwpEsc_(it.officialStatus) + '</span>'
+            + '</label>';
+    }).join('');
+    updateGwpPushCount_();
+}
+
+function updateGwpPushCount_() {
+    var n = document.querySelectorAll('.gwp-push-cb:checked').length;
+    var el = document.getElementById('gwp-push-selected-count');
+    if (el) el.innerText = 'เลือกแล้ว ' + n + ' รายการ';
+}
+
+function submitGwpPushToGantt() {
+    var itemIds = Array.prototype.slice.call(document.querySelectorAll('.gwp-push-cb:checked')).map(function(cb) { return cb.value; });
+    if (!itemIds.length) {
+        if (typeof Swal !== 'undefined') Swal.fire('ยังไม่ได้เลือกรายการ', 'กรุณาเลือกอย่างน้อย 1 กิจกรรมโครงการ', 'info');
+        return;
+    }
+    var quarter = document.getElementById('gwp-push-quarter').value;
+    var overrideReason = document.getElementById('gwp-push-reason').value.trim();
+
+    // Group selected itemIds by projectId to match backend pushWorkplanStatusToGantt contract
+    var byProject = {};
+    itemIds.forEach(function(id) {
+        var it = gwpState.items.find(function(x) { return x.itemId === id; });
+        if (!it || !it.projectId) return;
+        if (!byProject[it.projectId]) byProject[it.projectId] = [];
+        byProject[it.projectId].push(id);
+    });
+    var projectIds = Object.keys(byProject);
+    if (!projectIds.length) return;
+
+    var done = 0;
+    var totalPushed = 0;
+    var errors = [];
+    var finish = function() {
+        if (done < projectIds.length) return;
+        if (errors.length) {
+            if (typeof Swal !== 'undefined') Swal.fire('ซิงค์บางรายการไม่สำเร็จ', errors.join('\n'), 'warning');
+        } else {
+            closeGwpModal('modal-gwp-push');
+            if (typeof Swal !== 'undefined') Swal.fire('ซิงค์เรียบร้อย', 'อัปเดตสถานะกลับ Gantt แล้ว ' + totalPushed + ' รายการ (' + quarter + ')', 'success');
+        }
+        loadGroupWorkplanWorkspace(true);
+    };
+
+    projectIds.forEach(function(pid) {
+        google.script.run
+            .withSuccessHandler(function(res) {
+                done++;
+                if (!res || res.success === false) {
+                    var msg = (res && res.message) || ('โครงการ ' + pid + ' ซิงค์ไม่สำเร็จ');
+                    if (res && res.requireOverrideReason) msg += ' (กรุณาระบุเหตุผล Admin Override ในช่องด้านบน)';
+                    errors.push(msg);
+                } else {
+                    totalPushed += Number(res.pushedCount || byProject[pid].length);
+                }
+                finish();
+            })
+            .withFailureHandler(function(err) {
+                done++;
+                errors.push((err && err.message) || String(err));
+                finish();
+            })
+            .pushWorkplanStatusToGantt(gwpToken_(), { projectId: pid, quarter: quarter, itemIds: byProject[pid], overrideReason: overrideReason });
+    });
+}
+
+// ---------- Modal 5: GroupWorkAdmins Manager ----------
+function gwpAdminRoleLabel_(role) {
+    return 'ผู้ดูแลแผนงานกลุ่ม';
+}
+
+function renderGwpAdminUserOptions_() {
+    var sel = document.getElementById('gwp-adm-username');
+    if (!sel) return;
+    var prevVal = sel.value;
+    var targetGid = (document.getElementById('gwp-adm-group') || {}).value || '';
+    var users = Array.isArray(gwpState.adminUsers) ? gwpState.adminUsers : [];
+
+    if (!users.length) {
+        sel.innerHTML = '<option value="">-- กำลังโหลดรายชื่อผู้ใช้งาน --</option>';
+        return;
+    }
+
+    var buckets = {};
+    users.forEach(function(u) {
+        var gName = u.groupName || u.group || 'อื่นๆ';
+        var gKey = (u.groupId || 'GRP_OTHER') + '|' + gName;
+        if (!buckets[gKey]) buckets[gKey] = { gid: u.groupId || 'GRP_OTHER', gName: gName, list: [] };
+        buckets[gKey].list.push(u);
+    });
+
+    var keys = Object.keys(buckets).sort(function(a, b) {
+        var ba = buckets[a], bb = buckets[b];
+        if (ba.gid === targetGid && bb.gid !== targetGid) return -1;
+        if (bb.gid === targetGid && ba.gid !== targetGid) return 1;
+        return ba.gName.localeCompare(bb.gName, 'th');
+    });
+
+    var html = '<option value="">-- เลือกผู้ใช้งาน (ข้ามกลุ่มได้) --</option>';
+    keys.forEach(function(k) {
+        var b = buckets[k];
+        var label = b.gName + (b.gid === targetGid ? ' (กลุ่มนี้)' : '');
+        html += '<optgroup label="' + gwpEsc_(label) + '">';
+        b.list.sort(function(x, y) {
+            return String(x.displayName || x.username).localeCompare(String(y.displayName || y.username), 'th');
+        }).forEach(function(u) {
+            var disp = (u.displayName && u.displayName !== u.username) ? (u.displayName + ' (' + u.username + ')') : u.username;
+            html += '<option value="' + gwpEsc_(u.username) + '">' + gwpEsc_(disp) + '</option>';
+        });
+        html += '</optgroup>';
+    });
+    sel.innerHTML = html;
+    if (prevVal) sel.value = prevVal;
+}
+
+function openGwpAdminsModal() {
+    if (!gwpState.permissions.isAdmin) return;
+    openGwpModal_('modal-gwp-admins');
+    loadGwpAdminsList_();
+}
+
+function loadGwpAdminsList_() {
+    var host = document.getElementById('gwp-admins-list');
+    if (!host) return;
+    host.innerHTML = '<div class="loading">กำลังโหลดรายชื่อ...</div>';
+    google.script.run
+        .withSuccessHandler(function(res) {
+            var rows = (res && (res.data || res.admins)) || [];
+            if (rows.admins) rows = rows.admins;
+            gwpState.admins = Array.isArray(rows) ? rows : [];
+            if (res && Array.isArray(res.users)) {
+                gwpState.adminUsers = res.users;
+                renderGwpAdminUserOptions_();
+            }
+            if (!gwpState.admins.length) {
+                host.innerHTML = '<div class="gwp-empty-state">ยังไม่มีการกำหนดผู้ดูแลกลุ่ม</div>';
+                return;
+            }
+            host.innerHTML = '<table class="gwp-matrix-table" style="min-width:560px;"><thead><tr><th>กลุ่มงาน</th><th>ผู้ใช้งาน</th><th>บทบาท</th><th>หมายเหตุ</th><th>สถานะ</th></tr></thead><tbody>'
+                + gwpState.admins.map(function(a) {
+                    var nameLabel = (a.display_name && a.display_name !== a.username)
+                        ? (gwpEsc_(a.display_name) + ' <span class="gwp-muted">(' + gwpEsc_(a.username) + ')</span>')
+                        : gwpEsc_(a.username);
+                    return '<tr><td>' + gwpEsc_(a.group_name || a.groupName || a.groupId || a.group_id) + '</td><td><b>' + nameLabel + '</b></td><td>' + gwpEsc_(gwpAdminRoleLabel_(a.roleLevel || a.role_level)) + '</td><td>' + gwpEsc_(a.note || '-') + '</td><td>' + ((a.isActive === false || a.is_active === false) ? 'ปิดใช้งาน' : 'ใช้งาน') + '</td></tr>';
+                }).join('') + '</tbody></table>';
+        })
+        .getGroupWorkAdmins(gwpToken_());
+}
+
+function submitGwpAdminSave(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    var uname = (document.getElementById('gwp-adm-username') || {}).value || '';
+    if (!uname.trim()) {
+        if (typeof Swal !== 'undefined') Swal.fire('กรุณาเลือกผู้ใช้งาน', 'กรุณาเลือกผู้ใช้งานจากรายการ', 'warning');
+        return;
+    }
+    var payload = {
+        group_id: document.getElementById('gwp-adm-group').value,
+        username: uname.trim(),
+        role_level: 'GROUP_ADMIN',
+        note: document.getElementById('gwp-adm-note').value.trim(),
+        is_active: true
+    };
+    google.script.run
+        .withSuccessHandler(function(res) {
+            if (!res || res.success === false) {
+                if (typeof Swal !== 'undefined') Swal.fire('บันทึกไม่สำเร็จ', (res && res.message) || '', 'error');
+                return;
+            }
+            document.getElementById('gwp-adm-username').value = '';
+            document.getElementById('gwp-adm-note').value = '';
+            loadGwpAdminsList_();
+        })
+        .saveGroupWorkAdmin(gwpToken_(), payload);
+}
 </script>
 
 
@@ -30132,6 +32559,302 @@ document.querySelectorAll(".auto-logo-img").forEach(e => e.src = APP_LOGO_B64);
         </select>
       </div>
       <div id="km-pub-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px;"></div>
+    </div>
+  </div>
+</div>
+<!-- 🗂️ Group Workplan Modal 1: Pull / Sync Drawer from Gantt -->
+<div id="modal-gwp-pull" class="hidden modal" role="dialog" aria-modal="true" aria-labelledby="gwp-pull-title" style="z-index: 4100;">
+  <div class="modal-content gwp-modal-lg">
+    <div class="gwp-modal-header">
+      <div>
+        <h3 id="gwp-pull-title">🔄 ดึงกิจกรรมจาก Gantt (Baseline)</h3>
+        <p>เลือกกิจกรรมจากโครงการที่อนุมัติหรือเสร็จสิ้นแล้วเพื่อนำมาติดตามผลจริงรายกลุ่ม</p>
+      </div>
+      <button type="button" class="gwp-modal-close" onclick="closeGwpModal('modal-gwp-pull')" aria-label="ปิดหน้าต่าง">✕ ปิด</button>
+    </div>
+    <div class="gwp-modal-body">
+      <div class="gwp-pull-toolbar">
+        <input type="text" id="gwp-pull-search" oninput="renderGwpPullCandidates()" placeholder="🔍 ค้นหาชื่อโครงการหรือกิจกรรม..." class="gwp-search-input">
+        <button type="button" class="gwp-btn gwp-btn-outline" onclick="loadGwpSyncCandidates(true)">↻ รีเฟรช</button>
+      </div>
+      <div id="gwp-pull-body" class="gwp-pull-list">
+        <div class="loading">กำลังตรวจสอบรายการโครงการ...</div>
+      </div>
+    </div>
+    <div class="gwp-modal-footer">
+      <span id="gwp-pull-selected-count" class="gwp-muted">เลือกแล้ว 0 กิจกรรม</span>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="gwp-btn gwp-btn-secondary" onclick="closeGwpModal('modal-gwp-pull')">ยกเลิก</button>
+        <button type="button" class="gwp-btn gwp-btn-primary" id="btn-gwp-confirm-pull" onclick="submitGwpPullActivities()">📥 ดึงกิจกรรมที่เลือก</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 🗂️ Group Workplan Modal 2: Quick-Add Routine / Ad-hoc Item -->
+<div id="modal-gwp-quick-add" class="hidden modal" role="dialog" aria-modal="true" aria-labelledby="gwp-add-title" style="z-index: 4110;">
+  <div class="modal-content gwp-modal-md">
+    <div class="gwp-modal-header">
+      <div>
+        <h3 id="gwp-add-title">➕ เพิ่มงานกลุ่ม</h3>
+        <p>บันทึกงานประจำหรืองานเฉพาะกิจ/สั่งการเพิ่มเติมของกลุ่มงาน</p>
+      </div>
+      <button type="button" class="gwp-modal-close" onclick="closeGwpModal('modal-gwp-quick-add')" aria-label="ปิดหน้าต่าง">✕ ปิด</button>
+    </div>
+    <form id="gwp-quick-add-form" onsubmit="submitGwpQuickAdd(event)">
+      <div class="gwp-modal-body gwp-form-grid">
+        <div class="gwp-field">
+          <label for="gwp-add-type">ประเภทงาน *</label>
+          <select id="gwp-add-type" onchange="toggleGwpAddTypeFields()" required>
+            <option value="ROUTINE">🔁 งานประจำกลุ่ม</option>
+            <option value="ADHOC">⚡ งานเฉพาะกิจ / สั่งการ</option>
+          </select>
+        </div>
+        <div class="gwp-field">
+          <label for="gwp-add-priority">ความสำคัญ</label>
+          <select id="gwp-add-priority">
+            <option value="LOW">ต่ำ</option>
+            <option value="MEDIUM" selected>ปานกลาง</option>
+            <option value="HIGH">สูง</option>
+            <option value="URGENT">เร่งด่วน</option>
+          </select>
+        </div>
+        <div class="gwp-field gwp-field-full">
+          <label for="gwp-add-title-input">ชื่องาน / ภารกิจ *</label>
+          <input type="text" id="gwp-add-title-input" required placeholder="เช่น สรุปผลการเบิกจ่ายประจำเดือน">
+        </div>
+        <div class="gwp-field" id="gwp-add-recurrence-wrap">
+          <label for="gwp-add-recurrence">ความถี่ (งานประจำ)</label>
+          <select id="gwp-add-recurrence">
+            <option value="MONTHLY">รายเดือน</option>
+            <option value="QUARTERLY">รายไตรมาส</option>
+            <option value="YEARLY">รายปี</option>
+            <option value="NONE">ไม่ทำซ้ำ</option>
+          </select>
+        </div>
+        <div class="gwp-field hidden" id="gwp-add-origin-wrap">
+          <label for="gwp-add-origin">เลขที่คำสั่ง / ที่มา</label>
+          <input type="text" id="gwp-add-origin" placeholder="เช่น หนังสือ สป.ศธ. ที่ ศธ ...">
+        </div>
+        <div class="gwp-field">
+          <label for="gwp-add-tag">หมวดงาน / แท็ก</label>
+          <input type="text" id="gwp-add-tag" placeholder="เช่น งานงบประมาณ, งานสารบรรณ">
+        </div>
+        <div class="gwp-field">
+          <label for="gwp-add-start">วันที่เริ่มแผน</label>
+          <input type="date" id="gwp-add-start">
+        </div>
+        <div class="gwp-field">
+          <label for="gwp-add-end">วันที่สิ้นสุดแผน</label>
+          <input type="date" id="gwp-add-end">
+        </div>
+        <div class="gwp-field gwp-field-full">
+          <label>ผู้รับผิดชอบ <span class="gwp-muted">(เลือกได้หลายคน / ข้ามกลุ่มได้)</span></label>
+          <div class="gwp-picker-box">
+            <input type="text" id="gwp-add-assignees-search" class="gwp-picker-search" placeholder="🔍 ค้นหาชื่อ-นามสกุล, username หรือกลุ่ม..." oninput="filterGwpAssigneeChecklist_('add', this.value)">
+            <div id="gwp-add-assignees-summary" class="gwp-picker-summary">ยังไม่ได้เลือกผู้รับผิดชอบ</div>
+            <div id="gwp-add-assignees-list" class="gwp-picker-list"></div>
+            <input type="hidden" id="gwp-add-assignees">
+          </div>
+        </div>
+        <div class="gwp-field gwp-field-full">
+          <label for="gwp-add-note">รายละเอียด / หมายเหตุเริ่มต้น</label>
+          <textarea id="gwp-add-note" rows="3" placeholder="รายละเอียดการดำเนินงาน..."></textarea>
+        </div>
+      </div>
+      <div class="gwp-modal-footer">
+        <button type="button" class="gwp-btn gwp-btn-secondary" onclick="closeGwpModal('modal-gwp-quick-add')">ยกเลิก</button>
+        <button type="submit" class="gwp-btn gwp-btn-primary" id="btn-gwp-submit-add">💾 บันทึกงาน</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 🗂️ Group Workplan Modal 3: Item Detail / Edit + Activity Logs -->
+<div id="modal-gwp-detail" class="hidden modal" role="dialog" aria-modal="true" aria-labelledby="gwp-detail-title" style="z-index: 4120;">
+  <div class="modal-content gwp-modal-lg">
+    <div class="gwp-modal-header">
+      <div>
+        <h3 id="gwp-detail-title">รายละเอียดแผนงาน</h3>
+        <p id="gwp-detail-subtitle">-</p>
+      </div>
+      <button type="button" class="gwp-modal-close" onclick="closeGwpModal('modal-gwp-detail')" aria-label="ปิดหน้าต่าง">✕ ปิด</button>
+    </div>
+    <div class="gwp-modal-body">
+      <div id="gwp-detail-badges" class="gwp-detail-badges"></div>
+      <div id="gwp-detail-baseline-box" class="gwp-baseline-box hidden">
+        <div class="gwp-baseline-title">📌 แผนตั้งต้นจาก Gantt (Baseline — อ่านอย่างเดียว)</div>
+        <div class="gwp-baseline-grid" id="gwp-detail-baseline-grid"></div>
+      </div>
+      <form id="gwp-detail-form" onsubmit="submitGwpDetailSave(event)" class="gwp-form-grid">
+        <input type="hidden" id="gwp-det-item-id">
+        <input type="hidden" id="gwp-det-updated-at">
+        <div class="gwp-field gwp-field-full">
+          <label for="gwp-det-title-input">ชื่อกิจกรรม / ภารกิจ</label>
+          <input type="text" id="gwp-det-title-input" required>
+        </div>
+        <div class="gwp-field">
+          <label for="gwp-det-status">สถานะทางการ (Model 2)</label>
+          <select id="gwp-det-status">
+            <option value="ยังไม่ได้ดำเนินการ">ยังไม่ได้ดำเนินการ</option>
+            <option value="อยู่ระหว่างดำเนินการ">อยู่ระหว่างดำเนินการ</option>
+            <option value="เสร็จสิ้น">เสร็จสิ้น</option>
+            <option value="เลื่อนการดำเนินงาน">เลื่อนการดำเนินงาน</option>
+            <option value="ยกเลิกกิจกรรม">ยกเลิกกิจกรรม</option>
+          </select>
+        </div>
+        <div class="gwp-field">
+          <label for="gwp-det-pct">ความก้าวหน้าจริงภายในกลุ่ม (%)</label>
+          <div class="gwp-range-row">
+            <input type="range" id="gwp-det-pct-range" min="0" max="100" step="5" oninput="document.getElementById('gwp-det-pct').value=this.value">
+            <input type="number" id="gwp-det-pct" min="0" max="100" step="1" oninput="document.getElementById('gwp-det-pct-range').value=this.value">
+          </div>
+        </div>
+        <div class="gwp-field">
+          <label for="gwp-det-actual-start">วันที่เริ่มจริง</label>
+          <input type="date" id="gwp-det-actual-start">
+        </div>
+        <div class="gwp-field">
+          <label for="gwp-det-actual-end">วันที่สิ้นสุดจริง</label>
+          <input type="date" id="gwp-det-actual-end">
+        </div>
+        <div class="gwp-field">
+          <label for="gwp-det-priority">ความสำคัญ</label>
+          <select id="gwp-det-priority">
+            <option value="LOW">ต่ำ</option>
+            <option value="MEDIUM">ปานกลาง</option>
+            <option value="HIGH">สูง</option>
+            <option value="URGENT">เร่งด่วน</option>
+          </select>
+        </div>
+        <div class="gwp-field gwp-field-full">
+          <label>ผู้รับผิดชอบ <span class="gwp-muted">(เลือกได้หลายคน / ข้ามกลุ่มได้)</span></label>
+          <div class="gwp-picker-box">
+            <input type="text" id="gwp-det-assignees-search" class="gwp-picker-search" placeholder="🔍 ค้นหาชื่อ-นามสกุล, username หรือกลุ่ม..." oninput="filterGwpAssigneeChecklist_('det', this.value)">
+            <div id="gwp-det-assignees-summary" class="gwp-picker-summary">ยังไม่ได้เลือกผู้รับผิดชอบ</div>
+            <div id="gwp-det-assignees-list" class="gwp-picker-list"></div>
+            <input type="hidden" id="gwp-det-assignees">
+          </div>
+        </div>
+        <div class="gwp-field gwp-field-full">
+          <label for="gwp-det-note">บันทึกผลจริง / ปัญหา / อุปสรรค</label>
+          <textarea id="gwp-det-note" rows="3"></textarea>
+        </div>
+      </form>
+
+      <div class="gwp-logs-section">
+        <div class="gwp-logs-header">
+          <h4>📝 ประวัติการดำเนินการและหมายเหตุเพิ่มเติม</h4>
+        </div>
+        <div class="gwp-note-composer">
+          <input type="text" id="gwp-quick-note-text" placeholder="เพิ่มบันทึกความคืบหน้าหรือปัญหา...">
+          <input type="url" id="gwp-quick-note-url" placeholder="ลิงก์หลักฐาน https://... (ถ้ามี)">
+          <button type="button" class="gwp-btn gwp-btn-outline" onclick="submitGwpQuickNote()">➕ เพิ่มบันทึก</button>
+        </div>
+        <div id="gwp-detail-logs" class="gwp-logs-list">
+          <div class="gwp-muted">ยังไม่มีประวัติ</div>
+        </div>
+      </div>
+    </div>
+    <div class="gwp-modal-footer gwp-modal-footer-split">
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="gwp-btn gwp-btn-danger hidden" id="btn-gwp-det-delete" onclick="deleteCurrentGwpItem()">🗑️ ลบรายการ</button>
+        <button type="button" class="gwp-btn gwp-btn-outline hidden" id="btn-gwp-det-sync-baseline" onclick="syncCurrentGwpBaseline()">🔄 อัปเดต Baseline</button>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="gwp-btn gwp-btn-secondary" onclick="closeGwpModal('modal-gwp-detail')">ปิด</button>
+        <button type="button" class="gwp-btn gwp-btn-primary" id="btn-gwp-det-save" onclick="submitGwpDetailSave()">💾 บันทึกการเปลี่ยนแปลง</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 🗂️ Group Workplan Modal 4: Push Status to Gantt (Option A: Project Owner || Admin ONLY) -->
+<div id="modal-gwp-push" class="hidden modal" role="dialog" aria-modal="true" aria-labelledby="gwp-push-title" style="z-index: 4130;">
+  <div class="modal-content gwp-modal-lg">
+    <div class="gwp-modal-header">
+      <div>
+        <h3 id="gwp-push-title">📤 ซิงค์สถานะกลับ Gantt / รายงานไตรมาส</h3>
+        <p>อัปเดตเฉพาะกิจกรรมโครงการที่เลือกแบบ Partial Merge โดยไม่ทับกิจกรรมอื่นในไตรมาสเดียวกัน</p>
+      </div>
+      <button type="button" class="gwp-modal-close" onclick="closeGwpModal('modal-gwp-push')" aria-label="ปิดหน้าต่าง">✕ ปิด</button>
+    </div>
+    <div class="gwp-modal-body">
+      <div class="gwp-form-grid" style="margin-bottom:12px;">
+        <div class="gwp-field">
+          <label for="gwp-push-quarter">ไตรมาสเป้าหมาย *</label>
+          <select id="gwp-push-quarter" onchange="renderGwpPushCandidates()">
+            <option value="Q1">ไตรมาส 1 (ต.ค. - ธ.ค.)</option>
+            <option value="Q2">ไตรมาส 2 (ม.ค. - มี.ค.)</option>
+            <option value="Q3">ไตรมาส 3 (เม.ย. - มิ.ย.)</option>
+            <option value="Q4">ไตรมาส 4 (ก.ค. - ก.ย.)</option>
+          </select>
+        </div>
+        <div class="gwp-field">
+          <label for="gwp-push-reason">หมายเหตุ / เหตุผลในการซิงค์</label>
+          <input type="text" id="gwp-push-reason" placeholder="เช่น อัปเดตผลดำเนินงานจากแผนงานรายกลุ่ม">
+        </div>
+      </div>
+      <div id="gwp-push-override-warn" class="gwp-warn-box hidden">
+        ⚠️ <b>คำเตือนสิทธิ์ Admin:</b> หากรายงานไตรมาสเป้าหมายมีสถานะ <b>"อนุมัติ"</b> แล้ว การซิงค์จะเขียนทับเฉพาะกิจกรรมที่เลือกและบันทึกเหตุผลลง Log กรุณาระบุเหตุผลให้ชัดเจน
+      </div>
+      <div id="gwp-push-body" class="gwp-pull-list"></div>
+    </div>
+    <div class="gwp-modal-footer">
+      <span id="gwp-push-selected-count" class="gwp-muted">เลือกแล้ว 0 รายการ</span>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="gwp-btn gwp-btn-secondary" onclick="closeGwpModal('modal-gwp-push')">ยกเลิก</button>
+        <button type="button" class="gwp-btn gwp-btn-accent" id="btn-gwp-confirm-push" onclick="submitGwpPushToGantt()">📤 ยืนยันซิงค์กลับ Gantt</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 🗂️ Group Workplan Modal 5: GroupWorkAdmins Manager -->
+<div id="modal-gwp-admins" class="hidden modal" role="dialog" aria-modal="true" aria-labelledby="gwp-admins-title" style="z-index: 4140;">
+  <div class="modal-content gwp-modal-lg">
+    <div class="gwp-modal-header">
+      <div>
+        <h3 id="gwp-admins-title">⚙️ จัดการผู้ดูแลแผนงานรายกลุ่ม</h3>
+        <p>แต่งตั้งผู้ดูแลแผนงานกลุ่มสำหรับบริหารจัดการงานและดึงกิจกรรมจาก Gantt (เลือกข้ามกลุ่มงานได้)</p>
+      </div>
+      <button type="button" class="gwp-modal-close" onclick="closeGwpModal('modal-gwp-admins')" aria-label="ปิดหน้าต่าง">✕ ปิด</button>
+    </div>
+    <div class="gwp-modal-body">
+      <form id="gwp-admin-form" onsubmit="submitGwpAdminSave(event)" class="gwp-form-grid" style="background:#f8fafc; padding:12px; border-radius:10px; border:1px solid #e2e8f0; margin-bottom:14px;">
+        <div class="gwp-field">
+          <label for="gwp-adm-group">กลุ่มงาน *</label>
+          <select id="gwp-adm-group" required onchange="renderGwpAdminUserOptions_()">
+            <option value="GRP_PLAN">กลุ่มนโยบายและแผน</option>
+            <option value="GRP_ADMIN">กลุ่มอำนวยการ</option>
+            <option value="GRP_HR">กลุ่มบริหารงานบุคคล</option>
+            <option value="GRP_DEV">กลุ่มพัฒนาการศึกษา</option>
+            <option value="GRP_SUPERVISE">กลุ่มนิเทศ ติดตาม และประเมินผล</option>
+            <option value="GRP_PRIVATE">กลุ่มส่งเสริมการศึกษาเอกชน</option>
+            <option value="GRP_SCOUT">กลุ่มลูกเสือ ยุวกาชาด และกิจการนักเรียน</option>
+            <option value="GRP_AUDIT">หน่วยตรวจสอบภายใน</option>
+          </select>
+        </div>
+        <div class="gwp-field">
+          <label for="gwp-adm-username">ผู้ใช้งาน *</label>
+          <select id="gwp-adm-username" required>
+            <option value="">-- เลือกผู้ใช้งาน --</option>
+          </select>
+        </div>
+        <div class="gwp-field gwp-field-full">
+          <label for="gwp-adm-note">หมายเหตุ</label>
+          <input type="text" id="gwp-adm-note" placeholder="เช่น คำสั่งมอบหมาย / ผู้รักษาการแทน...">
+        </div>
+        <div class="gwp-field gwp-field-full" style="display:flex; justify-content:flex-end;">
+          <button type="submit" class="gwp-btn gwp-btn-primary">➕ บันทึก / แต่งตั้งผู้ดูแลกลุ่ม</button>
+        </div>
+      </form>
+      <div id="gwp-admins-list" class="table-responsive">
+        <div class="loading">กำลังโหลดรายชื่อผู้ดูแลกลุ่ม...</div>
+      </div>
+    </div>
+    <div class="gwp-modal-footer">
+      <button type="button" class="gwp-btn gwp-btn-secondary" onclick="closeGwpModal('modal-gwp-admins')">ปิด</button>
     </div>
   </div>
 </div>
