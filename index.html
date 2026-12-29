@@ -2944,6 +2944,1331 @@
       .gwp-toolbar { padding: 10px 12px; }
       .gwp-filters select, .gwp-search-input { max-width: 100%; width: 100%; }
   }
+
+  /* ==========================================================================
+   * Strategy & Plan Settings (#admin-set) — Master–Detail Redesign
+   * Dual-theme WCAG AA compliant, zero transition: all, prefers-reduced-motion
+   * ========================================================================== */
+  #admin-set,
+  .ss-modal-backdrop,
+  .ss-toast-stack {
+    --ss-bg-surface: #ffffff;
+    --ss-bg-rail: #f8fafc;
+    --ss-bg-subtle: #f1f5f9;
+    --ss-bg-hover: #f8fafc;
+    --ss-border: #e2e8f0;
+    --ss-border-strong: #cbd5e1;
+    --ss-text-primary: #0f172a;
+    --ss-text-secondary: #475569;
+    --ss-text-muted: #64748b;
+    --ss-accent: #1e4a2d;
+    --ss-accent-hover: #163822;
+    --ss-accent-soft: #eef5f0;
+    --ss-accent-soft-border: #c5dccb;
+    --ss-accent-text: #1e4a2d;
+    --ss-accent-on: #ffffff;
+    --ss-danger: #dc2626;
+    --ss-danger-hover: #b91c1c;
+    --ss-danger-soft: #fef2f2;
+    --ss-danger-border: #fecaca;
+    --ss-warn-bg: #fffbeb;
+    --ss-warn-border: #fcd34d;
+    --ss-warn-text: #92400e;
+    --ss-fvct-bg: #eef2ff;
+    --ss-fvct-border: #c7d2fe;
+    --ss-fvct-text: #3730a3;
+    --ss-chip-bg: #f1f5f9;
+    --ss-chip-text: #334155;
+    --ss-highlight-wash: rgba(30, 74, 45, 0.14);
+    --ss-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+    --ss-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+    --ss-shadow-lg: 0 20px 44px rgba(15, 23, 42, 0.18);
+    --ss-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --ss-dur-fast: 150ms;
+    --ss-dur-normal: 220ms;
+    --ss-radius-sm: 6px;
+    --ss-radius-md: 8px;
+    --ss-radius-lg: 12px;
+  }
+
+  body.theme-dark #admin-set,
+  body.theme-dark .ss-modal-backdrop,
+  body.theme-dark .ss-toast-stack {
+    --ss-bg-surface: #1e293b;
+    --ss-bg-rail: #162032;
+    --ss-bg-subtle: #0f172a;
+    --ss-bg-hover: #253349;
+    --ss-border: #334155;
+    --ss-border-strong: #475569;
+    --ss-text-primary: #f1f5f9;
+    --ss-text-secondary: #cbd5e1;
+    --ss-text-muted: #94a3b8;
+    --ss-accent: #2f7a4a;
+    --ss-accent-hover: #388e57;
+    --ss-accent-soft: rgba(74, 222, 128, 0.14);
+    --ss-accent-soft-border: rgba(74, 222, 128, 0.35);
+    --ss-accent-text: #4ade80;
+    --ss-accent-on: #ffffff;
+    --ss-danger: #f87171;
+    --ss-danger-hover: #ef4444;
+    --ss-danger-soft: rgba(248, 113, 113, 0.12);
+    --ss-danger-border: rgba(248, 113, 113, 0.35);
+    --ss-warn-bg: rgba(245, 158, 11, 0.12);
+    --ss-warn-border: rgba(245, 158, 11, 0.4);
+    --ss-warn-text: #fcd34d;
+    --ss-fvct-bg: rgba(129, 140, 248, 0.14);
+    --ss-fvct-border: rgba(129, 140, 248, 0.35);
+    --ss-fvct-text: #a5b4fc;
+    --ss-chip-bg: #0f172a;
+    --ss-chip-text: #cbd5e1;
+    --ss-highlight-wash: rgba(74, 222, 128, 0.22);
+    --ss-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --ss-shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+    --ss-shadow-lg: 0 24px 52px rgba(0, 0, 0, 0.65);
+  }
+
+  #admin-set .tabular-nums,
+  .ss-modal-backdrop .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  #admin-set .ss-shell {
+    background: var(--ss-bg-surface);
+    border: 1px solid var(--ss-border);
+    border-radius: var(--ss-radius-lg);
+    box-shadow: var(--ss-shadow-sm);
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    min-height: 580px;
+    overflow: hidden;
+    color: var(--ss-text-primary);
+  }
+
+  #setting-cat-rail {
+    background: var(--ss-bg-rail);
+    border-right: 1px solid var(--ss-border);
+    display: flex;
+    flex-direction: column;
+    padding: 14px 10px 12px;
+    min-width: 0;
+  }
+
+  #admin-set .ss-rail-heading {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ss-text-muted);
+    padding: 0 10px 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  #admin-set .ss-rail-list {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    flex: 1;
+    min-width: 0;
+    max-height: 620px;
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+
+  #admin-set .ss-rail-item {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    text-align: left;
+    padding: 9px 10px 9px 12px;
+    border: 1px solid transparent;
+    border-radius: var(--ss-radius-md);
+    background: transparent;
+    color: var(--ss-text-secondary);
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 1.35;
+    cursor: pointer;
+    min-height: 40px;
+    margin: 0;
+    transition: background-color var(--ss-dur-fast) var(--ss-ease-out),
+                color var(--ss-dur-fast) var(--ss-ease-out),
+                border-color var(--ss-dur-fast) var(--ss-ease-out);
+  }
+
+  #admin-set .ss-rail-item:hover {
+    background: var(--ss-bg-surface);
+    color: var(--ss-text-primary);
+  }
+
+  #admin-set .ss-rail-item.is-active {
+    background: var(--ss-accent-soft);
+    border-color: var(--ss-accent-soft-border);
+    color: var(--ss-accent-text);
+    font-weight: 600;
+  }
+
+  #admin-set .ss-rail-item.is-active::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 7px;
+    bottom: 7px;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: var(--ss-accent-text);
+  }
+
+  #admin-set .ss-rail-item.is-moved {
+    animation: ssRowHighlight 1.5s var(--ss-ease-out) forwards;
+  }
+
+  #admin-set .ss-rail-item-main {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+
+  #admin-set .ss-rail-item-name {
+    word-break: break-word;
+  }
+
+  #admin-set .ss-rail-tags {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+
+  #admin-set .ss-rail-tag {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    padding: 1px 6px;
+    font-size: 10.5px;
+    font-weight: 600;
+    border-radius: 4px;
+    background: var(--ss-chip-bg);
+    color: var(--ss-text-muted);
+    border: 1px solid var(--ss-border);
+  }
+
+  #admin-set .ss-rail-tag.is-fvct {
+    background: var(--ss-fvct-bg);
+    border-color: var(--ss-fvct-border);
+    color: var(--ss-fvct-text);
+  }
+
+  #admin-set .ss-rail-tag.is-warn {
+    background: var(--ss-warn-bg);
+    border-color: var(--ss-warn-border);
+    color: var(--ss-warn-text);
+  }
+
+  #admin-set .ss-rail-item-right {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+
+  #admin-set .ss-rail-count {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ss-text-muted);
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: var(--ss-bg-subtle);
+    flex-shrink: 0;
+  }
+
+  #admin-set .ss-rail-item.is-active .ss-rail-count {
+    background: var(--ss-bg-surface);
+    color: var(--ss-accent-text);
+  }
+
+  #admin-set .ss-rail-reorder {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  #admin-set .ss-rail-reorder .ss-reorder-btn {
+    width: 21px;
+    height: 17px;
+  }
+
+  #admin-set .ss-rail-footer {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--ss-border);
+  }
+
+  #admin-set .ss-rail-add-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    min-height: 40px;
+    padding: 8px 12px;
+    margin: 0;
+    border-radius: var(--ss-radius-md);
+    border: 1px dashed var(--ss-border-strong);
+    background: transparent;
+    color: var(--ss-text-secondary);
+    font-size: 13.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color var(--ss-dur-fast) var(--ss-ease-out),
+                color var(--ss-dur-fast) var(--ss-ease-out),
+                border-color var(--ss-dur-fast) var(--ss-ease-out);
+  }
+
+  #admin-set .ss-rail-add-btn:hover {
+    background: var(--ss-bg-surface);
+    border-color: var(--ss-accent-text);
+    color: var(--ss-accent-text);
+  }
+
+  /* Workspace */
+  #admin-set .ss-workspace {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--ss-bg-surface);
+  }
+
+  #admin-set .ss-workspace-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 18px 22px 14px;
+    border-bottom: 1px solid var(--ss-border);
+    flex-wrap: wrap;
+  }
+
+  #admin-set .ss-workspace-title-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  #admin-set .ss-workspace-title-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  #admin-set .ss-workspace-title {
+    margin: 0;
+    font-size: 18.5px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--ss-text-primary);
+    word-break: break-word;
+  }
+
+  #admin-set .ss-workspace-count {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ss-text-muted);
+    background: var(--ss-bg-subtle);
+    padding: 2px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  #admin-set .ss-workspace-meta-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: var(--ss-text-secondary);
+  }
+
+  #admin-set .ss-autoblock-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ss-accent-text);
+    background: var(--ss-accent-soft);
+    border: 1px solid var(--ss-accent-soft-border);
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  #admin-set .ss-input-type-control {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: var(--ss-radius-sm);
+    background: var(--ss-bg-rail);
+    border: 1px solid var(--ss-border);
+    font-size: 12.5px;
+    color: var(--ss-text-secondary);
+  }
+
+  #admin-set .ss-input-type-control strong {
+    color: var(--ss-text-primary);
+    font-weight: 600;
+  }
+
+  #admin-set .ss-link-btn {
+    border: 0;
+    background: transparent;
+    padding: 2px 4px;
+    margin: 0;
+    width: auto;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ss-accent-text);
+    cursor: pointer;
+    border-radius: 4px;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    transition: opacity var(--ss-dur-fast) var(--ss-ease-out);
+  }
+
+  #admin-set .ss-link-btn:hover { opacity: 0.78; }
+
+  #admin-set .ss-hygiene-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ss-warn-text);
+    background: var(--ss-warn-bg);
+    border: 1px solid var(--ss-warn-border);
+    padding: 2px 8px;
+    border-radius: var(--ss-radius-sm);
+  }
+
+  /* Scoped Buttons */
+  #admin-set .ss-btn,
+  .ss-modal-backdrop .ss-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: auto;
+    min-height: 40px;
+    padding: 0 15px;
+    margin: 0;
+    border-radius: var(--ss-radius-md);
+    border: 1px solid transparent;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: none;
+    transition: background-color var(--ss-dur-fast) var(--ss-ease-out),
+                border-color var(--ss-dur-fast) var(--ss-ease-out),
+                color var(--ss-dur-fast) var(--ss-ease-out),
+                transform 100ms var(--ss-ease-out);
+  }
+
+  #admin-set .ss-btn:active,
+  .ss-modal-backdrop .ss-btn:active { transform: scale(0.985); }
+
+  #admin-set .ss-btn-primary,
+  .ss-modal-backdrop .ss-btn-primary {
+    background: var(--ss-accent);
+    color: var(--ss-accent-on);
+  }
+
+  #admin-set .ss-btn-primary:hover,
+  .ss-modal-backdrop .ss-btn-primary:hover { background: var(--ss-accent-hover); }
+
+  #admin-set .ss-btn-secondary,
+  .ss-modal-backdrop .ss-btn-secondary {
+    background: var(--ss-bg-surface);
+    border-color: var(--ss-border-strong);
+    color: var(--ss-text-primary);
+  }
+
+  #admin-set .ss-btn-secondary:hover,
+  .ss-modal-backdrop .ss-btn-secondary:hover { background: var(--ss-bg-hover); }
+
+  #admin-set .ss-btn-ghost,
+  .ss-modal-backdrop .ss-btn-ghost {
+    background: transparent;
+    color: var(--ss-text-secondary);
+    padding: 0 12px;
+  }
+
+  #admin-set .ss-btn-ghost:hover,
+  .ss-modal-backdrop .ss-btn-ghost:hover {
+    background: var(--ss-bg-subtle);
+    color: var(--ss-text-primary);
+  }
+
+  .ss-modal-backdrop .ss-btn-danger {
+    background: var(--ss-danger);
+    color: #ffffff;
+  }
+
+  .ss-modal-backdrop .ss-btn-danger:hover { background: var(--ss-danger-hover); }
+
+  #admin-set .ss-btn:focus-visible,
+  #admin-set .ss-icon-btn:focus-visible,
+  #admin-set .ss-reorder-btn:focus-visible,
+  #admin-set .ss-rail-item:focus-visible,
+  #admin-set .ss-rail-add-btn:focus-visible,
+  #admin-set .ss-link-btn:focus-visible,
+  #admin-set input:focus-visible,
+  #admin-set select:focus-visible,
+  .ss-modal-backdrop button:focus-visible,
+  .ss-modal-backdrop input:focus-visible,
+  .ss-modal-backdrop select:focus-visible,
+  .ss-modal-backdrop textarea:focus-visible {
+    outline: 2px solid var(--ss-accent-text);
+    outline-offset: 2px;
+  }
+
+  /* Toolbar */
+  #admin-set .ss-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 22px;
+    border-bottom: 1px solid var(--ss-border);
+    background: var(--ss-bg-surface);
+    flex-wrap: wrap;
+  }
+
+  #admin-set .ss-search-wrap {
+    position: relative;
+    flex: 1 1 220px;
+    min-width: 180px;
+  }
+
+  #admin-set .ss-search-icon {
+    position: absolute;
+    left: 11px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--ss-text-muted);
+    pointer-events: none;
+  }
+
+  #admin-set .ss-search-input {
+    width: 100%;
+    min-height: 40px;
+    padding: 0 34px 0 35px;
+    margin: 0;
+    border: 1px solid var(--ss-border-strong);
+    border-radius: var(--ss-radius-md);
+    background: var(--ss-bg-surface);
+    color: var(--ss-text-primary);
+    font-size: 13.5px;
+  }
+
+  #admin-set .ss-search-clear {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--ss-text-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  #admin-set .ss-search-clear:hover {
+    background: var(--ss-bg-subtle);
+    color: var(--ss-text-primary);
+  }
+
+  #admin-set .ss-filter-select {
+    width: auto;
+    min-width: 145px;
+    min-height: 40px;
+    padding: 0 12px;
+    margin: 0;
+    border: 1px solid var(--ss-border-strong);
+    border-radius: var(--ss-radius-md);
+    background: var(--ss-bg-surface);
+    color: var(--ss-text-primary);
+    font-size: 13.5px;
+    cursor: pointer;
+  }
+
+  #admin-set .ss-reset-filter-btn {
+    width: auto;
+    min-height: 40px;
+    padding: 0 12px;
+    margin: 0;
+    border: 1px solid var(--ss-border-strong);
+    border-radius: var(--ss-radius-md);
+    background: var(--ss-bg-rail);
+    color: var(--ss-text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    transition: background-color var(--ss-dur-fast) var(--ss-ease-out),
+                color var(--ss-dur-fast) var(--ss-ease-out);
+  }
+
+  #admin-set .ss-reset-filter-btn:hover {
+    background: var(--ss-bg-subtle);
+    color: var(--ss-text-primary);
+  }
+
+  #admin-set .ss-sort-hint {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 22px;
+    font-size: 12.5px;
+    color: var(--ss-text-muted);
+    background: var(--ss-bg-rail);
+    border-bottom: 1px solid var(--ss-border);
+    flex-wrap: wrap;
+  }
+
+  /* Table */
+  #admin-set .ss-table-wrap {
+    flex: 1;
+    overflow-x: auto;
+  }
+
+  #admin-set .ss-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    margin: 0;
+  }
+
+  #admin-set .ss-table th {
+    text-align: left;
+    padding: 11px 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ss-text-secondary);
+    background: var(--ss-bg-rail);
+    border-bottom: 1px solid var(--ss-border);
+    white-space: nowrap;
+  }
+
+  #admin-set .ss-table th.col-order { width: 112px; text-align: center; }
+  #admin-set .ss-table th.col-detail { width: auto; }
+  #admin-set .ss-table th.col-level { width: 92px; text-align: center; }
+  #admin-set .ss-table th.col-year { width: 116px; }
+  #admin-set .ss-table th.col-actions { width: 110px; text-align: right; padding-right: 18px; }
+
+  #admin-set .ss-table td {
+    padding: 12px 12px;
+    border-bottom: 1px solid var(--ss-border);
+    vertical-align: top;
+    font-size: 14px;
+    color: var(--ss-text-primary);
+    background: transparent;
+    white-space: normal;
+  }
+
+  #admin-set .ss-table tbody tr {
+    transition: background-color var(--ss-dur-fast) var(--ss-ease-out);
+  }
+
+  #admin-set .ss-table tbody tr:hover {
+    background: var(--ss-bg-hover);
+  }
+
+  #admin-set .ss-table tbody tr.is-highlighted {
+    animation: ssRowHighlight 1.5s var(--ss-ease-out) forwards;
+  }
+
+  @keyframes ssRowHighlight {
+    0% { background-color: var(--ss-highlight-wash); }
+    70% { background-color: var(--ss-highlight-wash); }
+    100% { background-color: transparent; }
+  }
+
+  #admin-set .ss-cell-order {
+    text-align: center;
+    font-weight: 600;
+    color: var(--ss-text-secondary);
+  }
+
+  #admin-set .ss-order-inner {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+  }
+
+  #admin-set .ss-order-nums {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.15;
+    min-width: 36px;
+  }
+
+  #admin-set .ss-order-local {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ss-text-primary);
+  }
+
+  #admin-set .ss-order-sheet {
+    font-size: 10.5px;
+    font-weight: 500;
+    color: var(--ss-text-muted);
+    margin-top: 2px;
+  }
+
+  #admin-set .ss-reorder-btns {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  #admin-set .ss-reorder-btn {
+    width: 24px;
+    height: 20px;
+    padding: 0;
+    margin: 0;
+    border: 1px solid var(--ss-border);
+    border-radius: 4px;
+    background: var(--ss-bg-surface);
+    color: var(--ss-text-secondary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    line-height: 1;
+    transition: background-color var(--ss-dur-fast) var(--ss-ease-out),
+                color var(--ss-dur-fast) var(--ss-ease-out),
+                border-color var(--ss-dur-fast) var(--ss-ease-out);
+  }
+
+  #admin-set .ss-reorder-btn:hover:not(:disabled) {
+    background: var(--ss-accent-soft);
+    border-color: var(--ss-accent-soft-border);
+    color: var(--ss-accent-text);
+  }
+
+  #admin-set .ss-reorder-btn:disabled {
+    opacity: 0.32;
+    cursor: not-allowed;
+  }
+
+  #admin-set .ss-cell-detail-text {
+    font-weight: 500;
+    color: var(--ss-text-primary);
+    line-height: 1.45;
+    word-break: break-word;
+  }
+
+  #admin-set .ss-cell-submeta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--ss-text-muted);
+  }
+
+  #admin-set .ss-cell-level { text-align: center; }
+
+  #admin-set .ss-level-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--ss-chip-bg);
+    color: var(--ss-chip-text);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  #admin-set .ss-cell-year {
+    font-size: 13px;
+    color: var(--ss-text-secondary);
+    white-space: nowrap;
+  }
+
+  #admin-set .ss-cell-year.is-all { color: var(--ss-text-muted); }
+
+  #admin-set .ss-cell-actions { padding-right: 16px !important; }
+
+  #admin-set .ss-action-group {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    width: 100%;
+  }
+
+  #admin-set .ss-action-divider {
+    width: 1px;
+    height: 18px;
+    background: var(--ss-border);
+  }
+
+  #admin-set .ss-icon-btn,
+  .ss-modal-backdrop .ss-icon-btn {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    margin: 0;
+    border: 1px solid transparent;
+    border-radius: var(--ss-radius-sm);
+    background: transparent;
+    color: var(--ss-text-secondary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color var(--ss-dur-fast) var(--ss-ease-out),
+                color var(--ss-dur-fast) var(--ss-ease-out),
+                border-color var(--ss-dur-fast) var(--ss-ease-out);
+  }
+
+  #admin-set .ss-icon-btn:hover,
+  .ss-modal-backdrop .ss-icon-btn:hover {
+    background: var(--ss-bg-subtle);
+    color: var(--ss-text-primary);
+    border-color: var(--ss-border);
+  }
+
+  #admin-set .ss-icon-btn.is-danger:hover {
+    background: var(--ss-danger-soft);
+    color: var(--ss-danger);
+    border-color: var(--ss-danger-border);
+  }
+
+  /* Empty State */
+  #admin-set .ss-empty-state {
+    padding: 52px 24px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  #admin-set .ss-empty-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: var(--ss-bg-rail);
+    border: 1px solid var(--ss-border);
+    color: var(--ss-text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #admin-set .ss-empty-title {
+    margin: 0;
+    font-size: 15.5px;
+    font-weight: 600;
+    color: var(--ss-text-primary);
+  }
+
+  #admin-set .ss-empty-desc {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--ss-text-muted);
+    max-width: 360px;
+  }
+
+  /* Pagination */
+  #admin-set .ss-pagination-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 22px;
+    border-top: 1px solid var(--ss-border);
+    background: var(--ss-bg-rail);
+    font-size: 13px;
+    color: var(--ss-text-secondary);
+    flex-wrap: wrap;
+  }
+
+  #admin-set .ss-pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  #admin-set .ss-page-btn {
+    width: auto;
+    min-width: 34px;
+    height: 34px;
+    padding: 0 10px;
+    margin: 0;
+    border-radius: var(--ss-radius-sm);
+    border: 1px solid var(--ss-border-strong);
+    background: var(--ss-bg-surface);
+    color: var(--ss-text-primary);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color var(--ss-dur-fast) var(--ss-ease-out),
+                border-color var(--ss-dur-fast) var(--ss-ease-out);
+  }
+
+  #admin-set .ss-page-btn:hover:not(:disabled) {
+    background: var(--ss-bg-hover);
+    border-color: var(--ss-accent-text);
+  }
+
+  #admin-set .ss-page-btn.is-active {
+    background: var(--ss-accent);
+    border-color: var(--ss-accent);
+    color: var(--ss-accent-on);
+    font-weight: 600;
+  }
+
+  #admin-set .ss-page-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  #admin-set .ss-toggle-all-btn {
+    width: auto;
+    height: 34px;
+    padding: 0 11px;
+    margin: 0;
+    border-radius: var(--ss-radius-sm);
+    border: 1px solid var(--ss-border-strong);
+    background: var(--ss-bg-surface);
+    color: var(--ss-text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color var(--ss-dur-fast) var(--ss-ease-out),
+                border-color var(--ss-dur-fast) var(--ss-ease-out),
+                color var(--ss-dur-fast) var(--ss-ease-out);
+  }
+
+  #admin-set .ss-toggle-all-btn.is-active {
+    background: var(--ss-accent-soft);
+    border-color: var(--ss-accent-soft-border);
+    color: var(--ss-accent-text);
+    font-weight: 600;
+  }
+
+  /* Modals */
+  .ss-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 2100;
+    background: rgba(15, 23, 42, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--ss-dur-normal) var(--ss-ease-out);
+  }
+
+  .ss-modal-backdrop.is-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .ss-modal-dialog {
+    width: 100%;
+    max-width: 520px;
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    background: var(--ss-bg-surface);
+    border: 1px solid var(--ss-border);
+    border-radius: var(--ss-radius-lg);
+    box-shadow: var(--ss-shadow-lg);
+    transform: scale(0.97) translateY(6px);
+    opacity: 0;
+    transition: transform var(--ss-dur-normal) var(--ss-ease-out),
+                opacity var(--ss-dur-normal) var(--ss-ease-out);
+    color: var(--ss-text-primary);
+  }
+
+  .ss-modal-backdrop.is-open .ss-modal-dialog {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+
+  .ss-modal-dialog.is-sm { max-width: 460px; }
+
+  .ss-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 20px 14px;
+    border-bottom: 1px solid var(--ss-border);
+  }
+
+  .ss-modal-title {
+    margin: 0;
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--ss-text-primary);
+  }
+
+  .ss-modal-body {
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .ss-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .ss-field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .ss-field label {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ss-text-primary);
+    margin: 0;
+  }
+
+  .ss-req {
+    color: var(--ss-danger);
+    margin-left: 2px;
+  }
+
+  .ss-field input,
+  .ss-field select,
+  .ss-field textarea {
+    width: 100%;
+    padding: 9px 12px;
+    margin: 0;
+    border: 1px solid var(--ss-border-strong);
+    border-radius: var(--ss-radius-md);
+    background: var(--ss-bg-surface);
+    color: var(--ss-text-primary);
+    font-size: 14px;
+    box-sizing: border-box;
+  }
+
+  .ss-field input,
+  .ss-field select { min-height: 42px; }
+
+  .ss-field textarea {
+    min-height: 86px;
+    resize: vertical;
+    line-height: 1.5;
+  }
+
+  .ss-field-hint {
+    font-size: 12px;
+    color: var(--ss-text-muted);
+  }
+
+  .ss-field-error {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--ss-danger);
+  }
+
+  .ss-field.has-error input,
+  .ss-field.has-error select,
+  .ss-field.has-error textarea {
+    border-color: var(--ss-danger);
+  }
+
+  .ss-dirty-banner,
+  .ss-rename-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: var(--ss-radius-md);
+    background: var(--ss-warn-bg);
+    border: 1px solid var(--ss-warn-border);
+    color: var(--ss-warn-text);
+    font-size: 12.5px;
+    font-weight: 500;
+    flex-wrap: wrap;
+    line-height: 1.45;
+  }
+
+  .ss-dirty-banner-actions {
+    display: flex;
+    gap: 6px;
+  }
+
+  .ss-dirty-banner-actions .ss-btn {
+    min-height: 32px;
+    padding: 0 10px;
+    font-size: 12.5px;
+  }
+
+  .ss-radio-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 11px 12px;
+    border: 1px solid var(--ss-border);
+    border-radius: var(--ss-radius-md);
+    cursor: pointer;
+    transition: background-color var(--ss-dur-fast) var(--ss-ease-out),
+                border-color var(--ss-dur-fast) var(--ss-ease-out);
+  }
+
+  .ss-radio-option:hover { background: var(--ss-bg-hover); }
+
+  .ss-radio-option.is-selected {
+    border-color: var(--ss-accent-text);
+    background: var(--ss-accent-soft);
+  }
+
+  .ss-radio-option input {
+    width: auto;
+    min-height: auto;
+    margin: 3px 0 0;
+    accent-color: var(--ss-accent);
+  }
+
+  .ss-radio-option-title {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ss-text-primary);
+  }
+
+  .ss-radio-option-desc {
+    font-size: 12px;
+    color: var(--ss-text-muted);
+    margin-top: 2px;
+  }
+
+  .ss-delete-summary {
+    border: 1px solid var(--ss-border);
+    border-radius: var(--ss-radius-md);
+    background: var(--ss-bg-rail);
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13.5px;
+  }
+
+  .ss-delete-summary-row {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 8px;
+  }
+
+  .ss-delete-summary-label {
+    color: var(--ss-text-muted);
+    font-weight: 500;
+  }
+
+  .ss-delete-summary-value {
+    color: var(--ss-text-primary);
+    font-weight: 600;
+    word-break: break-word;
+  }
+
+  .ss-warn-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: var(--ss-radius-md);
+    background: var(--ss-warn-bg);
+    border: 1px solid var(--ss-warn-border);
+    color: var(--ss-warn-text);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .ss-modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 14px 20px;
+    border-top: 1px solid var(--ss-border);
+    background: var(--ss-bg-rail);
+    flex-wrap: wrap;
+  }
+
+  .ss-modal-footer-split { justify-content: space-between; }
+
+  .ss-modal-footer-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* Toast */
+  .ss-toast-stack {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 2200;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none;
+  }
+
+  .ss-toast {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 15px;
+    border-radius: var(--ss-radius-md);
+    background: #0f172a;
+    color: #f8fafc;
+    font-size: 13.5px;
+    font-weight: 500;
+    box-shadow: var(--ss-shadow-md);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    animation: ssToastIn var(--ss-dur-normal) var(--ss-ease-out);
+    transition: opacity 180ms ease-out, transform 180ms ease-out;
+  }
+
+  .ss-toast.is-error {
+    background: #991b1b;
+    color: #fef2f2;
+  }
+
+  body.theme-dark .ss-toast {
+    background: #f1f5f9;
+    color: #0f172a;
+  }
+
+  body.theme-dark .ss-toast.is-error {
+    background: #ef4444;
+    color: #ffffff;
+  }
+
+  @keyframes ssToastIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Responsive Tablet / Mobile (<1024px) */
+  @media (max-width: 1023px) {
+    #admin-set .ss-shell {
+      grid-template-columns: 1fr;
+    }
+
+    #setting-cat-rail {
+      border-right: 0;
+      border-bottom: 1px solid var(--ss-border);
+      padding: 10px 12px;
+    }
+
+    #admin-set .ss-rail-list {
+      flex-direction: row;
+      overflow-x: auto;
+      gap: 6px;
+      padding-bottom: 4px;
+      max-height: none;
+    }
+
+    #admin-set .ss-rail-item {
+      width: auto;
+      flex: 0 0 auto;
+      max-width: 260px;
+      border-color: var(--ss-border);
+      background: var(--ss-bg-surface);
+      padding: 8px 11px;
+    }
+
+    #admin-set .ss-rail-item.is-active::before { display: none; }
+    #admin-set .ss-rail-reorder { display: none; }
+    #admin-set .ss-rail-tags { display: none; }
+
+    #admin-set .ss-workspace-header { padding: 16px 14px 12px; }
+    #admin-set .ss-toolbar { padding: 10px 14px; gap: 8px; }
+    #admin-set .ss-search-wrap { flex: 1 1 100%; }
+    #admin-set .ss-filter-select { flex: 1 1 calc(50% - 4px); min-width: 0; }
+    #admin-set .ss-sort-hint { padding: 8px 14px; }
+
+    #admin-set .ss-table thead { display: none; }
+    #admin-set .ss-table,
+    #admin-set .ss-table tbody,
+    #admin-set .ss-table tr,
+    #admin-set .ss-table td {
+      display: block;
+      width: 100%;
+    }
+
+    #admin-set .ss-table tbody tr {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--ss-border);
+    }
+
+    #admin-set .ss-table td {
+      padding: 3px 0;
+      border: 0;
+    }
+
+    #admin-set .ss-table td.ss-cell-order { text-align: left; }
+    #admin-set .ss-order-inner { justify-content: flex-start; }
+    #admin-set .ss-reorder-btns { flex-direction: row; }
+    #admin-set .ss-reorder-btn { width: 44px; height: 44px; }
+    #admin-set .ss-table td.ss-cell-level { text-align: left; }
+    #admin-set .ss-table td.ss-cell-actions { padding-right: 0 !important; margin-top: 6px; }
+    #admin-set .ss-icon-btn { width: 44px; height: 44px; }
+    #admin-set .ss-pagination-bar { padding: 12px 14px; }
+    .ss-field-row { grid-template-columns: 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #admin-set *,
+    #admin-set *::before,
+    #admin-set *::after,
+    .ss-modal-backdrop,
+    .ss-modal-backdrop *,
+    .ss-toast {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 </style>
 
 <script>
@@ -3136,7 +4461,7 @@ var APP_LOGO_B64 = "logo.png";
         <b>S-MES</b> ระบบบริหารจัดการและประเมินผลเชิงยุทธศาสตร์<br>
         สงวนลิขสิทธิ์ &copy; 2026 สำนักงานศึกษาธิการจังหวัดสระบุรี<br>
         ออกแบบและพัฒนาระบบโดย : กลุ่มนโยบายและแผน<br>
-        <small id="portal-version-tag-login" style="color:#94a3b8; font-size:11px;">v2.28.1</small>
+        <small id="portal-version-tag-login" style="color:#94a3b8; font-size:11px;">v2.29.0</small>
       </div>
     </div>
     
@@ -5217,6 +6542,32 @@ var APP_LOGO_B64 = "logo.png";
         </div>
         
         <div id="app-docs" class="app-section hidden">
+          <style>
+            .doc-title-link {
+              background: transparent !important;
+              border: 0 !important;
+              box-shadow: none !important;
+              text-shadow: none !important;
+              filter: none !important;
+              backdrop-filter: none !important;
+              padding: 0 !important;
+              margin: 0 !important;
+              border-radius: 0 !important;
+              display: inline;
+              text-decoration: none;
+              font-weight: 700;
+              color: inherit;
+              cursor: pointer;
+            }
+            .doc-title-link:hover, .doc-title-link:focus-visible {
+              background: transparent !important;
+              border: 0 !important;
+              box-shadow: none !important;
+              text-decoration: underline;
+              color: var(--primary, #0284c7);
+              outline: none;
+            }
+          </style>
           <div style="background: white; padding: 20px; border-radius: 8px;">
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 15px;">
                <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
@@ -5247,9 +6598,9 @@ var APP_LOGO_B64 = "logo.png";
                   <thead>
                     <tr>
                       <th style="width: 15%;">วันที่อัปโหลด</th>
-                      <th style="width: 45%;">ชื่อเอกสาร / รายละเอียด</th>
-                      <th style="width: 22%;">หมวดหมู่</th>
-                      <th style="width: 18%; text-align: center;">ดาวน์โหลด</th>
+                      <th style="width: 41%;">ชื่อเอกสาร / รายละเอียด</th>
+                      <th style="width: 20%;">หมวดหมู่</th>
+                      <th style="width: 24%; min-width: 185px; text-align: center;">เปิดดู / ดาวน์โหลด</th>
                     </tr>
                   </thead>
                   <tbody id="public-doc-list">
@@ -5987,124 +7338,218 @@ var APP_LOGO_B64 = "logo.png";
           <div id="admin-arc" class="admin-module hidden admin-only-ui"><div style="background: white; padding: 20px; border-radius: 8px;"><h3 style="margin-top: 0; color: #b91c1c;">📦 ปิดปีงบประมาณ (Archive)</h3><div style="background: #fffbeb; border-left: 4px solid #f59e0b; padding: 12px 14px; border-radius: 6px; margin-bottom: 14px; font-size: 13px; color: #92400e; line-height: 1.6;"><b>⚠️ คำเตือนสำคัญ:</b> การย้ายเข้า Archive จะย้ายข้อมูลโครงการและรายงานของปีงบประมาณที่เลือกออกจากตารางหลักไปยังคลังเก็บถาวร และไม่สามารถย้อนกลับอัตโนมัติได้ กรุณาตรวจสอบและสำรองข้อมูลก่อนดำเนินการ</div><div style="display: flex; flex-wrap: wrap; gap: 15px; align-items: flex-end; background: #fef2f2; padding: 15px; border-radius: 8px;"><div style="flex: 1; min-width: 180px;"><label for="archive-year" style="color:#b91c1c; font-weight:bold; margin-top:0;">เลือกปีงบประมาณ</label><select id="archive-year"></select></div><button type="button" onclick="doArchiveData()" style="width: auto; margin: 0; padding: 10px 20px; background: #ef4444; color: white;">🗑️ ย้ายเข้า Archive</button></div><div id="archive-msg" class="loading"></div></div></div>
 
           <div id="admin-set" class="admin-module hidden admin-only-ui">
-            <div style="background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
-              <h3 style="margin-top: 0; color: #1e4a2d; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px;">⚙️ ตั้งค่าระบบยุทธศาสตร์และแผน</h3>
-              
-              <div style="display: flex; gap: 15px; flex-wrap: wrap; align-items: flex-end; background: #f8fafc; padding: 20px; border-radius: 8px; border: 1px solid #edf2f7;">
-                <div style="flex: 2; min-width: 220px;">
-                  <label style="display: block; margin-bottom: 5px; font-weight: bold; font-size: 13px;">หมวดหมู่แผน (A)</label>
-                  <select id="setting-type" style="width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px;">
-                    <option value="">-- กำลังโหลดหมวดหมู่... --</option>
-                  </select>
+            <div class="ss-shell" aria-label="ตั้งค่าระบบยุทธศาสตร์และแผน">
+              <aside id="setting-cat-rail" aria-label="หมวดหมู่แผน">
+                <div class="ss-rail-heading">
+                  <span>หมวดหมู่แผน</span>
+                  <span class="tabular-nums" id="ss-rail-cat-count">0 หมวด</span>
                 </div>
-                <div style="flex: 3; min-width: 280px;">
-                  <label style="display: block; margin-bottom: 5px; font-weight: bold; font-size: 13px;">รายละเอียดข้อความ (B)</label>
-                  <input type="text" id="setting-detail" placeholder="เช่น ยุทธศาสตร์ที่ 1..." style="width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                <div class="ss-rail-list" id="ss-rail-list"></div>
+                <div class="ss-rail-footer">
+                  <button type="button" class="ss-rail-add-btn" id="ss-btn-add-category">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                    เพิ่มหมวดหมู่
+                  </button>
                 </div>
-                <div style="flex: 0.8; min-width: 80px;">
-                  <label style="display: block; margin-bottom: 5px; font-weight: bold; font-size: 13px;">ระดับ (D)</label>
-                  <input type="number" id="setting-level" value="1" min="1" max="10" style="width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px;">
-                </div>
-                <div style="flex: 0.8; min-width: 80px;">
-                  <label style="display: block; margin-bottom: 5px; font-weight: bold; font-size: 13px; color: #2563eb;">ลำดับ (E)</label>
-                  <input type="number" id="setting-order" value="1" min="1" style="width: 100%; padding: 8px; border: 1px solid #2563eb; border-radius: 4px;">
-                </div>
-                <div style="flex: 1.5; min-width: 150px;">
-                  <label style="display: block; margin-bottom: 5px; font-weight: bold; font-size: 13px; color: #059669;">รูปแบบการเลือก (F)</label>
-                  <select id="setting-input-type" style="width: 100%; padding: 8px; border: 1px solid #059669; border-radius: 4px;">
-                    <option value="Checkbox">Checkbox (หลายข้อ)</option>
-                    <option value="Dropdown">Dropdown (ข้อเดียว)</option>
-                  </select>
-                </div>
-                <button onclick="doSaveSetting()" style="flex: 1; min-width: 120px; height: 38px; background-color: #16a34a; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; transition: background 0.2s;">
-                  ➕ เพิ่มข้อมูล
-                </button>
-              </div>
+              </aside>
 
-              <div id="setting-msg" style="margin-top: 10px; min-height: 20px; font-size: 13px; font-weight: 500;"></div>
-              <hr style="margin: 25px 0; border: 0; border-top: 1px solid #eee;">
-
-              <div style="margin-top: 10px;">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; flex-wrap: wrap; gap: 10px;">
-                  <h4 style="margin: 0; color: #4b5563;">📋 รายการยุทธศาสตร์ในระบบ</h4>
-                  <div style="display: flex; gap: 10px;">
-                    <select id="setting-filter-type" onchange="settingsPage=1; renderSettingsTable()" style="padding: 6px 12px; border-radius: 4px; border: 1px solid #cbd5e1;">
-                      <option value="all">แสดงทุกหมวดหมู่</option>
-                    </select>
-                    <select id="setting-filter-level" onchange="settingsPage=1; renderSettingsTable()" style="padding: 6px 12px; border-radius: 4px; border: 1px solid #cbd5e1;">
-                      <option value="all">ทุกระดับ</option>
-                      <option value="1">ระดับ 1</option>
-                      <option value="2">ระดับ 2</option>
-                      <option value="3">ระดับ 3</option>
-                    </select>
+              <div class="ss-workspace">
+                <div class="ss-workspace-header">
+                  <div class="ss-workspace-title-group">
+                    <div class="ss-workspace-title-row">
+                      <h3 class="ss-workspace-title" id="ss-workspace-title">ทั้งหมด</h3>
+                      <span class="ss-workspace-count tabular-nums" id="ss-workspace-count">0 รายการ</span>
+                    </div>
+                    <div class="ss-workspace-meta-row" id="ss-workspace-meta-row">
+                      <span class="ss-autoblock-pill">Auto-Block (ช่วงละ 1,000)</span>
+                    </div>
                   </div>
+                  <button type="button" class="ss-btn ss-btn-primary" id="ss-btn-open-add">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                    เพิ่มรายการ
+                  </button>
                 </div>
 
-                <div class="table-responsive" style="overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 8px;">
-                  <table style="width: 100%; border-collapse: collapse; min-width: 800px;">
+                <div class="ss-toolbar">
+                  <div class="ss-search-wrap">
+                    <svg class="ss-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    <input type="text" class="ss-search-input" id="ss-filter-search" placeholder="ค้นหาข้อความ…" aria-label="ค้นหาข้อความ">
+                    <button type="button" class="ss-search-clear" id="ss-btn-clear-search" hidden aria-label="ล้างคำค้น">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                    </button>
+                  </div>
+                  <select class="ss-filter-select" id="ss-filter-year" aria-label="กรองตามปีงบประมาณ">
+                    <option value="all">ทุกปีงบประมาณ</option>
+                  </select>
+                  <select class="ss-filter-select" id="ss-filter-level" aria-label="กรองตามระดับ">
+                    <option value="all">ทุกระดับ</option>
+                  </select>
+                  <button type="button" class="ss-reset-filter-btn" id="ss-btn-reset-filters" hidden>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                    ล้างตัวกรอง
+                  </button>
+                </div>
+
+                <div class="ss-sort-hint">
+                  <span id="ss-sort-hint-text">จัดลำดับแบบ Auto-Block: หมวดละช่วง 1,000 (เช่น หมวดที่ 1 = 1001–1006)</span>
+                  <span class="tabular-nums" id="ss-filtered-summary"></span>
+                </div>
+
+                <div class="ss-table-wrap" id="ss-table-container">
+                  <table class="ss-table">
                     <thead>
-                      <tr style="background: #f1f5f9; text-align: left;">
-                        <th style="padding: 12px; border-bottom: 2px solid #e2e8f0; width: 15%;">หมวดหมู่</th>
-                        <th style="padding: 12px; border-bottom: 2px solid #e2e8f0; width: 40%;">รายละเอียด</th>
-                        <th style="padding: 12px; border-bottom: 2px solid #e2e8f0; text-align: center; width: 10%;">ระดับ</th>
-                        <th style="padding: 12px; border-bottom: 2px solid #e2e8f0; text-align: center; width: 10%;">ลำดับโชว์</th>
-                        <th style="padding: 12px; border-bottom: 2px solid #e2e8f0; text-align: center; width: 15%;">รูปแบบ</th>
-                        <th style="padding: 12px; border-bottom: 2px solid #e2e8f0; text-align: center; width: 10%;">จัดการ</th>
+                      <tr>
+                        <th class="col-order">ลำดับ</th>
+                        <th class="col-detail">รายละเอียด</th>
+                        <th class="col-level">ระดับ</th>
+                        <th class="col-year">ปีงบประมาณ</th>
+                        <th class="col-actions">จัดการ</th>
                       </tr>
                     </thead>
                     <tbody id="setting-list"></tbody>
                   </table>
                 </div>
 
-                <div id="settings-pagination" style="display: flex; justify-content: flex-end; align-items: center; margin-top: 20px; gap: 15px;">
-                  <button onclick="changeSettingPage(-1)" style="width: auto; margin: 0; padding: 6px 15px; background: #fff; color: #333; border: 1px solid #cbd5e1; border-radius: 4px; cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,0.05);">◀ ย้อนกลับ</button>
-                  <span id="setting-page-info" style="font-weight: bold; color: #475569; white-space: nowrap; margin: 0 10px;">1 / 1</span>
-                  <button onclick="changeSettingPage(1)" style="width: auto; margin: 0; padding: 6px 15px; background: #fff; color: #333; border: 1px solid #cbd5e1; border-radius: 4px; cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,0.05);">ถัดไป ▶</button>
-                </div>
+                <div class="ss-pagination-bar" id="ss-pagination-bar"></div>
               </div>
             </div>
           </div>
 
-          <div id="admin-doc" class="admin-module hidden admin-only-ui">
-            <div style="background: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; border: 1px solid #e2e8f0; box-shadow: 0 2px 4px rgba(0,0,0,0.02);">
-              <h3 style="margin-top: 0; color: #2563eb;">☁️ อัปโหลดเอกสารเผยแพร่ใหม่</h3>
-              <div style="display: flex; gap: 15px; flex-wrap: wrap; align-items: flex-end;">
-                <div style="flex: 2; min-width: 200px;">
-                  <label style="font-size: 13px; font-weight: bold;">ชื่อเอกสาร / ประกาศ</label>
-                  <input type="text" id="admin-doc-title" placeholder="เช่น คู่มือการใช้งานระบบ" style="padding: 8px;">
-                </div>
-                <div style="flex: 1; min-width: 180px;">
-                  <label style="font-size: 13px; font-weight: bold;">หมวดหมู่</label>
-                  <select id="admin-doc-category" style="padding: 8px;">
-                    <option value="แบบฟอร์มรายงาน">แบบฟอร์มรายงาน</option>
-                    <option value="คู่มือการใช้งาน">คู่มือการใช้งาน</option>
-                    <option value="ประกาศ / นโยบาย">ประกาศ / นโยบาย</option>
-                    <option value="แผนพัฒนา / แผนปฏิบัติการ">แผนพัฒนา / แผนปฏิบัติการ</option>
-                    <option value="คำสั่ง / หนังสือเวียน">คำสั่ง / หนังสือเวียน</option>
-                    <option value="ระเบียบ / กฎหมาย / ข้อบังคับ">ระเบียบ / กฎหมาย / ข้อบังคับ</option>
-                    <option value="รายงานประจำปี / ผลการดำเนินงาน">รายงานประจำปี / ผลการดำเนินงาน</option>
-                    <option value="เกณฑ์ / ตัวชี้วัด / มาตรฐาน">เกณฑ์ / ตัวชี้วัด / มาตรฐาน</option>
-                    <option value="เอกสารวิชาการ / องค์ความรู้">เอกสารวิชาการ / องค์ความรู้</option>
-                    <option value="ข่าวสาร / ประชาสัมพันธ์">ข่าวสาร / ประชาสัมพันธ์</option>
-                    <option value="อื่นๆ">อื่นๆ</option>
-                  </select>
-                </div>
-                <div style="flex: 2; min-width: 200px;">
-                  <label style="font-size: 13px; font-weight: bold;">ไฟล์แนบ (PDF, Word, Excel)</label>
-                  <input type="file" id="admin-doc-file" style="padding: 5px 0;">
-                </div>
-                <button onclick="doUploadDocument()" style="flex: 0.5; min-width: 110px; margin: 0; padding: 9px; background: #2563eb;">🚀 เผยแพร่</button>
+          <!-- Unified Add/Edit Modal for Strategy & Plan Settings -->
+          <div class="ss-modal-backdrop" id="ss-item-modal" role="dialog" aria-modal="true" aria-labelledby="ss-item-modal-title">
+            <div class="ss-modal-dialog">
+              <div class="ss-modal-header">
+                <h3 class="ss-modal-title" id="ss-item-modal-title">เพิ่มรายการ</h3>
+                <button type="button" class="ss-icon-btn" id="ss-btn-close-item-modal" aria-label="ปิดหน้าต่าง">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                </button>
               </div>
-              <div id="admin-doc-msg" class="loading" style="text-align: left; margin-top: 10px;"></div>
-            </div>
+              <form id="ss-item-form" novalidate>
+                <div class="ss-modal-body">
+                  <div class="ss-dirty-banner" id="ss-dirty-banner" hidden>
+                    <span>มีการแก้ไขที่ยังไม่บันทึก ต้องการทิ้งการเปลี่ยนแปลงหรือไม่?</span>
+                    <div class="ss-dirty-banner-actions">
+                      <button type="button" class="ss-btn ss-btn-secondary" id="ss-btn-dirty-keep">แก้ไขต่อ</button>
+                      <button type="button" class="ss-btn ss-btn-danger" id="ss-btn-dirty-discard">ทิ้งการเปลี่ยนแปลง</button>
+                    </div>
+                  </div>
 
+                  <div class="ss-rename-banner" id="ss-rename-banner" hidden>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4M12 17h.01"/></svg>
+                    <span style="flex:1;">การเปลี่ยนหมวดหมู่หรือรายละเอียดข้อความจะไม่ย้อนกลับไปแก้ไขข้อความที่บันทึกไว้ในโครงการเก่า</span>
+                  </div>
+
+                  <div class="ss-field" id="ss-field-type">
+                    <label for="ss-input-type">หมวดหมู่แผน<span class="ss-req">*</span></label>
+                    <select id="ss-input-type" required></select>
+                    <div id="ss-new-category-wrap" hidden style="margin-top:6px;">
+                      <input type="text" id="ss-input-new-type" placeholder="ระบุชื่อหมวดหมู่ใหม่…" aria-label="ชื่อหมวดหมู่ใหม่">
+                    </div>
+                    <div class="ss-field-error" id="ss-error-type" hidden></div>
+                  </div>
+
+                  <div class="ss-field" id="ss-field-detail">
+                    <label for="ss-input-detail">รายละเอียดข้อความ<span class="ss-req">*</span></label>
+                    <textarea id="ss-input-detail" rows="3" placeholder="เช่น ยุทธศาสตร์ที่ 1..." required></textarea>
+                    <div class="ss-field-error" id="ss-error-detail" hidden></div>
+                  </div>
+
+                  <div class="ss-field-row">
+                    <div class="ss-field">
+                      <label for="ss-input-level">ระดับ</label>
+                      <input type="number" id="ss-input-level" min="1" max="10" value="1">
+                      <div class="ss-field-hint">ค่า 1–10 (ค่าเริ่มต้น 1)</div>
+                    </div>
+                    <div class="ss-field">
+                      <label for="ss-input-order">ลำดับการแสดงผล</label>
+                      <input type="number" id="ss-input-order" min="1" value="1">
+                      <div class="ss-field-hint tabular-nums" id="ss-order-sheet-hint">บันทึกเป็นเลขชีต: 1001</div>
+                    </div>
+                  </div>
+
+                  <div class="ss-field">
+                    <label for="ss-input-year">ปีงบประมาณ</label>
+                    <input type="text" id="ss-input-year" placeholder="เช่น 2569 หรือ 2567-2569 หรือ 2568,2569">
+                    <div class="ss-field-hint">เว้นว่าง = ทุกปีงบประมาณ</div>
+                  </div>
+                </div>
+                <div class="ss-modal-footer ss-modal-footer-split">
+                  <button type="button" class="ss-btn ss-btn-ghost" id="ss-btn-cancel-item-modal">ยกเลิก</button>
+                  <div class="ss-modal-footer-right">
+                    <button type="button" class="ss-btn ss-btn-secondary" id="ss-btn-save-and-more">บันทึกและเพิ่มต่อ</button>
+                    <button type="submit" class="ss-btn ss-btn-primary" id="ss-btn-item-submit">บันทึกและปิด</button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Category InputType Modal -->
+          <div class="ss-modal-backdrop" id="ss-inputtype-modal" role="dialog" aria-modal="true" aria-labelledby="ss-inputtype-modal-title">
+            <div class="ss-modal-dialog is-sm">
+              <div class="ss-modal-header">
+                <h3 class="ss-modal-title" id="ss-inputtype-modal-title">รูปแบบในฟอร์มโครงการ</h3>
+                <button type="button" class="ss-icon-btn" id="ss-btn-close-inputtype-modal" aria-label="ปิดหน้าต่าง">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                </button>
+              </div>
+              <div class="ss-modal-body">
+                <div class="ss-field-hint" id="ss-inputtype-cat-label" style="font-size:13px;color:var(--ss-text-secondary);"></div>
+                <label class="ss-radio-option" id="ss-opt-checkbox">
+                  <input type="radio" name="ss-cat-input-type" value="Checkbox">
+                  <div>
+                    <div class="ss-radio-option-title">Checkbox (เลือกได้หลายข้อ)</div>
+                    <div class="ss-radio-option-desc">ผู้เสนอโครงการสามารถติ๊กเลือกได้มากกว่า 1 รายการ</div>
+                  </div>
+                </label>
+                <label class="ss-radio-option" id="ss-opt-dropdown">
+                  <input type="radio" name="ss-cat-input-type" value="Dropdown">
+                  <div>
+                    <div class="ss-radio-option-title">Dropdown (เลือกได้ข้อเดียว)</div>
+                    <div class="ss-radio-option-desc">ผู้เสนอโครงการเลือกได้เพียง 1 รายการจากเมนู</div>
+                  </div>
+                </label>
+              </div>
+              <div class="ss-modal-footer">
+                <button type="button" class="ss-btn ss-btn-ghost" id="ss-btn-cancel-inputtype">ยกเลิก</button>
+                <button type="button" class="ss-btn ss-btn-primary" id="ss-btn-save-inputtype">บันทึกรูปแบบ</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Safe Delete Confirmation Modal -->
+          <div class="ss-modal-backdrop" id="ss-delete-modal" role="dialog" aria-modal="true" aria-labelledby="ss-delete-modal-title">
+            <div class="ss-modal-dialog is-sm">
+              <div class="ss-modal-header">
+                <h3 class="ss-modal-title" id="ss-delete-modal-title">ยืนยันการลบรายการ</h3>
+                <button type="button" class="ss-icon-btn" id="ss-btn-close-delete-modal" aria-label="ปิดหน้าต่าง">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                </button>
+              </div>
+              <div class="ss-modal-body">
+                <div class="ss-delete-summary" id="ss-delete-summary"></div>
+                <div class="ss-warn-box" id="ss-delete-warning"></div>
+              </div>
+              <div class="ss-modal-footer">
+                <button type="button" class="ss-btn ss-btn-secondary" id="ss-btn-delete-cancel">ยกเลิก</button>
+                <button type="button" class="ss-btn ss-btn-danger" id="ss-btn-delete-confirm">ลบรายการ</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="ss-toast-stack" id="ss-toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+          <div id="admin-doc" class="admin-module hidden admin-only-ui">
             <div style="background: white; padding: 20px; border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 2px 4px rgba(0,0,0,0.02);">
               <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
                 <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
                   <h3 style="margin: 0; color: #1e4a2d;">📋 รายการเอกสารทั้งหมด</h3>
                   <span id="admin-doc-count" class="badge" style="background:#f1f5f9; color:#475569; font-size:12px; padding:4px 10px; border-radius:999px;">แสดง 0 จาก 0 รายการ</span>
                 </div>
-                <button type="button" onclick="loadAdminDocuments()" style="width: auto; margin: 0; padding: 6px 12px; font-size: 12px; background: #f8fafc; color: #334155; border: 1px solid #cbd5e1; border-radius: 5px; cursor: pointer;">🔄 รีเฟรชรายการ</button>
+                <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                  <button type="button" onclick="loadAdminDocuments()" style="width: auto; margin: 0; padding: 7px 12px; font-size: 12.5px; background: #f8fafc; color: #334155; border: 1px solid #cbd5e1; border-radius: 6px; cursor: pointer;">🔄 รีเฟรชรายการ</button>
+                  <button type="button" onclick="openDocUploadModal()" style="width: auto; margin: 0; padding: 7px 14px; font-size: 12.5px; font-weight: 600; background: #2563eb; color: #ffffff; border: none; border-radius: 6px; cursor: pointer;">➕ เพิ่มเอกสารเผยแพร่ใหม่</button>
+                </div>
               </div>
               <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; padding: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px;">
                 <input type="text" id="admin-doc-search" oninput="renderAdminDocumentsTable()" placeholder="🔍 ค้นหาชื่อเอกสาร / หมวดหมู่ / ผู้เผยแพร่..." style="margin: 0; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 5px; flex: 2; min-width: 200px;">
@@ -8158,7 +9603,7 @@ var APP_LOGO_B64 = "logo.png";
           <b>S-MES</b> ระบบบริหารจัดการและประเมินผลเชิงยุทธศาสตร์<br>
           สงวนลิขสิทธิ์ &copy; 2026 สำนักงานศึกษาธิการจังหวัดสระบุรี<br>
           <span style="font-size: 11px; color: #94a3b8; display: inline-block; margin-top: 5px;">ออกแบบและพัฒนาระบบโดย : กลุ่มนโยบายและแผน</span><br>
-          <small id="portal-version-tag" style="color:#94a3b8; font-size:11px;">v2.28.1</small>
+          <small id="portal-version-tag" style="color:#94a3b8; font-size:11px;">v2.29.0</small>
         </div>
       </div>
       <button id="btn-back-to-top" onclick="scrollToTop()" style="display: none; position: fixed; bottom: 30px; right: 30px; z-index: 9999; border: none; outline: none; background-color: #f59e0b; color: white; cursor: pointer; padding: 15px; border-radius: 50%; font-size: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); transition: background-color 0.3s; width: 50px; height: 50px; align-items: center; justify-content: center;">
@@ -8534,8 +9979,11 @@ var APP_LOGO_B64 = "logo.png";
             'cloneOITData':            ['oit'],
             'assignOitGroupBulk':      ['oit'],
 
-            'saveSettingAdmin':        ['master'],
-            'deleteSettingAdmin':      ['master'],
+            'saveSettingAdmin':                ['master'],
+            'deleteSettingAdmin':              ['master'],
+            'updateSettingAdmin':              ['master'],
+            'updateSettingCategoryInputType':  ['master'],
+            'batchUpdateSettingOrders':        ['master'],
             'saveSystemConfig':        ['master'],
             'updateUserSystemStatus':  ['master'],
             'approveUserAdmin':        ['master'],
@@ -9218,7 +10666,7 @@ var APP_LOGO_B64 = "logo.png";
     var myDonutChart, myLineChart; 
     var currentTotalBudget = 0; var activityCount = 0; 
     var globalSettingsData = []; var globalFvctData = []; var globalSDGsData = [];
-    var settingsPage = 1; var settingsPerPage = 5;
+    var settingsPage = 1; var settingsPerPage = 20;
     var usersPage = 1; var usersPerPage = 10;
     var globalExistingFiles = { word: "", pdf: "" }; var globalExistingRepFile = "";
     var globalAdminProjects = []; var globalAdminReports = []; var globalAdminUsers = [];
@@ -9615,7 +11063,7 @@ function switchAdminModule(modId) {
         } 
         
         if (modId === 'admin-user') loadAdminUsers();
-        if (modId === 'admin-set' && globalSettingsData.length === 0) loadSettingsAdmin();
+        if (modId === 'admin-set') loadSettingsAdmin();
         if (modId === 'admin-doc' && globalAdminDocs.length === 0) loadAdminDocuments();
         if (modId === 'admin-sys' && typeof loadAdminSystemConfigUI === 'function') loadAdminSystemConfigUI();
         if (modId === 'admin-exec') loadExecutiveSummary(); 
@@ -14174,94 +15622,1646 @@ function doUpdateUser(username) {
         });
     }
 
-    function loadSettingsAdmin() { var tbody = document.getElementById('setting-list'); tbody.innerHTML = "<tr><td colspan='6' class='loading'>กำลังดึงข้อมูล...</td></tr>"; google.script.run.withSuccessHandler(function(res) { if(res.success) { globalSettingsData = res.data; globalSettingsData.sort(function(a,b) { return a.level - b.level; }); settingsPage = 1; renderSettingsTable(); } }).getSystemSettings(); }
-    function renderSettingsTable() {
-      var tbody = document.getElementById('setting-list'); 
-      if (globalSettingsData.length === 0) { tbody.innerHTML = "<tr><td colspan='6' style='text-align:center;'>ยังไม่มีข้อมูล</td></tr>"; return; }
-      var fType = document.getElementById('setting-filter-type') ? document.getElementById('setting-filter-type').value : "all"; 
-      var fLevel = document.getElementById('setting-filter-level') ? document.getElementById('setting-filter-level').value : "all";
-      var filteredData = globalSettingsData.filter(s => (fType === "all" || s.type === fType) && (fLevel === "all" || s.level.toString() === fLevel.toString()));
-      if (filteredData.length === 0) { tbody.innerHTML = "<tr><td colspan='6' style='text-align:center; color:#888;'>ไม่พบข้อมูลที่ตรงกับเงื่อนไข</td></tr>"; document.getElementById('setting-page-info').innerText = "0 / 0"; return; }
-      filteredData.sort(function(a, b) {
-        var levelA = parseInt(a.level) || 99;
-        var levelB = parseInt(b.level) || 99;
-        if (levelA !== levelB) return levelA - levelB;
-        var orderA = parseInt(a.order) || 999;
-        var orderB = parseInt(b.order) || 999;
-        return orderA - orderB;
-      });
-      var start = (settingsPage - 1) * settingsPerPage; 
-      var pageData = filteredData.slice(start, start + settingsPerPage); 
-      var totalPages = Math.ceil(filteredData.length / settingsPerPage) || 1;
-      if (settingsPage > totalPages) { settingsPage = totalPages; start = (settingsPage - 1) * settingsPerPage; pageData = filteredData.slice(start, start + settingsPerPage); }
-      document.getElementById('setting-page-info').innerText = settingsPage + " / " + totalPages; 
-      tbody.innerHTML = "";
-      pageData.forEach(s => { 
-        tbody.innerHTML += `<tr>
-          <td>${s.type}</td>
-          <td style="white-space: normal;">${s.detail}</td>
-          <td style='text-align:center;'>${s.level}</td>
-          <td style='text-align:center; color:#2563eb; font-weight:bold;'>${s.order || '-'}</td>
-          <td style='text-align:center; color:#059669;'>${s.inputType || 'Checkbox'}</td>
-          <td style='text-align:center;'><button class='btn-action' style='background-color:#ef4444; color:white; width:auto; padding:4px 12px; margin:0 auto; font-size:13px; border-radius:4px; border:none;' onclick='doDeleteSetting(\"${s.type}\",\"${s.detail}\")'>ลบ</button></td>
-        </tr>`; 
-      });
+    // ========================================================================
+    // Strategy & Plan Settings (#admin-set) — Master–Detail + Auto-Block (1,000)
+    // ========================================================================
+    var SS_FVCT_SKIP_TYPES = {
+      'แผนแม่บทภายใต้ยุทธศาสตร์ชาติ': true,
+      'แผนย่อยภายใต้แผนแม่บท': true,
+      'ห่วงโซ่คุณค่า (Value Chains)': true
+    };
+    var SS_NEW_CAT_VALUE = '__ss_new_category__';
+
+    var ssState = {
+      selectedCategory: 'ทั้งหมด',
+      search: '',
+      yearFilter: 'all',
+      levelFilter: 'all',
+      showAll: false,
+      categoryOrder: [],
+      hydrated: false,
+      initialized: false,
+      highlightedKey: null,
+      highlightTimer: null,
+      movedCat: null,
+      movedCatTimer: null,
+      modalMode: null, // 'add' | 'edit'
+      editingOrig: null, // { type, detail, year, level, order, inputType }
+      initialSnapshot: null,
+      deletingItem: null,
+      inputTypeCat: null,
+      busy: false
+    };
+
+    function ssEscapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
-    function changeSettingPage(dir) { settingsPage += dir; if (settingsPage < 1) settingsPage = 1; renderSettingsTable(); }
-    function doSaveSetting() {
-      var token = sessionStorage.getItem('eMENSCR_Token');
-      var type = document.getElementById('setting-type').value;
-      var detail = document.getElementById('setting-detail').value;
-      var level = document.getElementById('setting-level').value;
-      var order = document.getElementById('setting-order').value;
-      var inputType = document.getElementById('setting-input-type').value; 
-      var btnMsg = document.getElementById('setting-msg');
-      if(!detail) { btnMsg.style.color = "red"; btnMsg.innerHTML = "⚠️ กรุณากรอกรายละเอียดข้อความ"; return; }
-      btnMsg.style.color = "blue"; btnMsg.innerHTML = "⏳ กำลังบันทึกข้อมูลลงระบบ...";
-      google.script.run.withSuccessHandler(function(res) {
-        if (res.success) {
-          document.getElementById('setting-detail').value = "";
-          document.getElementById('setting-order').value = parseInt(order) + 1;
-          loadSettingsAdmin();
-          btnMsg.style.color = "green"; btnMsg.innerHTML = "✅ บันทึกข้อมูลสำเร็จ";
-          setTimeout(function() { btnMsg.innerHTML = ""; }, 3000);
-        } else {
-          btnMsg.style.color = "red"; btnMsg.innerHTML = "❌ ผิดพลาด: " + res.message;
+
+    function ssItemKey(type, detail) {
+      return String(type || '').trim() + '\u0000' + String(detail || '').trim();
+    }
+
+    function ssShowToast(message, isError) {
+      var stack = document.getElementById('ss-toast-stack');
+      if (!stack) {
+        if (typeof Swal !== 'undefined') {
+          Swal.fire({ toast: true, position: 'top-end', icon: isError ? 'error' : 'success', title: message, showConfirmButton: false, timer: isError ? 3000 : 2000 });
         }
-      }).saveSettingAdmin(token, type, detail, "", level, order, inputType);
+        return;
+      }
+      var toast = document.createElement('div');
+      toast.className = 'ss-toast' + (isError ? ' is-error' : '');
+      var iconSvg = isError
+        ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>'
+        : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+      toast.innerHTML = iconSvg + '<span>' + ssEscapeHtml(message) + '</span>';
+      stack.appendChild(toast);
+      setTimeout(function() {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        setTimeout(function() {
+          if (toast.parentNode) toast.parentNode.removeChild(toast);
+        }, 200);
+      }, isError ? 3200 : 2400);
     }
-function doDeleteSetting(type, detail) { 
-        Swal.fire({
-            title: 'ยืนยันการลบข้อมูล?',
-            text: `คุณต้องการลบ "${detail}" ออกจากระบบใช่หรือไม่?`,
-            icon: 'warning',
-            showCancelButton: true,
-            confirmButtonColor: '#ef4444',
-            cancelButtonColor: '#64748b',
-            confirmButtonText: '🗑️ ลบข้อมูล',
-            cancelButtonText: 'ยกเลิก'
-        }).then((result) => {
-            if (result.isConfirmed) {
-                showLoading("กำลังลบข้อมูล...");
-                google.script.run.withSuccessHandler(function(res){ 
-                    hideLoading();
-                    Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'ลบสำเร็จ', showConfirmButton: false, timer: 1500 });
-                    loadSettingsAdmin(); 
-                }).deleteSettingAdmin(sessionStorage.getItem('eMENSCR_Token'), type, detail); 
-            }
+
+    function ssHydrateCategoryOrder() {
+      var list = Array.isArray(globalSettingsData) ? globalSettingsData : [];
+      var grouped = {};
+      for (var i = 0; i < list.length; i++) {
+        var it = list[i];
+        var t = String(it.type || '').trim();
+        if (!t) continue;
+        if (!grouped[t]) grouped[t] = [];
+        grouped[t].push(it);
+      }
+      var names = Object.keys(grouped);
+      names.sort(function(a, b) {
+        var minOrderA = Infinity, minOrderB = Infinity;
+        var minLvlA = Infinity, minLvlB = Infinity;
+        grouped[a].forEach(function(r) {
+          var o = parseInt(r.order, 10);
+          var l = parseInt(r.level, 10);
+          if (!isNaN(o) && o < minOrderA) minOrderA = o;
+          if (!isNaN(l) && l < minLvlA) minLvlA = l;
         });
+        grouped[b].forEach(function(r) {
+          var o = parseInt(r.order, 10);
+          var l = parseInt(r.level, 10);
+          if (!isNaN(o) && o < minOrderB) minOrderB = o;
+          if (!isNaN(l) && l < minLvlB) minLvlB = l;
+        });
+        if (minOrderA === Infinity) minOrderA = 999999;
+        if (minOrderB === Infinity) minOrderB = 999999;
+        if (minLvlA === Infinity) minLvlA = 99;
+        if (minLvlB === Infinity) minLvlB = 99;
+        if (minOrderA !== minOrderB) return minOrderA - minOrderB;
+        if (minLvlA !== minLvlB) return minLvlA - minLvlB;
+        return a.localeCompare(b, 'th');
+      });
+      ssState.categoryOrder = names;
+      ssState.hydrated = true;
+
+      // Keep canonical item order within each category
+      globalSettingsData.sort(function(a, b) {
+        var ca = ssState.categoryOrder.indexOf(String(a.type || '').trim());
+        var cb = ssState.categoryOrder.indexOf(String(b.type || '').trim());
+        if (ca !== cb) return ca - cb;
+        var oa = parseInt(a.order, 10);
+        var ob = parseInt(b.order, 10);
+        if (isNaN(oa)) oa = 999999;
+        if (isNaN(ob)) ob = 999999;
+        if (oa !== ob) return oa - ob;
+        return String(a.detail || '').localeCompare(String(b.detail || ''), 'th');
+      });
     }
+
+    // Computes N * 1000 + localIndex; returns ONLY items whose order changed
+    function recomputeAutoBlockOrders(applyToData) {
+      var list = Array.isArray(globalSettingsData) ? globalSettingsData : [];
+      var present = {};
+      for (var i = 0; i < list.length; i++) {
+        var t = String(list[i].type || '').trim();
+        if (t) present[t] = true;
+      }
+      ssState.categoryOrder = ssState.categoryOrder.filter(function(name) { return !!present[name]; });
+      Object.keys(present).forEach(function(name) {
+        if (ssState.categoryOrder.indexOf(name) === -1) ssState.categoryOrder.push(name);
+      });
+
+      var changed = [];
+      for (var ci = 0; ci < ssState.categoryOrder.length; ci++) {
+        var catName = ssState.categoryOrder[ci];
+        var blockBase = (ci + 1) * 1000;
+        var localIdx = 1;
+        for (var j = 0; j < list.length; j++) {
+          var item = list[j];
+          if (String(item.type || '').trim() !== catName) continue;
+          var nextOrder = blockBase + localIdx;
+          var prevOrder = parseInt(item.order, 10);
+          if (isNaN(prevOrder) || prevOrder !== nextOrder) {
+            changed.push({
+              type: item.type,
+              detail: item.detail,
+              order: nextOrder
+            });
+          }
+          if (applyToData !== false) {
+            item._ssBlockBase = blockBase;
+            item._ssLocalOrder = localIdx;
+            item.order = nextOrder;
+          }
+          localIdx++;
+        }
+      }
+      return changed;
+    }
+
+    function ssSyncMetaOnly() {
+      var list = Array.isArray(globalSettingsData) ? globalSettingsData : [];
+      var present = {};
+      for (var i = 0; i < list.length; i++) {
+        var t = String(list[i].type || '').trim();
+        if (t) present[t] = true;
+      }
+      ssState.categoryOrder = ssState.categoryOrder.filter(function(name) { return !!present[name]; });
+      Object.keys(present).forEach(function(name) {
+        if (ssState.categoryOrder.indexOf(name) === -1) ssState.categoryOrder.push(name);
+      });
+      for (var ci = 0; ci < ssState.categoryOrder.length; ci++) {
+        var catName = ssState.categoryOrder[ci];
+        var blockBase = (ci + 1) * 1000;
+        var localIdx = 1;
+        for (var j = 0; j < list.length; j++) {
+          var item = list[j];
+          if (String(item.type || '').trim() !== catName) continue;
+          item._ssBlockBase = blockBase;
+          item._ssLocalOrder = localIdx;
+          localIdx++;
+        }
+      }
+    }
+
+    function ssAnalyzeCategory(catName) {
+      var list = Array.isArray(globalSettingsData) ? globalSettingsData : [];
+      var rows = [];
+      for (var i = 0; i < list.length; i++) {
+        if (String(list[i].type || '').trim() === catName) rows.push(list[i]);
+      }
+      var catIdx = ssState.categoryOrder.indexOf(catName);
+      var blockBase = catIdx >= 0 ? (catIdx + 1) * 1000 : (ssState.categoryOrder.length + 1) * 1000;
+      var wsCount = 0;
+      var inputTypes = {};
+      var minOrder = Infinity, maxOrder = -Infinity;
+      for (var r = 0; r < rows.length; r++) {
+        var d = String(rows[r].detail || '');
+        if (d !== d.trim() || /\s{2,}/.test(d)) wsCount++;
+        var it = String(rows[r].inputType || 'Checkbox').trim().toLowerCase();
+        inputTypes[it] = true;
+        var ord = parseInt(rows[r].order, 10);
+        if (!isNaN(ord)) {
+          if (ord < minOrder) minOrder = ord;
+          if (ord > maxOrder) maxOrder = ord;
+        }
+      }
+      if (minOrder === Infinity) minOrder = blockBase + 1;
+      if (maxOrder === -Infinity) maxOrder = blockBase + rows.length;
+      return {
+        name: catName,
+        index: catIdx,
+        count: rows.length,
+        blockBase: blockBase,
+        minOrder: minOrder,
+        maxOrder: maxOrder,
+        wsCount: wsCount,
+        mixedInputTypes: Object.keys(inputTypes).length > 1,
+        inputType: rows.length > 0 ? (String(rows[0].inputType || 'Checkbox').trim() || 'Checkbox') : 'Checkbox',
+        isFvct: !!SS_FVCT_SKIP_TYPES[catName]
+      };
+    }
+
+    function ssGetBlockBaseForCategory(catName) {
+      var idx = ssState.categoryOrder.indexOf(catName);
+      return idx >= 0 ? (idx + 1) * 1000 : (ssState.categoryOrder.length + 1) * 1000;
+    }
+
+    function ssGetNextLocalOrder(catName) {
+      var list = Array.isArray(globalSettingsData) ? globalSettingsData : [];
+      var count = 0;
+      for (var i = 0; i < list.length; i++) {
+        if (String(list[i].type || '').trim() === catName) count++;
+      }
+      return count + 1;
+    }
+
+    function ssHasActiveFilters() {
+      return ssState.search.trim() !== '' || ssState.yearFilter !== 'all' || ssState.levelFilter !== 'all';
+    }
+
+    function ssExtractDistinctYears() {
+      var list = Array.isArray(globalSettingsData) ? globalSettingsData : [];
+      var set = {};
+      for (var i = 0; i < list.length; i++) {
+        var y = String(list[i].year || '').trim();
+        if (!y) continue;
+        var rangeMatch = y.match(/^(\d{4})\s*-\s*(\d{4})$/);
+        if (rangeMatch) {
+          var s = parseInt(rangeMatch[1], 10);
+          var e = parseInt(rangeMatch[2], 10);
+          if (s <= e && (e - s) <= 25) {
+            for (var yr = s; yr <= e; yr++) set[String(yr)] = true;
+          }
+        } else {
+          var parts = y.split(/[,;]+/);
+          for (var p = 0; p < parts.length; p++) {
+            var clean = parts[p].trim();
+            if (/^\d{4}$/.test(clean)) set[clean] = true;
+          }
+        }
+      }
+      return Object.keys(set).sort(function(a, b) { return b.localeCompare(a); });
+    }
+
+    function ssExtractDistinctLevels() {
+      var list = Array.isArray(globalSettingsData) ? globalSettingsData : [];
+      var set = {};
+      for (var i = 0; i < list.length; i++) {
+        var lv = parseInt(list[i].level, 10);
+        if (!isNaN(lv) && lv >= 1 && lv <= 10) set[lv] = true;
+      }
+      var levels = Object.keys(set).map(function(k) { return parseInt(k, 10); });
+      levels.sort(function(a, b) { return a - b; });
+      return levels;
+    }
+
+    function ssGetFilteredItems() {
+      var list = Array.isArray(globalSettingsData) ? globalSettingsData : [];
+      var q = ssState.search.trim().toLowerCase();
+      var out = [];
+      for (var i = 0; i < list.length; i++) {
+        var item = list[i];
+        var t = String(item.type || '').trim();
+        if (ssState.selectedCategory !== 'ทั้งหมด' && t !== ssState.selectedCategory) continue;
+        if (ssState.yearFilter !== 'all' && !isYearMatch(item.year, ssState.yearFilter)) continue;
+        if (ssState.levelFilter !== 'all' && String(item.level || '') !== ssState.levelFilter) continue;
+        if (q) {
+          var hay = (String(item.detail || '') + ' ' + t + ' ' + String(item.year || '')).toLowerCase();
+          if (hay.indexOf(q) === -1) continue;
+        }
+        out.push({ item: item, dataIdx: i });
+      }
+      out.sort(function(a, b) {
+        var oa = parseInt(a.item.order, 10);
+        var ob = parseInt(b.item.order, 10);
+        if (isNaN(oa)) oa = 999999;
+        if (isNaN(ob)) ob = 999999;
+        if (oa !== ob) return oa - ob;
+        var la = parseInt(a.item.level, 10) || 99;
+        var lb = parseInt(b.item.level, 10) || 99;
+        if (la !== lb) return la - lb;
+        return String(a.item.detail || '').localeCompare(String(b.item.detail || ''), 'th');
+      });
+      return out;
+    }
+
+    function ssTriggerRowHighlight(key) {
+      if (ssState.highlightTimer) clearTimeout(ssState.highlightTimer);
+      ssState.highlightedKey = key;
+      ssState.highlightTimer = setTimeout(function() {
+        ssState.highlightedKey = null;
+        var el = document.querySelector('#setting-list tr.is-highlighted');
+        if (el) el.classList.remove('is-highlighted');
+      }, 1600);
+    }
+
+    function ssTriggerMovedCatHighlight(catName) {
+      if (ssState.movedCatTimer) clearTimeout(ssState.movedCatTimer);
+      ssState.movedCat = catName;
+      ssState.movedCatTimer = setTimeout(function() {
+        ssState.movedCat = null;
+        var el = document.querySelector('#ss-rail-list .ss-rail-item.is-moved');
+        if (el) el.classList.remove('is-moved');
+      }, 1600);
+    }
+
+    function ssPersistBatchOrders(updates, onSuccess, onError) {
+      if (!updates || updates.length === 0) {
+        if (onSuccess) onSuccess();
+        return;
+      }
+      var token = sessionStorage.getItem('eMENSCR_Token');
+      if (window.SmesCache && typeof window.SmesCache.invalidateStores === 'function') {
+        window.SmesCache.invalidateStores(['master']);
+      }
+      google.script.run
+        .withSuccessHandler(function(res) {
+          if (res && res.success) {
+            if (window.SmesCache && typeof window.SmesCache.invalidateStores === 'function') {
+              window.SmesCache.invalidateStores(['master']);
+            }
+            if (onSuccess) onSuccess(res);
+          } else {
+            if (onError) onError((res && res.message) ? res.message : 'ไม่สามารถบันทึกลำดับได้');
+          }
+        })
+        .withFailureHandler(function(err) {
+          if (onError) onError((err && err.message) ? err.message : String(err));
+        })
+        .batchUpdateSettingOrders(token, updates);
+    }
+
+    function ssRenderRail() {
+      var railList = document.getElementById('ss-rail-list');
+      var catCountEl = document.getElementById('ss-rail-cat-count');
+      if (!railList) return;
+      var total = Array.isArray(globalSettingsData) ? globalSettingsData.length : 0;
+      var cats = ssState.categoryOrder;
+      if (catCountEl) catCountEl.textContent = cats.length + ' หมวด';
+
+      var html =
+        '<button type="button" class="ss-rail-item' + (ssState.selectedCategory === 'ทั้งหมด' ? ' is-active' : '') + '" data-ss-cat-all="1">' +
+        '<span class="ss-rail-item-main"><span class="ss-rail-item-name">ทั้งหมด</span></span>' +
+        '<span class="ss-rail-count tabular-nums">' + total + '</span></button>';
+
+      for (var i = 0; i < cats.length; i++) {
+        var info = ssAnalyzeCategory(cats[i]);
+        var isActive = ssState.selectedCategory === info.name;
+        var isMoved = ssState.movedCat === info.name;
+        var tags = '<span class="ss-rail-tag tabular-nums">#' + (i + 1) + ' · ' + info.blockBase + '</span>';
+        if (info.isFvct) tags += '<span class="ss-rail-tag is-fvct">จัดการที่ FVCT</span>';
+        if (info.wsCount > 0) tags += '<span class="ss-rail-tag is-warn">เว้นวรรคเกิน ' + info.wsCount + '</span>';
+        if (info.mixedInputTypes) tags += '<span class="ss-rail-tag is-warn">รูปแบบผสม</span>';
+
+        var upDisabled = (i === 0 || ssState.busy) ? ' disabled' : '';
+        var downDisabled = (i === cats.length - 1 || ssState.busy) ? ' disabled' : '';
+
+        html +=
+          '<div class="ss-rail-item' + (isActive ? ' is-active' : '') + (isMoved ? ' is-moved' : '') + '" role="button" tabindex="0" data-ss-cat-idx="' + i + '" title="ช่วงเลขชีต ' + info.minOrder + '–' + info.maxOrder + '">' +
+          '<span class="ss-rail-item-main">' +
+          '<span class="ss-rail-item-name">' + ssEscapeHtml(info.name) + '</span>' +
+          '<span class="ss-rail-tags">' + tags + '</span>' +
+          '</span>' +
+          '<span class="ss-rail-item-right">' +
+          '<span class="ss-rail-count tabular-nums">' + info.count + '</span>' +
+          '<span class="ss-rail-reorder">' +
+          '<button type="button" class="ss-reorder-btn" data-ss-move-cat="up" data-ss-cat-idx="' + i + '" title="เลื่อนหมวดขึ้น" aria-label="เลื่อนหมวดขึ้น"' + upDisabled + '>' +
+          '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>' +
+          '</button>' +
+          '<button type="button" class="ss-reorder-btn" data-ss-move-cat="down" data-ss-cat-idx="' + i + '" title="เลื่อนหมวดลง" aria-label="เลื่อนหมวดลง"' + downDisabled + '>' +
+          '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>' +
+          '</button>' +
+          '</span>' +
+          '</span></div>';
+      }
+
+      railList.innerHTML = html;
+    }
+
+    function ssRenderWorkspaceHeader() {
+      var titleEl = document.getElementById('ss-workspace-title');
+      var countEl = document.getElementById('ss-workspace-count');
+      var metaRow = document.getElementById('ss-workspace-meta-row');
+      if (!titleEl || !countEl || !metaRow) return;
+
+      var isAll = ssState.selectedCategory === 'ทั้งหมด';
+      titleEl.textContent = isAll ? 'ทั้งหมด' : ssState.selectedCategory;
+
+      if (isAll) {
+        var total = Array.isArray(globalSettingsData) ? globalSettingsData.length : 0;
+        countEl.textContent = total + ' รายการ';
+        metaRow.innerHTML =
+          '<span class="ss-autoblock-pill">Auto-Block (ช่วงละ 1,000)</span>' +
+          '<span style="color:var(--ss-text-muted);font-size:12.5px;">เลือกหมวดหมู่ทางซ้ายเพื่อแก้ไขรูปแบบการเลือกหรือสลับลำดับรายการ</span>';
+      } else {
+        var info = ssAnalyzeCategory(ssState.selectedCategory);
+        countEl.textContent = info.count + ' รายการ';
+        var typeLabel = info.inputType.toLowerCase() === 'dropdown' ? 'Dropdown (ข้อเดียว)' : 'Checkbox (หลายข้อ)';
+        var html =
+          '<span class="ss-autoblock-pill tabular-nums">Auto-Block ช่วง ' + info.blockBase + '</span>' +
+          '<span class="ss-input-type-control">' +
+          '<span>รูปแบบในฟอร์มโครงการ: <strong>' + ssEscapeHtml(typeLabel) + '</strong></span>' +
+          '<button type="button" class="ss-link-btn" id="ss-btn-change-input-type">เปลี่ยน</button>' +
+          '</span>';
+        if (info.isFvct) {
+          html += '<span class="ss-rail-tag is-fvct" style="padding:3px 8px;border-radius:6px;font-size:12px;">จัดการที่ FVCT (ไม่แสดงในฟอร์มมาตรฐาน)</span>';
+        }
+        if (info.mixedInputTypes) {
+          html += '<span class="ss-hygiene-pill">พบรูปแบบการเลือกผสมกัน กด “เปลี่ยน” เพื่อปรับให้ตรงกันทั้งหมวด</span>';
+        }
+        metaRow.innerHTML = html;
+      }
+    }
+
+    function ssRenderFilters() {
+      var yearSel = document.getElementById('ss-filter-year');
+      var levelSel = document.getElementById('ss-filter-level');
+      var clearSearchBtn = document.getElementById('ss-btn-clear-search');
+      var resetBtn = document.getElementById('ss-btn-reset-filters');
+
+      if (yearSel) {
+        var years = ssExtractDistinctYears();
+        var prevY = ssState.yearFilter;
+        var yHtml = '<option value="all">ทุกปีงบประมาณ</option>';
+        for (var i = 0; i < years.length; i++) {
+          yHtml += '<option value="' + ssEscapeHtml(years[i]) + '">ปี ' + ssEscapeHtml(years[i]) + '</option>';
+        }
+        yearSel.innerHTML = yHtml;
+        if (prevY !== 'all' && years.indexOf(prevY) === -1) ssState.yearFilter = 'all';
+        yearSel.value = ssState.yearFilter;
+      }
+
+      if (levelSel) {
+        var levels = ssExtractDistinctLevels();
+        var prevL = ssState.levelFilter;
+        var lHtml = '<option value="all">ทุกระดับ</option>';
+        for (var j = 0; j < levels.length; j++) {
+          lHtml += '<option value="' + levels[j] + '">ระดับ ' + levels[j] + '</option>';
+        }
+        levelSel.innerHTML = lHtml;
+        if (prevL !== 'all' && levels.indexOf(parseInt(prevL, 10)) === -1) ssState.levelFilter = 'all';
+        levelSel.value = ssState.levelFilter;
+      }
+
+      if (clearSearchBtn) clearSearchBtn.hidden = ssState.search.trim() === '';
+      if (resetBtn) resetBtn.hidden = !ssHasActiveFilters();
+    }
+
+    function ssRenderTableAndPagination() {
+      var tableContainer = document.getElementById('ss-table-container');
+      var tbody = document.getElementById('setting-list');
+      var pagBar = document.getElementById('ss-pagination-bar');
+      var summaryEl = document.getElementById('ss-filtered-summary');
+      var sortHintEl = document.getElementById('ss-sort-hint-text');
+      if (!tbody || !tableContainer) return;
+
+      var allList = Array.isArray(globalSettingsData) ? globalSettingsData : [];
+      var filtered = ssGetFilteredItems();
+      var canReorderItems = ssState.selectedCategory !== 'ทั้งหมด' && !ssHasActiveFilters();
+
+      if (sortHintEl) {
+        if (canReorderItems) {
+          sortHintEl.textContent = 'กด ▲ / ▼ ที่คอลัมน์ลำดับเพื่อสลับตำแหน่งในหมวดนี้ (บันทึก Auto-Block อัตโนมัติ)';
+        } else if (ssState.selectedCategory === 'ทั้งหมด') {
+          sortHintEl.textContent = 'จัดลำดับแบบ Auto-Block: หมวดละช่วง 1,000 · เลือกหมวดเดี่ยวเพื่อเปิดปุ่มสลับลำดับรายการ';
+        } else {
+          sortHintEl.textContent = 'ล้างตัวกรอง/คำค้นเพื่อเปิดใช้งานปุ่ม ▲ / ▼ สลับลำดับรายการ';
+        }
+      }
+
+      if (summaryEl) {
+        summaryEl.textContent = 'แสดง ' + filtered.length + ' รายการ' + (ssHasActiveFilters() ? ' (กรองแล้ว)' : '');
+      }
+
+      if (allList.length === 0) {
+        tbody.innerHTML =
+          '<tr><td colspan="5">' +
+          '<div class="ss-empty-state">' +
+          '<div class="ss-empty-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></div>' +
+          '<p class="ss-empty-title">ยังไม่มีข้อมูลยุทธศาสตร์และแผนในระบบ</p>' +
+          '<p class="ss-empty-desc">เริ่มต้นด้วยการเพิ่มรายการแรกเพื่อใช้งานในแบบฟอร์มเสนอโครงการ</p>' +
+          '<button type="button" class="ss-btn ss-btn-primary" data-ss-empty-add="1">เพิ่มรายการแรก</button>' +
+          '</div></td></tr>';
+        if (pagBar) pagBar.innerHTML = '';
+        return;
+      }
+
+      if (filtered.length === 0) {
+        tbody.innerHTML =
+          '<tr><td colspan="5">' +
+          '<div class="ss-empty-state">' +
+          '<div class="ss-empty-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div>' +
+          '<p class="ss-empty-title">ไม่พบรายการที่ตรงกับคำค้นหรือตัวกรอง</p>' +
+          '<p class="ss-empty-desc">ลองเปลี่ยนคำค้นหา หรือล้างตัวกรองเพื่อดูรายการทั้งหมด</p>' +
+          '<button type="button" class="ss-btn ss-btn-secondary" data-ss-empty-reset="1">ล้างตัวกรอง</button>' +
+          '</div></td></tr>';
+        if (pagBar) pagBar.innerHTML = '';
+        return;
+      }
+
+      var pageSize = settingsPerPage || 20;
+      var effectiveSize = ssState.showAll ? filtered.length : pageSize;
+      var totalPages = Math.max(1, Math.ceil(filtered.length / effectiveSize));
+      if (settingsPage > totalPages) settingsPage = totalPages;
+      if (settingsPage < 1) settingsPage = 1;
+      var start = (settingsPage - 1) * effectiveSize;
+      var pageRows = filtered.slice(start, start + effectiveSize);
+
+      var rowsHtml = '';
+      for (var i = 0; i < pageRows.length; i++) {
+        var entry = pageRows[i];
+        var s = entry.item;
+        var globalPos = start + i;
+        var key = ssItemKey(s.type, s.detail);
+        var isHi = ssState.highlightedKey === key;
+        var localNum = s._ssLocalOrder || (globalPos + 1);
+        var sheetOrd = parseInt(s.order, 10);
+        var sheetLabel = isNaN(sheetOrd) ? '-' : String(sheetOrd);
+        var yearStr = String(s.year || '').trim();
+        var yearDisplay = yearStr ? yearStr : 'ทุกปี';
+        var upDis = (!canReorderItems || globalPos === 0 || ssState.busy) ? ' disabled' : '';
+        var downDis = (!canReorderItems || globalPos === filtered.length - 1 || ssState.busy) ? ' disabled' : '';
+        var reorderTitle = canReorderItems ? '' : ' title="เลือกหมวดเดี่ยวและล้างตัวกรองเพื่อสลับลำดับ"';
+
+        var subMeta = '';
+        if (ssState.selectedCategory === 'ทั้งหมด') {
+          subMeta += '<span>' + ssEscapeHtml(s.type) + '</span>';
+        }
+        var dRaw = String(s.detail || '');
+        if (dRaw !== dRaw.trim() || /\s{2,}/.test(dRaw)) {
+          subMeta += '<span class="ss-rail-tag is-warn">เว้นวรรคเกิน</span>';
+        }
+
+        rowsHtml +=
+          '<tr' + (isHi ? ' class="is-highlighted"' : '') + '>' +
+          '<td class="ss-cell-order">' +
+          '<div class="ss-order-inner">' +
+          '<div class="ss-order-nums tabular-nums">' +
+          '<span class="ss-order-local">' + localNum + '</span>' +
+          '<span class="ss-order-sheet" title="เลขลำดับใน Google Sheet">' + sheetLabel + '</span>' +
+          '</div>' +
+          '<div class="ss-reorder-btns">' +
+          '<button type="button" class="ss-reorder-btn" data-ss-move-item="up" data-ss-idx="' + entry.dataIdx + '" aria-label="เลื่อนขึ้น"' + upDis + reorderTitle + '>' +
+          '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>' +
+          '</button>' +
+          '<button type="button" class="ss-reorder-btn" data-ss-move-item="down" data-ss-idx="' + entry.dataIdx + '" aria-label="เลื่อนลง"' + downDis + reorderTitle + '>' +
+          '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>' +
+          '</button>' +
+          '</div>' +
+          '</div>' +
+          '</td>' +
+          '<td>' +
+          '<div class="ss-cell-detail-text">' + ssEscapeHtml(s.detail) + '</div>' +
+          (subMeta ? '<div class="ss-cell-submeta">' + subMeta + '</div>' : '') +
+          '</td>' +
+          '<td class="ss-cell-level"><span class="ss-level-chip tabular-nums">ระดับ ' + ssEscapeHtml(s.level || '1') + '</span></td>' +
+          '<td class="ss-cell-year tabular-nums' + (yearStr ? '' : ' is-all') + '">' + ssEscapeHtml(yearDisplay) + '</td>' +
+          '<td class="ss-cell-actions">' +
+          '<div class="ss-action-group">' +
+          '<button type="button" class="ss-icon-btn" data-ss-edit="' + entry.dataIdx + '" title="แก้ไขรายการ" aria-label="แก้ไขรายการ">' +
+          '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>' +
+          '</button>' +
+          '<span class="ss-action-divider" aria-hidden="true"></span>' +
+          '<button type="button" class="ss-icon-btn is-danger" data-ss-delete="' + entry.dataIdx + '" title="ลบรายการ" aria-label="ลบรายการ">' +
+          '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>' +
+          '</button>' +
+          '</div>' +
+          '</td>' +
+          '</tr>';
+      }
+      tbody.innerHTML = rowsHtml;
+
+      if (pagBar) {
+        if (filtered.length <= pageSize && !ssState.showAll) {
+          pagBar.innerHTML = '<span class="tabular-nums">ทั้งหมด ' + filtered.length + ' รายการ</span><span></span>';
+        } else {
+          var endShow = Math.min(filtered.length, start + pageRows.length);
+          var pHtml = '<span class="tabular-nums">แสดง ' + (start + 1) + '–' + endShow + ' จาก ' + filtered.length + ' รายการ</span>';
+          pHtml += '<div class="ss-pagination-controls">';
+          if (ssState.selectedCategory !== 'ทั้งหมด' || filtered.length <= 200) {
+            pHtml += '<button type="button" class="ss-toggle-all-btn' + (ssState.showAll ? ' is-active' : '') + '" data-ss-toggle-all="1">' + (ssState.showAll ? 'แบ่งหน้าละ ' + pageSize : 'แสดงทั้งหมด') + '</button>';
+          }
+          if (!ssState.showAll) {
+            pHtml += '<button type="button" class="ss-page-btn" data-ss-page="' + (settingsPage - 1) + '"' + (settingsPage <= 1 ? ' disabled' : '') + '>◀</button>';
+            pHtml += '<span class="tabular-nums" style="padding:0 6px;font-weight:600;">' + settingsPage + ' / ' + totalPages + '</span>';
+            pHtml += '<button type="button" class="ss-page-btn" data-ss-page="' + (settingsPage + 1) + '"' + (settingsPage >= totalPages ? ' disabled' : '') + '>▶</button>';
+          }
+          pHtml += '</div>';
+          pagBar.innerHTML = pHtml;
+        }
+      }
+    }
+
+    function ssRenderAll() {
+      if (!document.getElementById('setting-cat-rail')) return;
+      if (!ssState.hydrated && Array.isArray(globalSettingsData) && globalSettingsData.length > 0) {
+        ssHydrateCategoryOrder();
+      }
+      ssSyncMetaOnly();
+      if (ssState.selectedCategory !== 'ทั้งหมด' && ssState.categoryOrder.indexOf(ssState.selectedCategory) === -1) {
+        ssState.selectedCategory = 'ทั้งหมด';
+      }
+      ssRenderRail();
+      ssRenderWorkspaceHeader();
+      ssRenderFilters();
+      ssRenderTableAndPagination();
+    }
+
+    function ssMoveCategory(catIdx, direction) {
+      if (ssState.busy) return;
+      var targetIdx = catIdx + direction;
+      if (catIdx < 0 || targetIdx < 0 || targetIdx >= ssState.categoryOrder.length) return;
+
+      var prevOrder = ssState.categoryOrder.slice();
+      var prevOrdersMap = globalSettingsData.map(function(it) { return it.order; });
+
+      var catName = ssState.categoryOrder[catIdx];
+      var tmp = ssState.categoryOrder[catIdx];
+      ssState.categoryOrder[catIdx] = ssState.categoryOrder[targetIdx];
+      ssState.categoryOrder[targetIdx] = tmp;
+
+      var updates = recomputeAutoBlockOrders(true);
+      var info = ssAnalyzeCategory(catName);
+      ssState.busy = true;
+      ssTriggerMovedCatHighlight(catName);
+      ssRenderAll();
+
+      ssPersistBatchOrders(
+        updates,
+        function() {
+          ssState.busy = false;
+          ssRenderAll();
+          ssShowToast('ย้ายหมวดเป็นช่วง ' + info.minOrder + '–' + info.maxOrder + ' แล้ว');
+        },
+        function(errMsg) {
+          ssState.busy = false;
+          ssState.categoryOrder = prevOrder;
+          for (var i = 0; i < globalSettingsData.length; i++) globalSettingsData[i].order = prevOrdersMap[i];
+          ssRenderAll();
+          ssShowToast('ไม่สามารถสลับลำดับหมวดได้: ' + errMsg, true);
+        }
+      );
+    }
+
+    function ssMoveItem(dataIdx, direction) {
+      if (ssState.busy || ssState.selectedCategory === 'ทั้งหมด' || ssHasActiveFilters()) return;
+      var targetItem = globalSettingsData[dataIdx];
+      if (!targetItem) return;
+      var catName = String(targetItem.type || '').trim();
+
+      var catIndices = [];
+      for (var i = 0; i < globalSettingsData.length; i++) {
+        if (String(globalSettingsData[i].type || '').trim() === catName) catIndices.push(i);
+      }
+      catIndices.sort(function(ia, ib) {
+        var oa = parseInt(globalSettingsData[ia].order, 10) || 999999;
+        var ob = parseInt(globalSettingsData[ib].order, 10) || 999999;
+        return oa - ob;
+      });
+
+      var pos = catIndices.indexOf(dataIdx);
+      var targetPos = pos + direction;
+      if (pos < 0 || targetPos < 0 || targetPos >= catIndices.length) return;
+
+      var prevSnapshot = globalSettingsData.slice();
+      var prevOrdersMap = globalSettingsData.map(function(it) { return it.order; });
+
+      var idxA = catIndices[pos];
+      var idxB = catIndices[targetPos];
+      var tmp = globalSettingsData[idxA];
+      globalSettingsData[idxA] = globalSettingsData[idxB];
+      globalSettingsData[idxB] = tmp;
+
+      var updates = recomputeAutoBlockOrders(true);
+      ssState.busy = true;
+      ssTriggerRowHighlight(ssItemKey(targetItem.type, targetItem.detail));
+      ssRenderAll();
+
+      ssPersistBatchOrders(
+        updates,
+        function() {
+          ssState.busy = false;
+          ssRenderAll();
+          ssShowToast('ย้ายเป็นลำดับ ' + (targetItem._ssLocalOrder || (targetPos + 1)) + ' (เลขชีต ' + targetItem.order + ')');
+        },
+        function(errMsg) {
+          ssState.busy = false;
+          globalSettingsData = prevSnapshot;
+          for (var j = 0; j < globalSettingsData.length; j++) globalSettingsData[j].order = prevOrdersMap[j];
+          ssRenderAll();
+          ssShowToast('ไม่สามารถสลับลำดับรายการได้: ' + errMsg, true);
+        }
+      );
+    }
+
+    function ssMoveItemToLocalPosition(itemRef, catName, targetLocalPos) {
+      var idx = globalSettingsData.indexOf(itemRef);
+      if (idx === -1) return;
+      globalSettingsData.splice(idx, 1);
+
+      var siblingIndices = [];
+      for (var i = 0; i < globalSettingsData.length; i++) {
+        if (String(globalSettingsData[i].type || '').trim() === catName) siblingIndices.push(i);
+      }
+
+      var clamped = Math.max(1, Math.min(siblingIndices.length + 1, targetLocalPos));
+      if (siblingIndices.length === 0) {
+        globalSettingsData.push(itemRef);
+      } else if (clamped > siblingIndices.length) {
+        globalSettingsData.splice(siblingIndices[siblingIndices.length - 1] + 1, 0, itemRef);
+      } else {
+        globalSettingsData.splice(siblingIndices[clamped - 1], 0, itemRef);
+      }
+    }
+
+    function ssPopulateTypeSelect(selectedType, forceNew) {
+      var sel = document.getElementById('ss-input-type');
+      var newWrap = document.getElementById('ss-new-category-wrap');
+      if (!sel) return;
+      var html = '';
+      for (var i = 0; i < ssState.categoryOrder.length; i++) {
+        var name = ssState.categoryOrder[i];
+        html += '<option value="' + ssEscapeHtml(name) + '">' + ssEscapeHtml(name) + '</option>';
+      }
+      html += '<option value="' + SS_NEW_CAT_VALUE + '">+ สร้างหมวดหมู่ใหม่…</option>';
+      sel.innerHTML = html;
+
+      if (forceNew || ssState.categoryOrder.length === 0) {
+        sel.value = SS_NEW_CAT_VALUE;
+        if (newWrap) newWrap.hidden = false;
+      } else if (selectedType && ssState.categoryOrder.indexOf(selectedType) !== -1) {
+        sel.value = selectedType;
+        if (newWrap) newWrap.hidden = true;
+      } else {
+        sel.value = ssState.categoryOrder[0];
+        if (newWrap) newWrap.hidden = true;
+      }
+    }
+
+    function ssUpdateOrderSheetHint() {
+      var sel = document.getElementById('ss-input-type');
+      var newType = document.getElementById('ss-input-new-type');
+      var orderEl = document.getElementById('ss-input-order');
+      var hintEl = document.getElementById('ss-order-sheet-hint');
+      if (!sel || !orderEl || !hintEl) return;
+      var isNew = sel.value === SS_NEW_CAT_VALUE;
+      var catName = isNew ? (newType ? newType.value.trim() : '') : sel.value;
+      var base = (!isNew && ssState.categoryOrder.indexOf(catName) !== -1)
+        ? ssGetBlockBaseForCategory(catName)
+        : (ssState.categoryOrder.length + 1) * 1000;
+      var localPos = Math.max(1, parseInt(orderEl.value, 10) || 1);
+      hintEl.textContent = 'บันทึกเป็นเลขชีต: ' + (base + localPos) + ' (ช่วง ' + base + ')';
+    }
+
+    function ssGetFormSnapshot() {
+      var sel = document.getElementById('ss-input-type');
+      var newType = document.getElementById('ss-input-new-type');
+      var detail = document.getElementById('ss-input-detail');
+      var level = document.getElementById('ss-input-level');
+      var order = document.getElementById('ss-input-order');
+      var year = document.getElementById('ss-input-year');
+      return JSON.stringify({
+        typeSel: sel ? sel.value : '',
+        newType: newType ? newType.value.trim() : '',
+        detail: detail ? detail.value.trim() : '',
+        level: level ? level.value : '1',
+        order: order ? order.value : '1',
+        year: year ? year.value.trim() : ''
+      });
+    }
+
+    function ssClearFormErrors() {
+      var ft = document.getElementById('ss-field-type');
+      var fd = document.getElementById('ss-field-detail');
+      var et = document.getElementById('ss-error-type');
+      var ed = document.getElementById('ss-error-detail');
+      if (ft) ft.classList.remove('has-error');
+      if (fd) fd.classList.remove('has-error');
+      if (et) { et.hidden = true; et.textContent = ''; }
+      if (ed) { ed.hidden = true; ed.textContent = ''; }
+    }
+
+    function ssUpdateRenameBanner() {
+      var banner = document.getElementById('ss-rename-banner');
+      if (!banner) return;
+      if (ssState.modalMode !== 'edit' || !ssState.editingOrig) {
+        banner.hidden = true;
+        return;
+      }
+      var sel = document.getElementById('ss-input-type');
+      var newTypeEl = document.getElementById('ss-input-new-type');
+      var detailEl = document.getElementById('ss-input-detail');
+      var curType = (sel && sel.value === SS_NEW_CAT_VALUE)
+        ? (newTypeEl ? newTypeEl.value.trim() : '')
+        : (sel ? sel.value.trim() : '');
+      var curDetail = detailEl ? detailEl.value.trim() : '';
+      banner.hidden = (curType === String(ssState.editingOrig.type || '').trim() && curDetail === String(ssState.editingOrig.detail || '').trim());
+    }
+
+    function ssOpenAddModal(forceNewCategory) {
+      var modal = document.getElementById('ss-item-modal');
+      if (!modal) return;
+      ssClearFormErrors();
+      ssState.modalMode = 'add';
+      ssState.editingOrig = null;
+
+      document.getElementById('ss-item-modal-title').textContent = forceNewCategory ? 'เพิ่มหมวดหมู่และรายการใหม่' : 'เพิ่มรายการยุทธศาสตร์/แผน';
+      document.getElementById('ss-dirty-banner').hidden = true;
+      document.getElementById('ss-rename-banner').hidden = true;
+      document.getElementById('ss-btn-save-and-more').hidden = false;
+      document.getElementById('ss-btn-item-submit').textContent = 'บันทึกและปิด';
+
+      var defaultCat = ssState.selectedCategory !== 'ทั้งหมด' ? ssState.selectedCategory : (ssState.categoryOrder[0] || '');
+      ssPopulateTypeSelect(defaultCat, !!forceNewCategory);
+      document.getElementById('ss-input-new-type').value = '';
+      document.getElementById('ss-input-detail').value = '';
+      document.getElementById('ss-input-level').value = ssState.levelFilter !== 'all' ? ssState.levelFilter : '1';
+      var nextPos = (forceNewCategory || !defaultCat) ? 1 : ssGetNextLocalOrder(defaultCat);
+      document.getElementById('ss-input-order').value = String(nextPos);
+      document.getElementById('ss-input-year').value = ssState.yearFilter !== 'all' ? ssState.yearFilter : '';
+      ssUpdateOrderSheetHint();
+
+      ssState.initialSnapshot = ssGetFormSnapshot();
+      modal.classList.add('is-open');
+      setTimeout(function() {
+        var target = (forceNewCategory || ssState.categoryOrder.length === 0)
+          ? document.getElementById('ss-input-new-type')
+          : document.getElementById('ss-input-detail');
+        if (target) target.focus();
+      }, 60);
+    }
+
+    function ssOpenEditModal(dataIdx) {
+      var item = globalSettingsData[dataIdx];
+      var modal = document.getElementById('ss-item-modal');
+      if (!item || !modal) return;
+      ssClearFormErrors();
+      ssState.modalMode = 'edit';
+      ssState.editingOrig = {
+        ref: item,
+        type: item.type,
+        detail: item.detail,
+        year: String(item.year || ''),
+        level: parseInt(item.level, 10) || 1,
+        order: parseInt(item.order, 10) || 1,
+        inputType: String(item.inputType || 'Checkbox').trim() || 'Checkbox'
+      };
+
+      document.getElementById('ss-item-modal-title').textContent = 'แก้ไขรายการ';
+      document.getElementById('ss-dirty-banner').hidden = true;
+      document.getElementById('ss-rename-banner').hidden = true;
+      document.getElementById('ss-btn-save-and-more').hidden = true;
+      document.getElementById('ss-btn-item-submit').textContent = 'บันทึกการแก้ไข';
+
+      ssPopulateTypeSelect(String(item.type || '').trim(), false);
+      document.getElementById('ss-input-new-type').value = '';
+      document.getElementById('ss-input-detail').value = String(item.detail || '');
+      document.getElementById('ss-input-level').value = String(item.level || 1);
+      document.getElementById('ss-input-order').value = String(item._ssLocalOrder || 1);
+      document.getElementById('ss-input-year').value = String(item.year || '');
+      ssUpdateOrderSheetHint();
+
+      ssState.initialSnapshot = ssGetFormSnapshot();
+      modal.classList.add('is-open');
+      setTimeout(function() {
+        var el = document.getElementById('ss-input-detail');
+        if (el) el.focus();
+      }, 60);
+    }
+
+    function ssRequestCloseItemModal(force) {
+      var modal = document.getElementById('ss-item-modal');
+      if (!modal) return;
+      var dirty = ssState.initialSnapshot !== null && ssGetFormSnapshot() !== ssState.initialSnapshot;
+      if (!force && ssState.modalMode === 'edit' && dirty) {
+        document.getElementById('ss-dirty-banner').hidden = false;
+        return;
+      }
+      modal.classList.remove('is-open');
+      ssState.modalMode = null;
+      ssState.editingOrig = null;
+      ssState.initialSnapshot = null;
+      document.getElementById('ss-dirty-banner').hidden = true;
+      document.getElementById('ss-rename-banner').hidden = true;
+    }
+
+    function ssSaveItem(keepOpen) {
+      if (ssState.busy) return;
+      ssClearFormErrors();
+
+      var sel = document.getElementById('ss-input-type');
+      var newTypeEl = document.getElementById('ss-input-new-type');
+      var detailEl = document.getElementById('ss-input-detail');
+      var levelEl = document.getElementById('ss-input-level');
+      var orderEl = document.getElementById('ss-input-order');
+      var yearEl = document.getElementById('ss-input-year');
+
+      var isNewCat = sel.value === SS_NEW_CAT_VALUE;
+      var type = (isNewCat ? newTypeEl.value : sel.value).trim();
+      var detail = detailEl.value.trim();
+      var levelRaw = parseInt(levelEl.value, 10);
+      var level = isNaN(levelRaw) ? 1 : Math.min(10, Math.max(1, levelRaw));
+      var localPosRaw = parseInt(orderEl.value, 10);
+      var localPos = isNaN(localPosRaw) ? 1 : Math.max(1, localPosRaw);
+      var year = yearEl.value.trim();
+
+      var valid = true;
+      if (!type) {
+        document.getElementById('ss-field-type').classList.add('has-error');
+        var et = document.getElementById('ss-error-type');
+        et.hidden = false;
+        et.textContent = 'กรุณาระบุชื่อหมวดหมู่แผน';
+        valid = false;
+      }
+      if (!detail) {
+        document.getElementById('ss-field-detail').classList.add('has-error');
+        var ed = document.getElementById('ss-error-detail');
+        ed.hidden = false;
+        ed.textContent = 'กรุณากรอกรายละเอียดข้อความ';
+        valid = false;
+      } else {
+        for (var i = 0; i < globalSettingsData.length; i++) {
+          var existing = globalSettingsData[i];
+          if (ssState.modalMode === 'edit' && ssState.editingOrig && existing === ssState.editingOrig.ref) continue;
+          if (String(existing.type || '').trim() === type && String(existing.detail || '').trim() === detail) {
+            document.getElementById('ss-field-detail').classList.add('has-error');
+            var edDup = document.getElementById('ss-error-detail');
+            edDup.hidden = false;
+            edDup.textContent = 'มีข้อความนี้ในหมวดหมู่เดียวกันแล้ว';
+            valid = false;
+            break;
+          }
+        }
+      }
+      if (!valid) return;
+
+      var token = sessionStorage.getItem('eMENSCR_Token');
+      var catInfo = ssAnalyzeCategory(type);
+      var inputType = (catInfo.count > 0) ? catInfo.inputType : 'Checkbox';
+      var isEdit = ssState.modalMode === 'edit' && !!ssState.editingOrig;
+      var submitBtn = document.getElementById('ss-btn-item-submit');
+      var saveMoreBtn = document.getElementById('ss-btn-save-and-more');
+      ssState.busy = true;
+      if (submitBtn) submitBtn.disabled = true;
+      if (saveMoreBtn) saveMoreBtn.disabled = true;
+
+      if (window.SmesCache && typeof window.SmesCache.invalidateStores === 'function') {
+        window.SmesCache.invalidateStores(['master']);
+      }
+
+      if (isEdit) {
+        var orig = ssState.editingOrig;
+        var prevSnapshot = globalSettingsData.slice();
+        var prevCatOrder = ssState.categoryOrder.slice();
+        var prevOrdersMap = globalSettingsData.map(function(it) { return it.order; });
+
+        if (ssState.categoryOrder.indexOf(type) === -1) ssState.categoryOrder.push(type);
+        orig.ref.type = type;
+        orig.ref.detail = detail;
+        orig.ref.year = year;
+        orig.ref.level = level;
+        orig.ref.inputType = inputType;
+        ssMoveItemToLocalPosition(orig.ref, type, localPos);
+        var orderUpdates = recomputeAutoBlockOrders(true);
+        var newOrder = orig.ref.order;
+
+        // Exclude the item currently being updated by updateSettingAdmin itself
+        var siblingUpdates = orderUpdates.filter(function(u) {
+          return !(String(u.type || '').trim() === type && String(u.detail || '').trim() === detail);
+        });
+
+        google.script.run
+          .withSuccessHandler(function(res) {
+            if (res && res.success) {
+              ssPersistBatchOrders(siblingUpdates, function() {
+                ssState.busy = false;
+                if (submitBtn) submitBtn.disabled = false;
+                if (saveMoreBtn) saveMoreBtn.disabled = false;
+                if (ssState.selectedCategory !== 'ทั้งหมด' && ssState.selectedCategory !== type) {
+                  ssState.selectedCategory = type;
+                }
+                ssTriggerRowHighlight(ssItemKey(type, detail));
+                ssRequestCloseItemModal(true);
+                ssRenderAll();
+                ssShowToast('บันทึกการแก้ไขเรียบร้อย (เลขชีต ' + newOrder + ')');
+              }, function(errMsg) {
+                ssState.busy = false;
+                if (submitBtn) submitBtn.disabled = false;
+                if (saveMoreBtn) saveMoreBtn.disabled = false;
+                ssRenderAll();
+                ssShowToast('แก้ไขแล้ว แต่จัดลำดับบางรายการไม่สำเร็จ: ' + errMsg, true);
+              });
+            } else {
+              ssState.busy = false;
+              if (submitBtn) submitBtn.disabled = false;
+              if (saveMoreBtn) saveMoreBtn.disabled = false;
+              globalSettingsData = prevSnapshot;
+              ssState.categoryOrder = prevCatOrder;
+              orig.ref.type = orig.type;
+              orig.ref.detail = orig.detail;
+              orig.ref.year = orig.year;
+              orig.ref.level = orig.level;
+              orig.ref.inputType = orig.inputType;
+              for (var k = 0; k < globalSettingsData.length; k++) globalSettingsData[k].order = prevOrdersMap[k];
+              ssShowToast('แก้ไขไม่สำเร็จ: ' + ((res && res.message) ? res.message : 'ไม่ทราบสาเหตุ'), true);
+            }
+          })
+          .withFailureHandler(function(err) {
+            ssState.busy = false;
+            if (submitBtn) submitBtn.disabled = false;
+            if (saveMoreBtn) saveMoreBtn.disabled = false;
+            globalSettingsData = prevSnapshot;
+            ssState.categoryOrder = prevCatOrder;
+            orig.ref.type = orig.type;
+            orig.ref.detail = orig.detail;
+            orig.ref.year = orig.year;
+            orig.ref.level = orig.level;
+            orig.ref.inputType = orig.inputType;
+            for (var k = 0; k < globalSettingsData.length; k++) globalSettingsData[k].order = prevOrdersMap[k];
+            ssShowToast('ข้อผิดพลาดจากเซิร์ฟเวอร์: ' + ((err && err.message) ? err.message : String(err)), true);
+          })
+          .updateSettingAdmin(token, orig.type, orig.detail, type, detail, year, level, newOrder, inputType);
+      } else {
+        // Add flow
+        var prevAddCatOrder = ssState.categoryOrder.slice();
+        var isBrandNewCat = ssState.categoryOrder.indexOf(type) === -1;
+        if (isBrandNewCat) ssState.categoryOrder.push(type);
+        var newItemObj = {
+          type: type,
+          detail: detail,
+          year: year,
+          level: level,
+          order: 999999,
+          inputType: inputType
+        };
+        var prevAddSnapshot = globalSettingsData.slice();
+        var prevAddOrders = globalSettingsData.map(function(it) { return it.order; });
+        globalSettingsData.push(newItemObj);
+        ssMoveItemToLocalPosition(newItemObj, type, localPos);
+        var addUpdates = recomputeAutoBlockOrders(true);
+        var assignedOrder = newItemObj.order;
+        var addSiblingUpdates = addUpdates.filter(function(u) {
+          return !(String(u.type || '').trim() === type && String(u.detail || '').trim() === detail);
+        });
+
+        google.script.run
+          .withSuccessHandler(function(res) {
+            if (res && res.success) {
+              ssPersistBatchOrders(addSiblingUpdates, function() {
+                ssState.busy = false;
+                if (submitBtn) submitBtn.disabled = false;
+                if (saveMoreBtn) saveMoreBtn.disabled = false;
+                if (ssState.selectedCategory !== 'ทั้งหมด' && ssState.selectedCategory !== type) {
+                  ssState.selectedCategory = type;
+                }
+                ssTriggerRowHighlight(ssItemKey(type, detail));
+                var filteredNow = ssGetFilteredItems();
+                var newIdxInFiltered = -1;
+                for (var fi = 0; fi < filteredNow.length; fi++) {
+                  if (filteredNow[fi].item === newItemObj) { newIdxInFiltered = fi; break; }
+                }
+                if (newIdxInFiltered >= 0 && !ssState.showAll) {
+                  settingsPage = Math.floor(newIdxInFiltered / (settingsPerPage || 20)) + 1;
+                }
+                ssRenderAll();
+                ssShowToast('เพิ่มรายการเรียบร้อย (เลขชีต ' + assignedOrder + ')');
+
+                if (keepOpen) {
+                  ssPopulateTypeSelect(type, false);
+                  newTypeEl.value = '';
+                  detailEl.value = '';
+                  orderEl.value = String(ssGetNextLocalOrder(type));
+                  ssUpdateOrderSheetHint();
+                  ssState.initialSnapshot = ssGetFormSnapshot();
+                  detailEl.focus();
+                } else {
+                  ssRequestCloseItemModal(true);
+                }
+              }, function(errMsg) {
+                ssState.busy = false;
+                if (submitBtn) submitBtn.disabled = false;
+                if (saveMoreBtn) saveMoreBtn.disabled = false;
+                ssRenderAll();
+                ssShowToast('เพิ่มรายการแล้ว แต่จัดลำดับบางรายการไม่สำเร็จ: ' + errMsg, true);
+              });
+            } else {
+              ssState.busy = false;
+              if (submitBtn) submitBtn.disabled = false;
+              if (saveMoreBtn) saveMoreBtn.disabled = false;
+              globalSettingsData = prevAddSnapshot;
+              ssState.categoryOrder = prevAddCatOrder;
+              for (var k = 0; k < globalSettingsData.length; k++) globalSettingsData[k].order = prevAddOrders[k];
+              ssShowToast('บันทึกไม่สำเร็จ: ' + ((res && res.message) ? res.message : 'ไม่ทราบสาเหตุ'), true);
+            }
+          })
+          .withFailureHandler(function(err) {
+            ssState.busy = false;
+            if (submitBtn) submitBtn.disabled = false;
+            if (saveMoreBtn) saveMoreBtn.disabled = false;
+            globalSettingsData = prevAddSnapshot;
+            ssState.categoryOrder = prevAddCatOrder;
+            for (var k = 0; k < globalSettingsData.length; k++) globalSettingsData[k].order = prevAddOrders[k];
+            ssShowToast('ข้อผิดพลาดจากเซิร์ฟเวอร์: ' + ((err && err.message) ? err.message : String(err)), true);
+          })
+          .saveSettingAdmin(token, type, detail, year, level, assignedOrder, inputType);
+      }
+    }
+
+    function ssOpenInputTypeModal(catName) {
+      var modal = document.getElementById('ss-inputtype-modal');
+      if (!modal || !catName) return;
+      ssState.inputTypeCat = catName;
+      var info = ssAnalyzeCategory(catName);
+      var curType = info.inputType.toLowerCase() === 'dropdown' ? 'Dropdown' : 'Checkbox';
+      document.getElementById('ss-inputtype-cat-label').textContent = 'หมวดหมู่: ' + catName + ' (' + info.count + ' รายการ)';
+
+      var radios = modal.querySelectorAll('input[name="ss-cat-input-type"]');
+      for (var i = 0; i < radios.length; i++) {
+        radios[i].checked = (radios[i].value === curType);
+      }
+      ssSyncInputTypeOptionCards();
+      modal.classList.add('is-open');
+    }
+
+    function ssSyncInputTypeOptionCards() {
+      var modal = document.getElementById('ss-inputtype-modal');
+      if (!modal) return;
+      var checked = modal.querySelector('input[name="ss-cat-input-type"]:checked');
+      var val = checked ? checked.value : 'Checkbox';
+      document.getElementById('ss-opt-checkbox').classList.toggle('is-selected', val === 'Checkbox');
+      document.getElementById('ss-opt-dropdown').classList.toggle('is-selected', val === 'Dropdown');
+    }
+
+    function ssCloseInputTypeModal() {
+      var modal = document.getElementById('ss-inputtype-modal');
+      if (modal) modal.classList.remove('is-open');
+      ssState.inputTypeCat = null;
+    }
+
+    function ssSaveInputType() {
+      if (ssState.busy || !ssState.inputTypeCat) return;
+      var modal = document.getElementById('ss-inputtype-modal');
+      var checked = modal ? modal.querySelector('input[name="ss-cat-input-type"]:checked') : null;
+      var newInputType = checked ? checked.value : 'Checkbox';
+      var catName = ssState.inputTypeCat;
+      var token = sessionStorage.getItem('eMENSCR_Token');
+      var saveBtn = document.getElementById('ss-btn-save-inputtype');
+
+      ssState.busy = true;
+      if (saveBtn) saveBtn.disabled = true;
+      if (window.SmesCache && typeof window.SmesCache.invalidateStores === 'function') {
+        window.SmesCache.invalidateStores(['master']);
+      }
+
+      google.script.run
+        .withSuccessHandler(function(res) {
+          ssState.busy = false;
+          if (saveBtn) saveBtn.disabled = false;
+          if (res && res.success) {
+            for (var i = 0; i < globalSettingsData.length; i++) {
+              if (String(globalSettingsData[i].type || '').trim() === catName) {
+                globalSettingsData[i].inputType = newInputType;
+              }
+            }
+            ssCloseInputTypeModal();
+            ssRenderAll();
+            ssShowToast('เปลี่ยนรูปแบบเป็น ' + newInputType + ' เรียบร้อย');
+          } else {
+            ssShowToast('เปลี่ยนรูปแบบไม่สำเร็จ: ' + ((res && res.message) ? res.message : 'ไม่ทราบสาเหตุ'), true);
+          }
+        })
+        .withFailureHandler(function(err) {
+          ssState.busy = false;
+          if (saveBtn) saveBtn.disabled = false;
+          ssShowToast('ข้อผิดพลาดจากเซิร์ฟเวอร์: ' + ((err && err.message) ? err.message : String(err)), true);
+        })
+        .updateSettingCategoryInputType(token, catName, newInputType);
+    }
+
+    function ssOpenDeleteModal(item) {
+      var modal = document.getElementById('ss-delete-modal');
+      if (!modal || !item) return;
+      ssState.deletingItem = item;
+      var yearDisplay = String(item.year || '').trim() || 'ทุกปี';
+
+      var summaryEl = document.getElementById('ss-delete-summary');
+      summaryEl.innerHTML =
+        '<div class="ss-delete-summary-row"><span class="ss-delete-summary-label">หมวดหมู่</span><span class="ss-delete-summary-value">' + ssEscapeHtml(item.type) + '</span></div>' +
+        '<div class="ss-delete-summary-row"><span class="ss-delete-summary-label">รายละเอียด</span><span class="ss-delete-summary-value">' + ssEscapeHtml(item.detail) + '</span></div>' +
+        '<div class="ss-delete-summary-row"><span class="ss-delete-summary-label">ปีงบประมาณ</span><span class="ss-delete-summary-value tabular-nums">' + ssEscapeHtml(yearDisplay) + '</span></div>';
+
+      var warnIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4M12 17h.01"/></svg>';
+      var warnEl = document.getElementById('ss-delete-warning');
+      warnEl.innerHTML = warnIcon + '<span>กำลังตรวจสอบจำนวนโครงการที่อ้างอิงรายการนี้…</span>';
+
+      modal.classList.add('is-open');
+      setTimeout(function() {
+        var cancelBtn = document.getElementById('ss-btn-delete-cancel');
+        if (cancelBtn) cancelBtn.focus();
+      }, 60);
+
+      var targetType = item.type;
+      var targetDetail = item.detail;
+      var token = sessionStorage.getItem('eMENSCR_Token');
+      if (google && google.script && google.script.run) {
+        google.script.run
+          .withSuccessHandler(function(res) {
+            if (!ssState.deletingItem || ssState.deletingItem !== item) return;
+            if (res && res.success) {
+              var cnt = parseInt(res.count, 10) || 0;
+              if (cnt > 0) {
+                warnEl.innerHTML = warnIcon + '<span>มีโครงการที่อ้างอิงรายการนี้อยู่ <strong>' + cnt + ' โครงการ</strong> การลบจะไม่แก้ไขข้อความเดิมที่บันทึกไว้ในโครงการเก่า และไม่สามารถย้อนกลับได้</span>';
+              } else {
+                warnEl.innerHTML = warnIcon + '<span>ยังไม่พบโครงการที่อ้างอิงรายการนี้ในระบบ การลบจะไม่สามารถย้อนกลับได้</span>';
+              }
+            } else {
+              warnEl.innerHTML = warnIcon + '<span>การลบจะไม่แก้ไขข้อความเดิมที่บันทึกไว้ในโครงการเก่า และไม่สามารถย้อนกลับได้</span>';
+            }
+          })
+          .withFailureHandler(function() {
+            if (!ssState.deletingItem || ssState.deletingItem !== item) return;
+            warnEl.innerHTML = warnIcon + '<span>การลบจะไม่แก้ไขข้อความเดิมที่บันทึกไว้ในโครงการเก่า และไม่สามารถย้อนกลับได้</span>';
+          })
+          .getSettingUsageCount(token, targetType, targetDetail);
+      } else {
+        warnEl.innerHTML = warnIcon + '<span>การลบจะไม่แก้ไขข้อความเดิมที่บันทึกไว้ในโครงการเก่า และไม่สามารถย้อนกลับได้</span>';
+      }
+    }
+
+    function ssCloseDeleteModal() {
+      var modal = document.getElementById('ss-delete-modal');
+      if (modal) modal.classList.remove('is-open');
+      ssState.deletingItem = null;
+    }
+
+    function ssConfirmDelete() {
+      if (ssState.busy || !ssState.deletingItem) return;
+      var item = ssState.deletingItem;
+      var token = sessionStorage.getItem('eMENSCR_Token');
+      var confirmBtn = document.getElementById('ss-btn-delete-confirm');
+      ssState.busy = true;
+      if (confirmBtn) confirmBtn.disabled = true;
+
+      if (window.SmesCache && typeof window.SmesCache.invalidateStores === 'function') {
+        window.SmesCache.invalidateStores(['master']);
+      }
+
+      google.script.run
+        .withSuccessHandler(function(res) {
+          ssState.busy = false;
+          if (confirmBtn) confirmBtn.disabled = false;
+          if (res && res.success) {
+            var idx = globalSettingsData.indexOf(item);
+            if (idx !== -1) globalSettingsData.splice(idx, 1);
+            var removedType = String(item.type || '').trim();
+            var updates = recomputeAutoBlockOrders(true);
+            ssCloseDeleteModal();
+
+            var stillHasCat = globalSettingsData.some(function(it) {
+              return String(it.type || '').trim() === removedType;
+            });
+            if (ssState.selectedCategory === removedType && !stillHasCat) {
+              ssState.selectedCategory = 'ทั้งหมด';
+              ssShowToast('ลบรายการสุดท้ายในหมวดหมู่แล้ว ระบบสลับกลับเป็น “ทั้งหมด”');
+            } else {
+              ssShowToast('ลบรายการเรียบร้อย');
+            }
+            ssRenderAll();
+            if (updates.length > 0) ssPersistBatchOrders(updates);
+          } else {
+            ssShowToast('ลบไม่สำเร็จ: ' + ((res && res.message) ? res.message : 'ไม่ทราบสาเหตุ'), true);
+          }
+        })
+        .withFailureHandler(function(err) {
+          ssState.busy = false;
+          if (confirmBtn) confirmBtn.disabled = false;
+          ssShowToast('ข้อผิดพลาดจากเซิร์ฟเวอร์: ' + ((err && err.message) ? err.message : String(err)), true);
+        })
+        .deleteSettingAdmin(token, item.type, item.detail);
+    }
+
+    function ssBindEventsOnce() {
+      if (ssState.initialized) return;
+      var root = document.getElementById('admin-set');
+      if (!root) return;
+      ssState.initialized = true;
+
+      var railList = document.getElementById('ss-rail-list');
+      if (railList) {
+        railList.addEventListener('click', function(e) {
+          var moveBtn = e.target.closest('[data-ss-move-cat]');
+          if (moveBtn) {
+            e.stopPropagation();
+            if (moveBtn.disabled) return;
+            var ci = parseInt(moveBtn.getAttribute('data-ss-cat-idx'), 10);
+            var dir = moveBtn.getAttribute('data-ss-move-cat') === 'up' ? -1 : 1;
+            ssMoveCategory(ci, dir);
+            return;
+          }
+          var allBtn = e.target.closest('[data-ss-cat-all]');
+          if (allBtn) {
+            ssState.selectedCategory = 'ทั้งหมด';
+            settingsPage = 1;
+            ssState.showAll = false;
+            ssRenderAll();
+            return;
+          }
+          var catBtn = e.target.closest('[data-ss-cat-idx]');
+          if (catBtn) {
+            var idx = parseInt(catBtn.getAttribute('data-ss-cat-idx'), 10);
+            if (!isNaN(idx) && ssState.categoryOrder[idx]) {
+              ssState.selectedCategory = ssState.categoryOrder[idx];
+              settingsPage = 1;
+              ssState.showAll = false;
+              ssRenderAll();
+            }
+          }
+        });
+        railList.addEventListener('keydown', function(e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            var catBtn = e.target.closest('[data-ss-cat-idx]');
+            if (catBtn && !e.target.closest('[data-ss-move-cat]')) {
+              e.preventDefault();
+              var idx = parseInt(catBtn.getAttribute('data-ss-cat-idx'), 10);
+              if (!isNaN(idx) && ssState.categoryOrder[idx]) {
+                ssState.selectedCategory = ssState.categoryOrder[idx];
+                settingsPage = 1;
+                ssState.showAll = false;
+                ssRenderAll();
+              }
+            }
+          }
+        });
+      }
+
+      var btnAddCat = document.getElementById('ss-btn-add-category');
+      if (btnAddCat) btnAddCat.addEventListener('click', function() { ssOpenAddModal(true); });
+
+      var btnOpenAdd = document.getElementById('ss-btn-open-add');
+      if (btnOpenAdd) btnOpenAdd.addEventListener('click', function() { ssOpenAddModal(false); });
+
+      var metaRow = document.getElementById('ss-workspace-meta-row');
+      if (metaRow) {
+        metaRow.addEventListener('click', function(e) {
+          if (e.target.closest('#ss-btn-change-input-type') && ssState.selectedCategory !== 'ทั้งหมด') {
+            ssOpenInputTypeModal(ssState.selectedCategory);
+          }
+        });
+      }
+
+      var searchEl = document.getElementById('ss-filter-search');
+      if (searchEl) {
+        searchEl.addEventListener('input', function() {
+          ssState.search = searchEl.value;
+          settingsPage = 1;
+          ssRenderAll();
+        });
+      }
+      var clearSearchBtn = document.getElementById('ss-btn-clear-search');
+      if (clearSearchBtn) {
+        clearSearchBtn.addEventListener('click', function() {
+          ssState.search = '';
+          if (searchEl) searchEl.value = '';
+          settingsPage = 1;
+          ssRenderAll();
+          if (searchEl) searchEl.focus();
+        });
+      }
+      var yearSel = document.getElementById('ss-filter-year');
+      if (yearSel) {
+        yearSel.addEventListener('change', function() {
+          ssState.yearFilter = yearSel.value;
+          settingsPage = 1;
+          ssRenderAll();
+        });
+      }
+      var levelSel = document.getElementById('ss-filter-level');
+      if (levelSel) {
+        levelSel.addEventListener('change', function() {
+          ssState.levelFilter = levelSel.value;
+          settingsPage = 1;
+          ssRenderAll();
+        });
+      }
+      var resetBtn = document.getElementById('ss-btn-reset-filters');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function() {
+          ssState.search = '';
+          ssState.yearFilter = 'all';
+          ssState.levelFilter = 'all';
+          if (searchEl) searchEl.value = '';
+          settingsPage = 1;
+          ssRenderAll();
+        });
+      }
+
+      var tbody = document.getElementById('setting-list');
+      if (tbody) {
+        tbody.addEventListener('click', function(e) {
+          var moveBtn = e.target.closest('[data-ss-move-item]');
+          if (moveBtn && !moveBtn.disabled) {
+            var mIdx = parseInt(moveBtn.getAttribute('data-ss-idx'), 10);
+            var dir = moveBtn.getAttribute('data-ss-move-item') === 'up' ? -1 : 1;
+            ssMoveItem(mIdx, dir);
+            return;
+          }
+          var editBtn = e.target.closest('[data-ss-edit]');
+          if (editBtn) {
+            ssOpenEditModal(parseInt(editBtn.getAttribute('data-ss-edit'), 10));
+            return;
+          }
+          var delBtn = e.target.closest('[data-ss-delete]');
+          if (delBtn) {
+            var dIdx = parseInt(delBtn.getAttribute('data-ss-delete'), 10);
+            if (!isNaN(dIdx) && globalSettingsData[dIdx]) ssOpenDeleteModal(globalSettingsData[dIdx]);
+            return;
+          }
+          if (e.target.closest('[data-ss-empty-add]')) {
+            ssOpenAddModal(false);
+            return;
+          }
+          if (e.target.closest('[data-ss-empty-reset]')) {
+            ssState.search = '';
+            ssState.yearFilter = 'all';
+            ssState.levelFilter = 'all';
+            if (searchEl) searchEl.value = '';
+            settingsPage = 1;
+            ssRenderAll();
+          }
+        });
+      }
+
+      var pagBar = document.getElementById('ss-pagination-bar');
+      if (pagBar) {
+        pagBar.addEventListener('click', function(e) {
+          var toggleAll = e.target.closest('[data-ss-toggle-all]');
+          if (toggleAll) {
+            ssState.showAll = !ssState.showAll;
+            settingsPage = 1;
+            ssRenderTableAndPagination();
+            return;
+          }
+          var pageBtn = e.target.closest('[data-ss-page]');
+          if (pageBtn && !pageBtn.disabled) {
+            settingsPage = parseInt(pageBtn.getAttribute('data-ss-page'), 10) || 1;
+            ssRenderTableAndPagination();
+          }
+        });
+      }
+
+      // Item Modal events
+      var itemModal = document.getElementById('ss-item-modal');
+      var itemForm = document.getElementById('ss-item-form');
+      if (itemForm) {
+        itemForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          ssSaveItem(false);
+        });
+      }
+      var btnSaveMore = document.getElementById('ss-btn-save-and-more');
+      if (btnSaveMore) btnSaveMore.addEventListener('click', function() { ssSaveItem(true); });
+      var btnCloseItem = document.getElementById('ss-btn-close-item-modal');
+      if (btnCloseItem) btnCloseItem.addEventListener('click', function() { ssRequestCloseItemModal(false); });
+      var btnCancelItem = document.getElementById('ss-btn-cancel-item-modal');
+      if (btnCancelItem) btnCancelItem.addEventListener('click', function() { ssRequestCloseItemModal(false); });
+      var btnDirtyKeep = document.getElementById('ss-btn-dirty-keep');
+      if (btnDirtyKeep) btnDirtyKeep.addEventListener('click', function() { document.getElementById('ss-dirty-banner').hidden = true; });
+      var btnDirtyDiscard = document.getElementById('ss-btn-dirty-discard');
+      if (btnDirtyDiscard) btnDirtyDiscard.addEventListener('click', function() { ssRequestCloseItemModal(true); });
+      if (itemModal) {
+        itemModal.addEventListener('click', function(e) {
+          if (e.target === itemModal) ssRequestCloseItemModal(false);
+        });
+      }
+
+      var inputTypeSel = document.getElementById('ss-input-type');
+      var inputNewType = document.getElementById('ss-input-new-type');
+      var inputDetail = document.getElementById('ss-input-detail');
+      var inputOrder = document.getElementById('ss-input-order');
+      if (inputTypeSel) {
+        inputTypeSel.addEventListener('change', function() {
+          var isNew = inputTypeSel.value === SS_NEW_CAT_VALUE;
+          document.getElementById('ss-new-category-wrap').hidden = !isNew;
+          if (!isNew && ssState.modalMode === 'add') {
+            inputOrder.value = String(ssGetNextLocalOrder(inputTypeSel.value));
+          }
+          ssUpdateOrderSheetHint();
+          ssUpdateRenameBanner();
+          if (isNew && inputNewType) inputNewType.focus();
+        });
+      }
+      if (inputNewType) {
+        inputNewType.addEventListener('input', function() {
+          ssUpdateOrderSheetHint();
+          ssUpdateRenameBanner();
+        });
+      }
+      if (inputDetail) {
+        inputDetail.addEventListener('input', function() {
+          ssUpdateRenameBanner();
+        });
+      }
+      if (inputOrder) {
+        inputOrder.addEventListener('input', ssUpdateOrderSheetHint);
+      }
+
+      // InputType Modal events
+      var itModal = document.getElementById('ss-inputtype-modal');
+      if (itModal) {
+        itModal.addEventListener('change', ssSyncInputTypeOptionCards);
+        itModal.addEventListener('click', function(e) {
+          if (e.target === itModal) ssCloseInputTypeModal();
+        });
+      }
+      var btnCloseIt = document.getElementById('ss-btn-close-inputtype-modal');
+      if (btnCloseIt) btnCloseIt.addEventListener('click', ssCloseInputTypeModal);
+      var btnCancelIt = document.getElementById('ss-btn-cancel-inputtype');
+      if (btnCancelIt) btnCancelIt.addEventListener('click', ssCloseInputTypeModal);
+      var btnSaveIt = document.getElementById('ss-btn-save-inputtype');
+      if (btnSaveIt) btnSaveIt.addEventListener('click', ssSaveInputType);
+
+      // Delete Modal events
+      var delModal = document.getElementById('ss-delete-modal');
+      if (delModal) {
+        delModal.addEventListener('click', function(e) {
+          if (e.target === delModal) ssCloseDeleteModal();
+        });
+      }
+      var btnCloseDel = document.getElementById('ss-btn-close-delete-modal');
+      if (btnCloseDel) btnCloseDel.addEventListener('click', ssCloseDeleteModal);
+      var btnCancelDel = document.getElementById('ss-btn-delete-cancel');
+      if (btnCancelDel) btnCancelDel.addEventListener('click', ssCloseDeleteModal);
+      var btnConfirmDel = document.getElementById('ss-btn-delete-confirm');
+      if (btnConfirmDel) btnConfirmDel.addEventListener('click', ssConfirmDelete);
+
+      // Keyboard shortcuts (scoped to active #admin-set)
+      document.addEventListener('keydown', function(e) {
+        var mod = document.getElementById('admin-set');
+        if (!mod || mod.classList.contains('hidden')) return;
+        var itemOpen = itemModal && itemModal.classList.contains('is-open');
+        var delOpen = delModal && delModal.classList.contains('is-open');
+        var itOpen = itModal && itModal.classList.contains('is-open');
+
+        if (e.key === 'Escape') {
+          if (delOpen) { ssCloseDeleteModal(); return; }
+          if (itOpen) { ssCloseInputTypeModal(); return; }
+          if (itemOpen) { ssRequestCloseItemModal(false); return; }
+        }
+        if (e.altKey && (e.key === 'n' || e.key === 'N') && !itemOpen && !delOpen && !itOpen) {
+          e.preventDefault();
+          ssOpenAddModal(false);
+          return;
+        }
+        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && itemOpen) {
+          e.preventDefault();
+          ssSaveItem(false);
+        }
+      });
+    }
+
+    function loadSettingsAdmin() {
+      ssBindEventsOnce();
+      var tbody = document.getElementById('setting-list');
+      if (tbody) tbody.innerHTML = '<tr><td colspan="5" class="loading" style="text-align:center;padding:32px;">กำลังดึงข้อมูล...</td></tr>';
+      google.script.run.withSuccessHandler(function(res) {
+        if (res && res.success) {
+          globalSettingsData = Array.isArray(res.data) ? res.data : [];
+          ssHydrateCategoryOrder();
+          settingsPage = 1;
+          ssRenderAll();
+        } else {
+          if (tbody) tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:32px;color:var(--ss-danger,#dc2626);">ไม่สามารถโหลดข้อมูลได้</td></tr>';
+          ssShowToast('โหลดข้อมูลยุทธศาสตร์ไม่สำเร็จ: ' + ((res && res.message) ? res.message : ''), true);
+        }
+      }).withFailureHandler(function(err) {
+        if (tbody) tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:32px;color:var(--ss-danger,#dc2626);">เกิดข้อผิดพลาดในการเชื่อมต่อเซิร์ฟเวอร์</td></tr>';
+        ssShowToast('ข้อผิดพลาด: ' + ((err && err.message) ? err.message : String(err)), true);
+      }).getSystemSettings();
+    }
+
+    function renderSettingsTable() {
+      ssBindEventsOnce();
+      ssRenderAll();
+    }
+
+    function changeSettingPage(dir) {
+      settingsPage += dir;
+      if (settingsPage < 1) settingsPage = 1;
+      ssRenderTableAndPagination();
+    }
+
+    function doSaveSetting() {
+      ssBindEventsOnce();
+      ssOpenAddModal(false);
+    }
+
+    function doDeleteSetting(type, detail) {
+      ssBindEventsOnce();
+      var found = null;
+      for (var i = 0; i < globalSettingsData.length; i++) {
+        if (String(globalSettingsData[i].type || '') === String(type || '') &&
+            String(globalSettingsData[i].detail || '') === String(detail || '')) {
+          found = globalSettingsData[i];
+          break;
+        }
+      }
+      if (found) {
+        ssOpenDeleteModal(found);
+      } else {
+        ssShowToast('ไม่พบรายการที่ต้องการลบ', true);
+      }
+    }
+
     function loadSettingTypes() {
-      var select = document.getElementById('setting-type');
-      var filterSelect = document.getElementById('setting-filter-type');
-      if(select) select.innerHTML = '<option value="">-- กำลังโหลดหมวดหมู่... --</option>';
-      google.script.run.withSuccessHandler(function(types) {
-        var optionsHtml = "";
-        if (types && types.length > 0) { types.forEach(function(t) { optionsHtml += `<option value="${t}">${t}</option>`; }); } 
-        else { optionsHtml = '<option value="">-- ไม่พบหมวดหมู่ (กรุณาเพิ่มข้อมูลในชีท) --</option>'; }
-        if(select) select.innerHTML = optionsHtml;
-        if (filterSelect) filterSelect.innerHTML = '<option value="all">แสดงทุกหมวดหมู่</option>' + optionsHtml;
-      }).getSettingTypes();
+      // Categories are now derived directly from globalSettingsData in ssRenderRail()
+      if (document.getElementById('setting-cat-rail') && Array.isArray(globalSettingsData) && globalSettingsData.length > 0) {
+        ssBindEventsOnce();
+        ssRenderAll();
+      }
     }
 // ==========================================
     // กระดิ่งแจ้งเตือน (อัปเกรดระบบพาวาร์ปขั้นสุดยอด)
@@ -15571,22 +18571,151 @@ function renderGanttChart() {
         .getPublicDocuments(token);
     }
 
+    function extractDocDriveFileId_(url) {
+      if (!url) return '';
+      var s = String(url).trim();
+      if (!/https?:\/\/(?:drive|docs)\.google\.com\//i.test(s)) return '';
+      var m = s.match(/\/file\/d\/([a-zA-Z0-9_-]{10,})/)
+        || s.match(/\/d\/([a-zA-Z0-9_-]{10,})/)
+        || s.match(/[?&]id=([a-zA-Z0-9_-]{10,})/);
+      return m ? m[1] : '';
+    }
+
+    function bindDocModalBackdrops_() {
+      ['modal-doc-upload', 'modal-doc-edit', 'modal-doc-preview'].forEach(function(id) {
+        var el = document.getElementById(id);
+        if (!el || el.dataset.backdropBound === '1') return;
+        el.dataset.backdropBound = '1';
+        el.addEventListener('click', function(ev) {
+          if (ev.target === el) closeDocModal(id);
+        });
+      });
+    }
+
+    function openDocModal(modalId) {
+      bindDocModalBackdrops_();
+      var el = document.getElementById(modalId);
+      if (!el) return;
+      el.classList.remove('hidden');
+      if (el.style && el.style.display === 'none') el.style.display = '';
+    }
+
+    function closeDocModal(modalId) {
+      var el = document.getElementById(modalId);
+      if (el) el.classList.add('hidden');
+      if (modalId === 'modal-doc-preview') {
+        var iframe = document.getElementById('doc-preview-iframe');
+        if (iframe) iframe.setAttribute('src', 'about:blank');
+      }
+    }
+
+    function openDocUploadModal() {
+      syncAllDocCategorySelects_();
+      var titleEl = document.getElementById('admin-doc-title');
+      var fileEl = document.getElementById('admin-doc-file');
+      var msgEl = document.getElementById('admin-doc-msg');
+      if (titleEl) titleEl.value = '';
+      if (fileEl) fileEl.value = '';
+      if (msgEl) msgEl.textContent = '';
+      openDocModal('modal-doc-upload');
+      if (titleEl) { try { titleEl.focus(); } catch (e) {} }
+    }
+
+    function openDocPreviewModal(docId, source) {
+      var pool = (source === 'public') ? globalPublicDocs : globalAdminDocs;
+      var doc = getDocByIdFromCache_(docId, pool);
+      if (!doc) {
+        doc = getDocByIdFromCache_(docId, (source === 'public') ? globalAdminDocs : globalPublicDocs);
+      }
+      if (!doc) {
+        Swal.fire('ไม่พบข้อมูล', 'ไม่พบเอกสารที่ต้องการเปิดดู กรุณารีเฟรชรายการอีกครั้ง', 'warning');
+        return;
+      }
+
+      var safeUrl = sanitizeDocUrl_(doc.url);
+      var titleEl = document.getElementById('doc-preview-title');
+      var badgesEl = document.getElementById('doc-preview-badges');
+      var metaEl = document.getElementById('doc-preview-meta');
+      var openLinkEl = document.getElementById('doc-preview-open-link');
+      var dlBtn = document.getElementById('doc-preview-download-btn');
+      var frameWrap = document.getElementById('doc-preview-frame-wrap');
+      var iframe = document.getElementById('doc-preview-iframe');
+      var fallbackEl = document.getElementById('doc-preview-fallback');
+      var fallbackNoteEl = document.getElementById('doc-preview-fallback-note');
+
+      if (titleEl) titleEl.textContent = doc.title || 'ไม่มีชื่อเอกสาร';
+      if (badgesEl) {
+        var statusPill = (doc.status === 'Inactive')
+          ? '<span style="background:rgba(239,68,68,0.28); padding:3px 9px; border-radius:999px; font-size:11px; font-weight:700;">🔴 ซ่อนไว้</span>'
+          : '<span style="background:rgba(255,255,255,0.2); padding:3px 9px; border-radius:999px; font-size:11px; font-weight:700;">✅ เผยแพร่</span>';
+        badgesEl.innerHTML =
+          '<span style="background:rgba(255,255,255,0.2); padding:3px 9px; border-radius:999px; font-size:11px; font-weight:700;">🗂️ ' + safeTxt(doc.category || 'อื่นๆ') + '</span>' +
+          statusPill;
+      }
+      if (metaEl) {
+        var dlCount = Number(doc.downloads || 0) || 0;
+        metaEl.innerHTML =
+          '<span>📅 วันที่อัปโหลด: <b>' + formatDocDate_(doc.uploadDate) + '</b></span>' +
+          '<span>👤 ผู้เผยแพร่: <b>' + safeTxt(doc.publisher || '-') + '</b></span>' +
+          '<span>📥 ยอดดาวน์โหลด: <b>' + dlCount + '</b> ครั้ง</span>';
+      }
+
+      if (openLinkEl) {
+        if (safeUrl) {
+          openLinkEl.href = safeUrl;
+          openLinkEl.style.display = 'inline-flex';
+        } else {
+          openLinkEl.href = '#';
+          openLinkEl.style.display = 'none';
+        }
+      }
+      if (dlBtn) {
+        dlBtn.style.display = safeUrl ? 'inline-flex' : 'none';
+        dlBtn.onclick = safeUrl ? function() { triggerDownload(doc.id, safeUrl); } : null;
+      }
+
+      var fileId = extractDocDriveFileId_(safeUrl);
+      if (fileId && iframe && frameWrap && fallbackEl) {
+        iframe.setAttribute('src', 'https://drive.google.com/file/d/' + encodeURIComponent(fileId) + '/preview');
+        frameWrap.classList.remove('hidden');
+        fallbackEl.classList.add('hidden');
+      } else {
+        if (iframe) iframe.setAttribute('src', 'about:blank');
+        if (frameWrap) frameWrap.classList.add('hidden');
+        if (fallbackEl) fallbackEl.classList.remove('hidden');
+        if (fallbackNoteEl) {
+          fallbackNoteEl.textContent = safeUrl
+            ? 'เอกสารนี้ไม่ได้จัดเก็บเป็นไฟล์ตัวอย่างของ Google Drive กรุณากด "เปิดในแท็บใหม่" หรือ "ดาวน์โหลด" เพื่อดูเอกสาร'
+            : 'ไม่พบลิงก์ไฟล์สำหรับเอกสารนี้';
+        }
+      }
+
+      openDocModal('modal-doc-preview');
+    }
+
     function bindPublicDocTableEvents_() {
       var tbody = document.getElementById('public-doc-list');
       if (!tbody || tbody.dataset.docEventsBound === '1') return;
       tbody.dataset.docEventsBound = '1';
       tbody.addEventListener('click', function(ev) {
-        var btn = ev.target.closest('button[data-doc-action="download"]');
+        var btn = ev.target.closest('[data-doc-action]');
         if (!btn) return;
+        var action = btn.getAttribute('data-doc-action');
         var docId = btn.getAttribute('data-doc-id') || '';
-        var doc = getDocByIdFromCache_(docId, globalPublicDocs);
-        if (!doc) return;
-        var safeUrl = sanitizeDocUrl_(doc.url);
-        if (!safeUrl) {
-          Swal.fire('ไม่สามารถเปิดลิงก์ได้', 'ลิงก์เอกสารไม่ถูกต้องหรือไม่ปลอดภัย', 'warning');
-          return;
+        if (!docId) return;
+        if (action === 'preview') {
+          ev.preventDefault();
+          openDocPreviewModal(docId, 'public');
+        } else if (action === 'download') {
+          var doc = getDocByIdFromCache_(docId, globalPublicDocs);
+          if (!doc) return;
+          var safeUrl = sanitizeDocUrl_(doc.url);
+          if (!safeUrl) {
+            Swal.fire('ไม่สามารถเปิดลิงก์ได้', 'ลิงก์เอกสารไม่ถูกต้องหรือไม่ปลอดภัย', 'warning');
+            return;
+          }
+          triggerDownload(doc.id, safeUrl);
         }
-        triggerDownload(doc.id, safeUrl);
       });
     }
 
@@ -15600,7 +18729,9 @@ function renderGanttChart() {
         var action = btn.getAttribute('data-doc-action');
         var docId = btn.getAttribute('data-doc-id') || '';
         if (!docId) return;
-        if (action === 'edit') {
+        if (action === 'preview') {
+          openDocPreviewModal(docId, 'admin');
+        } else if (action === 'edit') {
           editDocument(docId);
         } else if (action === 'toggle') {
           toggleDocStatus(docId);
@@ -15673,12 +18804,16 @@ function renderGanttChart() {
         var safeId = safeTxt(d.id || '');
         var safeUrl = sanitizeDocUrl_(d.url);
         var publisherHtml = d.publisher ? '<div style="font-size:12px; color:#64748b; font-weight:normal; margin-top:2px;">ผู้เผยแพร่: ' + safeTxt(d.publisher) + '</div>' : '';
+        var titleHtml = '<a href="#" class="doc-title-link" data-doc-action="preview" data-doc-id="' + safeId + '">' + safeTitle + '</a>';
         var btnHtml = safeUrl
-          ? '<button type="button" data-doc-action="download" data-doc-id="' + safeId + '" style="background:#10b981; color:white; padding:6px 12px; font-size:13px; border-radius:4px; border:none; margin:0; width:100%; cursor:pointer;">📥 ดาวน์โหลด</button>'
+          ? '<div style="display:flex; gap:6px; justify-content:center; align-items:center; flex-wrap:nowrap;">' +
+              '<button type="button" data-doc-action="preview" data-doc-id="' + safeId + '" style="background:#0ea5e9; color:white; padding:6px 10px; font-size:12px; font-weight:600; border-radius:5px; border:none; margin:0; width:auto; white-space:nowrap; cursor:pointer;">👁️ เปิดดู</button>' +
+              '<button type="button" data-doc-action="download" data-doc-id="' + safeId + '" style="background:#10b981; color:white; padding:6px 10px; font-size:12px; font-weight:600; border-radius:5px; border:none; margin:0; width:auto; white-space:nowrap; cursor:pointer;">📥 ดาวน์โหลด</button>' +
+            '</div>'
           : '<span style="color:#94a3b8; font-size:12px;">ไม่มีลิงก์ไฟล์</span>';
         return '<tr>' +
           '<td>' + dateStr + '</td>' +
-          '<td style="white-space:normal; font-weight:bold;">' + safeTitle + publisherHtml + '</td>' +
+          '<td style="white-space:normal;">' + titleHtml + publisherHtml + '</td>' +
           '<td><span class="badge" style="background:#e0f2fe; color:#0284c7;">' + safeCat + '</span></td>' +
           '<td style="text-align:center;">' + btnHtml + '</td>' +
           '</tr>';
@@ -15772,7 +18907,7 @@ function renderGanttChart() {
 
         var actionBtnBase = 'display:inline-flex; align-items:center; justify-content:center; gap:4px; width:100%; box-sizing:border-box; height:28px; padding:4px 8px; font-size:11.5px; font-weight:600; line-height:1; border:none; border-radius:5px; margin:0; white-space:nowrap; text-decoration:none;';
         var previewBtn = safeUrl
-          ? '<a href="' + safeTxt(safeUrl) + '" target="_blank" rel="noopener noreferrer" style="' + actionBtnBase + ' background:#0ea5e9; color:#ffffff;">เปิดดู</a>'
+          ? '<button type="button" data-doc-action="preview" data-doc-id="' + safeId + '" style="' + actionBtnBase + ' background:#0ea5e9; color:#ffffff; cursor:pointer;">เปิดดู</button>'
           : '<span style="' + actionBtnBase + ' background:#cbd5e1; color:#475569; cursor:not-allowed;">ไม่มีลิงก์</span>';
 
         var actionsHtml =
@@ -16409,6 +19544,7 @@ function callRpcPromise(fnName) {
           });
           document.getElementById('admin-doc-title').value = "";
           document.getElementById('admin-doc-file').value = "";
+          closeDocModal('modal-doc-upload');
           loadAdminDocuments();
           refreshPublicDocsCache_();
         } else {
@@ -16428,78 +19564,100 @@ function callRpcPromise(fnName) {
         return;
       }
 
-      Swal.fire({
-        title: 'แก้ไขข้อมูลเอกสาร',
-        html:
-          '<div style="text-align:left; font-size:13px;">' +
-            '<label style="display:block; font-weight:600; margin-bottom:4px;">ชื่อเอกสาร / ประกาศ</label>' +
-            '<input id="swal-doc-title" class="swal2-input" style="margin:0 0 12px 0; width:100%; box-sizing:border-box;" type="text" placeholder="ระบุชื่อเอกสาร">' +
-            '<label style="display:block; font-weight:600; margin-bottom:4px;">หมวดหมู่</label>' +
-            '<select id="swal-doc-category" class="swal2-select" style="margin:0 0 12px 0; width:100%; box-sizing:border-box; padding:8px; border:1px solid #cbd5e1; border-radius:4px;"></select>' +
-            '<label style="display:block; font-weight:600; margin-bottom:4px;">สถานะการเผยแพร่</label>' +
-            '<select id="swal-doc-status" class="swal2-select" style="margin:0; width:100%; box-sizing:border-box; padding:8px; border:1px solid #cbd5e1; border-radius:4px;">' +
-              '<option value="Active">✅ เผยแพร่ (Active)</option>' +
-              '<option value="Inactive">🔴 ซ่อนไว้ (Inactive)</option>' +
-            '</select>' +
-          '</div>',
-        focusConfirm: false,
-        showCancelButton: true,
-        confirmButtonColor: '#2563eb',
-        cancelButtonColor: '#64748b',
-        confirmButtonText: 'บันทึกการแก้ไข',
-        cancelButtonText: 'ยกเลิก',
-        didOpen: function() {
-          var titleEl = document.getElementById('swal-doc-title');
-          var catEl = document.getElementById('swal-doc-category');
-          var statusEl = document.getElementById('swal-doc-status');
-          if (titleEl) titleEl.value = doc.title || '';
-          if (catEl) {
-            populateDocCategorySelect(catEl, {
-              includeAll: false,
-              extraCategories: doc.category ? [doc.category] : [],
-              selectedValue: doc.category || DOC_CATEGORIES[0]
+      var idEl = document.getElementById('doc-edit-id');
+      var titleEl = document.getElementById('doc-edit-title');
+      var catEl = document.getElementById('doc-edit-category');
+      var statusEl = document.getElementById('doc-edit-status');
+      var metaEl = document.getElementById('doc-edit-meta');
+      var saveBtn = document.getElementById('btn-doc-edit-save');
+      var cancelBtn = document.getElementById('btn-doc-edit-cancel');
+
+      if (idEl) idEl.value = doc.id || '';
+      if (titleEl) titleEl.value = doc.title || '';
+      if (catEl) {
+        populateDocCategorySelect(catEl, {
+          includeAll: false,
+          extraCategories: doc.category ? [doc.category] : [],
+          selectedValue: doc.category || DOC_CATEGORIES[0]
+        });
+      }
+      if (statusEl) statusEl.value = (doc.status === 'Inactive') ? 'Inactive' : 'Active';
+      if (metaEl) {
+        var dlCount = Number(doc.downloads || 0) || 0;
+        metaEl.innerHTML =
+          '<span>📅 วันที่อัปโหลด: <b>' + formatDocDate_(doc.uploadDate) + '</b></span>' +
+          '<span>👤 ผู้เผยแพร่: <b>' + safeTxt(doc.publisher || '-') + '</b></span>' +
+          '<span>📥 ยอดดาวน์โหลด: <b>' + dlCount + '</b> ครั้ง</span>';
+      }
+      if (saveBtn) {
+        saveBtn.disabled = false;
+        saveBtn.textContent = '💾 บันทึกการแก้ไข';
+      }
+      if (cancelBtn) cancelBtn.disabled = false;
+
+      openDocModal('modal-doc-edit');
+      if (titleEl) { try { titleEl.focus(); } catch (e) {} }
+    }
+
+    function submitEditDocument() {
+      var idVal = String((document.getElementById('doc-edit-id') || {}).value || '').trim();
+      var titleVal = String((document.getElementById('doc-edit-title') || {}).value || '').trim();
+      var catVal = String((document.getElementById('doc-edit-category') || {}).value || '').trim();
+      var statusVal = String((document.getElementById('doc-edit-status') || {}).value || 'Active');
+
+      if (!idVal) {
+        Swal.fire('ไม่พบข้อมูล', 'ไม่พบรหัสเอกสาร กรุณาปิดหน้าต่างแล้วลองใหม่อีกครั้ง', 'warning');
+        return;
+      }
+      if (!titleVal) {
+        Swal.fire('แจ้งเตือน', 'กรุณาระบุชื่อเอกสาร', 'warning');
+        var tEl = document.getElementById('doc-edit-title');
+        if (tEl) { try { tEl.focus(); } catch (e) {} }
+        return;
+      }
+
+      var saveBtn = document.getElementById('btn-doc-edit-save');
+      var cancelBtn = document.getElementById('btn-doc-edit-cancel');
+      if (saveBtn) {
+        saveBtn.disabled = true;
+        saveBtn.textContent = '⏳ กำลังบันทึก...';
+      }
+      if (cancelBtn) cancelBtn.disabled = true;
+
+      var token = sessionStorage.getItem('eMENSCR_Token');
+      google.script.run
+        .withSuccessHandler(function(res) {
+          if (saveBtn) {
+            saveBtn.disabled = false;
+            saveBtn.textContent = '💾 บันทึกการแก้ไข';
+          }
+          if (cancelBtn) cancelBtn.disabled = false;
+
+          if (res && res.success) {
+            closeDocModal('modal-doc-edit');
+            Swal.fire({
+              toast: true,
+              position: 'top-end',
+              icon: 'success',
+              title: res.message || 'แก้ไขข้อมูลเอกสารเรียบร้อยแล้ว',
+              showConfirmButton: false,
+              timer: 2200
             });
+            loadAdminDocuments();
+            refreshPublicDocsCache_();
+          } else {
+            Swal.fire('เกิดข้อผิดพลาด', (res && res.message) ? res.message : 'ไม่สามารถแก้ไขข้อมูลเอกสารได้', 'error');
           }
-          if (statusEl) statusEl.value = (doc.status === 'Inactive') ? 'Inactive' : 'Active';
-        },
-        preConfirm: function() {
-          var titleVal = String((document.getElementById('swal-doc-title') || {}).value || '').trim();
-          var catVal = String((document.getElementById('swal-doc-category') || {}).value || '').trim();
-          var statusVal = String((document.getElementById('swal-doc-status') || {}).value || 'Active');
-          if (!titleVal) {
-            Swal.showValidationMessage('กรุณาระบุชื่อเอกสาร');
-            return false;
+        })
+        .withFailureHandler(function(err) {
+          if (saveBtn) {
+            saveBtn.disabled = false;
+            saveBtn.textContent = '💾 บันทึกการแก้ไข';
           }
-          return { id: doc.id, title: titleVal, category: catVal, status: statusVal };
-        }
-      }).then(function(result) {
-        if (!result.isConfirmed || !result.value) return;
-        showLoading('กำลังบันทึกการแก้ไขเอกสาร...');
-        var token = sessionStorage.getItem('eMENSCR_Token');
-        google.script.run
-          .withSuccessHandler(function(res) {
-            hideLoading();
-            if (res && res.success) {
-              Swal.fire({
-                toast: true,
-                position: 'top-end',
-                icon: 'success',
-                title: res.message || 'แก้ไขข้อมูลเอกสารเรียบร้อยแล้ว',
-                showConfirmButton: false,
-                timer: 2200
-              });
-              loadAdminDocuments();
-              refreshPublicDocsCache_();
-            } else {
-              Swal.fire('เกิดข้อผิดพลาด', (res && res.message) ? res.message : 'ไม่สามารถแก้ไขข้อมูลเอกสารได้', 'error');
-            }
-          })
-          .withFailureHandler(function(err) {
-            hideLoading();
-            Swal.fire('เกิดข้อผิดพลาด', (err && err.message) ? err.message : 'ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้', 'error');
-          })
-          .updateDocument(token, result.value);
-      });
+          if (cancelBtn) cancelBtn.disabled = false;
+          Swal.fire('เกิดข้อผิดพลาด', (err && err.message) ? err.message : 'ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้', 'error');
+        })
+        .updateDocument(token, { id: idVal, title: titleVal, category: catVal, status: statusVal });
     }
 
     function deleteDoc(docId) {
@@ -27997,6 +31155,8 @@ function safeHttpUrl_(url) {
     var id = el.id || '';
     if (id.indexOf('modal-km-') === 0 && typeof closeKmModal === 'function') {
       closeKmModal(id);
+    } else if (id.indexOf('modal-doc-') === 0 && typeof closeDocModal === 'function') {
+      closeDocModal(id);
     } else if (id === 'ledger-modal' && typeof closeLedgerModal === 'function') {
       closeLedgerModal();
     } else if (id === 'modal-self-healing' && typeof closeSelfHealingModal === 'function') {
@@ -32877,6 +36037,95 @@ document.querySelectorAll(".auto-logo-img").forEach(e => e.src = APP_LOGO_B64);
     <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px;">
       <button type="button" id="btn-km-art-cancel" onclick="closeKmModal('modal-km-article')" style="width: auto; margin: 0; background: #e2e8f0; color: #475569;">ยกเลิก</button>
       <button type="button" id="btn-km-art-save" onclick="submitKmArticle()" style="width: auto; margin: 0; background: #1e4a2d; color: white;">💾 บันทึกหัวข้อความรู้</button>
+    </div>
+  </div>
+</div>
+
+<!-- 📂 Publish Documents Modal: อัปโหลดเอกสารเผยแพร่ใหม่ -->
+<div id="modal-doc-upload" class="hidden modal" role="dialog" aria-modal="true" aria-labelledby="doc-upload-modal-title" style="z-index: 3500;">
+  <div class="modal-content" style="max-width: 600px; padding: 24px; border-radius: 14px; border-top: 5px solid #2563eb; max-height: 90vh; overflow-y: auto;">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px;">
+      <h3 id="doc-upload-modal-title" style="margin: 0; color: #1e40af;">☁️ อัปโหลดเอกสารเผยแพร่ใหม่</h3>
+      <button type="button" onclick="closeDocModal('modal-doc-upload')" style="width: auto; margin: 0; padding: 5px 10px; background: #f1f5f9; color: #475569; border: none; border-radius: 6px; cursor: pointer; font-weight: bold;">✕</button>
+    </div>
+    <label for="admin-doc-title" style="font-size: 13px; font-weight: 600;">ชื่อเอกสาร / ประกาศ *</label>
+    <input type="text" id="admin-doc-title" placeholder="เช่น คู่มือการใช้งานระบบ">
+    <label for="admin-doc-category" style="font-size: 13px; font-weight: 600;">หมวดหมู่ *</label>
+    <select id="admin-doc-category">
+      <option value="แบบฟอร์มรายงาน">แบบฟอร์มรายงาน</option>
+      <option value="คู่มือการใช้งาน">คู่มือการใช้งาน</option>
+      <option value="ประกาศ / นโยบาย">ประกาศ / นโยบาย</option>
+      <option value="แผนพัฒนา / แผนปฏิบัติการ">แผนพัฒนา / แผนปฏิบัติการ</option>
+      <option value="คำสั่ง / หนังสือเวียน">คำสั่ง / หนังสือเวียน</option>
+      <option value="ระเบียบ / กฎหมาย / ข้อบังคับ">ระเบียบ / กฎหมาย / ข้อบังคับ</option>
+      <option value="รายงานประจำปี / ผลการดำเนินงาน">รายงานประจำปี / ผลการดำเนินงาน</option>
+      <option value="เกณฑ์ / ตัวชี้วัด / มาตรฐาน">เกณฑ์ / ตัวชี้วัด / มาตรฐาน</option>
+      <option value="เอกสารวิชาการ / องค์ความรู้">เอกสารวิชาการ / องค์ความรู้</option>
+      <option value="ข่าวสาร / ประชาสัมพันธ์">ข่าวสาร / ประชาสัมพันธ์</option>
+      <option value="อื่นๆ">อื่นๆ</option>
+    </select>
+    <label for="admin-doc-file" style="font-size: 13px; font-weight: 600;">ไฟล์แนบ (PDF, Word, Excel - รองรับไฟล์ขนาดใหญ่) *</label>
+    <input type="file" id="admin-doc-file" style="padding: 6px 0;">
+    <div id="admin-doc-msg" class="loading" style="text-align: left; margin-top: 6px; font-size: 12.5px;"></div>
+    <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px;">
+      <button type="button" id="btn-doc-upload-cancel" onclick="closeDocModal('modal-doc-upload')" style="width: auto; margin: 0; background: #e2e8f0; color: #475569;">ยกเลิก</button>
+      <button type="button" id="btn-doc-upload-save" onclick="doUploadDocument()" style="width: auto; margin: 0; background: #2563eb; color: #ffffff;">🚀 เผยแพร่เอกสาร</button>
+    </div>
+  </div>
+</div>
+
+<!-- 📂 Publish Documents Modal: แก้ไขข้อมูลเอกสาร -->
+<div id="modal-doc-edit" class="hidden modal" role="dialog" aria-modal="true" aria-labelledby="doc-edit-modal-title" style="z-index: 3500;">
+  <div class="modal-content" style="max-width: 580px; padding: 24px; border-radius: 14px; border-top: 5px solid #1e4a2d; max-height: 90vh; overflow-y: auto;">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px;">
+      <h3 id="doc-edit-modal-title" style="margin: 0; color: #1e4a2d;">✏️ แก้ไขข้อมูลเอกสาร</h3>
+      <button type="button" onclick="closeDocModal('modal-doc-edit')" style="width: auto; margin: 0; padding: 5px 10px; background: #f1f5f9; color: #475569; border: none; border-radius: 6px; cursor: pointer; font-weight: bold;">✕</button>
+    </div>
+    <div id="doc-edit-meta" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; margin-bottom: 14px; font-size: 12px; color: #475569; display: flex; flex-wrap: wrap; gap: 12px;"></div>
+    <input type="hidden" id="doc-edit-id">
+    <label for="doc-edit-title" style="font-size: 13px; font-weight: 600;">ชื่อเอกสาร / ประกาศ *</label>
+    <textarea id="doc-edit-title" rows="2" placeholder="ระบุชื่อเอกสาร" style="width: 100%; resize: vertical; box-sizing: border-box; line-height: 1.5;"></textarea>
+    <label for="doc-edit-category" style="font-size: 13px; font-weight: 600;">หมวดหมู่ *</label>
+    <select id="doc-edit-category"></select>
+    <label for="doc-edit-status" style="font-size: 13px; font-weight: 600;">สถานะการเผยแพร่</label>
+    <select id="doc-edit-status">
+      <option value="Active">✅ เผยแพร่ (Active)</option>
+      <option value="Inactive">🔴 ซ่อนไว้ (Inactive)</option>
+    </select>
+    <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px;">
+      <button type="button" id="btn-doc-edit-cancel" onclick="closeDocModal('modal-doc-edit')" style="width: auto; margin: 0; background: #e2e8f0; color: #475569;">ยกเลิก</button>
+      <button type="button" id="btn-doc-edit-save" onclick="submitEditDocument()" style="width: auto; margin: 0; background: #1e4a2d; color: #ffffff;">💾 บันทึกการแก้ไข</button>
+    </div>
+  </div>
+</div>
+
+<!-- 📂 Publish Documents Modal: เปิดดูตัวอย่างเอกสาร (Reader) -->
+<div id="modal-doc-preview" class="hidden modal" role="dialog" aria-modal="true" aria-labelledby="doc-preview-title" style="z-index: 3500;">
+  <div class="modal-content" style="max-width: 860px; padding: 0; overflow: hidden; border-radius: 14px;">
+    <div style="background: linear-gradient(135deg, #064e3b, #047857); color: white; padding: 16px 22px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;">
+      <div style="min-width: 0;">
+        <div id="doc-preview-badges" style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px;"></div>
+        <h3 id="doc-preview-title" style="margin: 0; font-size: 17px; line-height: 1.4; color: #ffffff !important; text-align: left; word-break: break-word;"></h3>
+      </div>
+      <button type="button" onclick="closeDocModal('modal-doc-preview')" style="margin: 0; width: auto; background: rgba(255,255,255,0.2); color: white; border: none; border-radius: 8px; padding: 6px 12px; cursor: pointer; font-weight: bold; flex-shrink: 0;">✕</button>
+    </div>
+    <div style="padding: 16px 22px 20px; max-height: 82vh; overflow-y: auto;">
+      <div id="doc-preview-meta" style="font-size: 12px; color: #64748b; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid #e2e8f0; display: flex; flex-wrap: wrap; gap: 12px; align-items: center;"></div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+          <a id="doc-preview-open-link" href="#" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 5px; padding: 7px 14px; background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; border-radius: 7px; font-size: 12.5px; font-weight: 600; text-decoration: none;">↗ เปิดในแท็บใหม่</a>
+          <button type="button" id="doc-preview-download-btn" style="width: auto; margin: 0; padding: 7px 14px; background: #10b981; color: #ffffff; border: none; border-radius: 7px; font-size: 12.5px; font-weight: 600; cursor: pointer;">📥 ดาวน์โหลด</button>
+        </div>
+        <button type="button" onclick="closeDocModal('modal-doc-preview')" style="width: auto; margin: 0; padding: 7px 14px; background: #e2e8f0; color: #475569; border: none; border-radius: 7px; font-size: 12.5px; font-weight: 600; cursor: pointer;">ปิด</button>
+      </div>
+      <div id="doc-preview-frame-wrap">
+        <iframe id="doc-preview-iframe" title="ตัวอย่างเอกสาร" loading="lazy" style="width: 100%; height: 62vh; min-height: 400px; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc;"></iframe>
+      </div>
+      <div id="doc-preview-fallback" class="hidden" style="background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 10px; padding: 28px 20px; text-align: center; color: #475569;">
+        <div style="font-size: 32px; margin-bottom: 8px;">📄</div>
+        <div style="font-size: 14px; font-weight: 600; margin-bottom: 6px;">ไม่สามารถแสดงตัวอย่างไฟล์แบบฝังในหน้าต่างนี้ได้</div>
+        <div id="doc-preview-fallback-note" style="font-size: 12.5px; color: #64748b; margin-bottom: 14px;">กรุณากดปุ่ม "เปิดในแท็บใหม่" หรือ "ดาวน์โหลด" เพื่อดูเอกสาร</div>
+      </div>
     </div>
   </div>
 </div>
