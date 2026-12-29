@@ -3136,7 +3136,7 @@ var APP_LOGO_B64 = "logo.png";
         <b>S-MES</b> ระบบบริหารจัดการและประเมินผลเชิงยุทธศาสตร์<br>
         สงวนลิขสิทธิ์ &copy; 2026 สำนักงานศึกษาธิการจังหวัดสระบุรี<br>
         ออกแบบและพัฒนาระบบโดย : กลุ่มนโยบายและแผน<br>
-        <small id="portal-version-tag-login" style="color:#94a3b8; font-size:11px;">v2.27.0</small>
+        <small id="portal-version-tag-login" style="color:#94a3b8; font-size:11px;">v2.27.1</small>
       </div>
     </div>
     
@@ -8112,7 +8112,7 @@ var APP_LOGO_B64 = "logo.png";
           <b>S-MES</b> ระบบบริหารจัดการและประเมินผลเชิงยุทธศาสตร์<br>
           สงวนลิขสิทธิ์ &copy; 2026 สำนักงานศึกษาธิการจังหวัดสระบุรี<br>
           <span style="font-size: 11px; color: #94a3b8; display: inline-block; margin-top: 5px;">ออกแบบและพัฒนาระบบโดย : กลุ่มนโยบายและแผน</span><br>
-          <small id="portal-version-tag" style="color:#94a3b8; font-size:11px;">v2.27.0</small>
+          <small id="portal-version-tag" style="color:#94a3b8; font-size:11px;">v2.27.1</small>
         </div>
       </div>
       <button id="btn-back-to-top" onclick="scrollToTop()" style="display: none; position: fixed; bottom: 30px; right: 30px; z-index: 9999; border: none; outline: none; background-color: #f59e0b; color: white; cursor: pointer; padding: 15px; border-radius: 50%; font-size: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); transition: background-color 0.3s; width: 50px; height: 50px; align-items: center; justify-content: center;">
@@ -30874,6 +30874,7 @@ function gwpCheckIsOverdue_(item) {
 function loadGroupWorkplanWorkspace(forceRefresh) {
     var container = document.getElementById('gwp-view-list');
     if (container) container.innerHTML = '<div class="loading">กำลังโหลดข้อมูลแผนงานรายกลุ่ม...</div>';
+    if (typeof showLoading === 'function') showLoading('กำลังโหลดข้อมูลแผนงานรายกลุ่ม...');
     var f = gwpGetGlobalFilters_();
     gwpState.fiscalYear = f.fiscalYear;
     gwpState.groupFilter = f.groupId;
@@ -30887,12 +30888,14 @@ function loadGroupWorkplanWorkspace(forceRefresh) {
 
     var token = gwpToken_();
     if (typeof google === 'undefined' || !google.script || !google.script.run) {
+        if (typeof hideLoading === 'function') hideLoading();
         if (container) container.innerHTML = '<div class="gwp-empty-state">ไม่สามารถเชื่อมต่อระบบเซิร์ฟเวอร์ได้</div>';
         return;
     }
 
     google.script.run
         .withSuccessHandler(function(res) {
+            if (typeof hideLoading === 'function') hideLoading();
             if (!res || res.success === false) {
                 var msg = (res && (res.message || res.error)) ? res.message || res.error : 'ไม่สามารถโหลดข้อมูลแผนงานรายกลุ่มได้';
                 if (container) container.innerHTML = '<div class="gwp-empty-state">⚠️ ' + gwpEsc_(msg) + '</div>';
@@ -30928,6 +30931,7 @@ function loadGroupWorkplanWorkspace(forceRefresh) {
             renderGroupWorkplanView();
         })
         .withFailureHandler(function(err) {
+            if (typeof hideLoading === 'function') hideLoading();
             var msg = (err && err.message) ? err.message : String(err || 'เกิดข้อผิดพลาด');
             if (container) container.innerHTML = '<div class="gwp-empty-state">⚠️ โหลดข้อมูลล้มเหลว: ' + gwpEsc_(msg) + '</div>';
         })
@@ -31290,17 +31294,19 @@ function quickUpdateGwpStatus(itemId, newStatus) {
         actual_pct: newStatus === 'เสร็จสิ้น' ? 100 : item.actualPct,
         expectedUpdatedAt: item.updatedAt
     };
+    if (typeof showLoading === 'function') showLoading('กำลังอัปเดตสถานะ...');
     google.script.run
         .withSuccessHandler(function(res) {
+            if (typeof hideLoading === 'function') hideLoading();
             if (!res || res.success === false) {
                 if (typeof Swal !== 'undefined') Swal.fire('อัปเดตไม่สำเร็จ', (res && res.message) || 'กรุณาโหลดข้อมูลใหม่', 'error');
                 loadGroupWorkplanWorkspace(true);
                 return;
             }
-            if (typeof Swal !== 'undefined') Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'อัปเดตสถานะเรียบร้อย', showConfirmButton: false, timer: 1800 });
             loadGroupWorkplanWorkspace(true);
         })
         .withFailureHandler(function(err) {
+            if (typeof hideLoading === 'function') hideLoading();
             if (typeof Swal !== 'undefined') Swal.fire('เกิดข้อผิดพลาด', (err && err.message) || String(err), 'error');
             loadGroupWorkplanWorkspace(true);
         })
@@ -31401,17 +31407,19 @@ function submitGwpPullActivities() {
     });
     var f = gwpGetGlobalFilters_();
     var gid = f.groupId === 'all' ? 'GRP_PLAN' : f.groupId;
+    if (typeof showLoading === 'function') showLoading('กำลังดึงกิจกรรมจาก Gantt...');
     google.script.run
         .withSuccessHandler(function(res) {
+            if (typeof hideLoading === 'function') hideLoading();
             if (!res || res.success === false) {
                 if (typeof Swal !== 'undefined') Swal.fire('ดึงข้อมูลไม่สำเร็จ', (res && res.message) || 'กรุณาลองใหม่', 'error');
                 return;
             }
             closeGwpModal('modal-gwp-pull');
-            if (typeof Swal !== 'undefined') Swal.fire('สำเร็จ', (res.message || ('ดึงกิจกรรมเรียบร้อย ' + selections.length + ' รายการ')), 'success');
             loadGroupWorkplanWorkspace(true);
         })
         .withFailureHandler(function(err) {
+            if (typeof hideLoading === 'function') hideLoading();
             if (typeof Swal !== 'undefined') Swal.fire('เกิดข้อผิดพลาด', (err && err.message) || String(err), 'error');
         })
         .pullProjectActivitiesToWorkplan(gwpToken_(), { groupId: gid, fiscalYear: f.fiscalYear, selections: selections });
@@ -31604,17 +31612,19 @@ function submitGwpQuickAdd(e) {
         official_status: 'ยังไม่ได้ดำเนินการ',
         actual_pct: 0
     };
+    if (typeof showLoading === 'function') showLoading('กำลังบันทึกงานใหม่...');
     google.script.run
         .withSuccessHandler(function(res) {
+            if (typeof hideLoading === 'function') hideLoading();
             if (!res || res.success === false) {
                 if (typeof Swal !== 'undefined') Swal.fire('บันทึกไม่สำเร็จ', (res && res.message) || 'กรุณาตรวจสอบข้อมูล', 'error');
                 return;
             }
             closeGwpModal('modal-gwp-quick-add');
-            if (typeof Swal !== 'undefined') Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'เพิ่มงานกลุ่มเรียบร้อย', showConfirmButton: false, timer: 1800 });
             loadGroupWorkplanWorkspace(true);
         })
         .withFailureHandler(function(err) {
+            if (typeof hideLoading === 'function') hideLoading();
             if (typeof Swal !== 'undefined') Swal.fire('เกิดข้อผิดพลาด', (err && err.message) || String(err), 'error');
         })
         .saveGroupWorkItem(gwpToken_(), payload);
@@ -31707,17 +31717,19 @@ function submitGwpDetailSave(e) {
         assignee_usernames: document.getElementById('gwp-det-assignees').value.split(',').map(function(s){ return s.trim(); }).filter(Boolean),
         actual_note: document.getElementById('gwp-det-note').value.trim()
     };
+    if (typeof showLoading === 'function') showLoading('กำลังบันทึกการแก้ไข...');
     google.script.run
         .withSuccessHandler(function(res) {
+            if (typeof hideLoading === 'function') hideLoading();
             if (!res || res.success === false) {
                 if (typeof Swal !== 'undefined') Swal.fire('บันทึกไม่สำเร็จ', (res && res.message) || 'ข้อมูลอาจถูกแก้ไขโดยผู้ใช้อื่น กรุณาโหลดใหม่', 'error');
                 return;
             }
             closeGwpModal('modal-gwp-detail');
-            if (typeof Swal !== 'undefined') Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'บันทึกเรียบร้อย', showConfirmButton: false, timer: 1800 });
             loadGroupWorkplanWorkspace(true);
         })
         .withFailureHandler(function(err) {
+            if (typeof hideLoading === 'function') hideLoading();
             if (typeof Swal !== 'undefined') Swal.fire('เกิดข้อผิดพลาด', (err && err.message) || String(err), 'error');
         })
         .saveGroupWorkItem(gwpToken_(), payload);
@@ -31790,14 +31802,20 @@ function deleteCurrentGwpItem() {
     var itemId = gwpState.currentItemId;
     if (!itemId) return;
     var doDelete = function(reason) {
+        if (typeof showLoading === 'function') showLoading('กำลังลบรายการงาน...');
         google.script.run
             .withSuccessHandler(function(res) {
+                if (typeof hideLoading === 'function') hideLoading();
                 if (!res || res.success === false) {
                     if (typeof Swal !== 'undefined') Swal.fire('ลบไม่สำเร็จ', (res && res.message) || '', 'error');
                     return;
                 }
                 closeGwpModal('modal-gwp-detail');
                 loadGroupWorkplanWorkspace(true);
+            })
+            .withFailureHandler(function(err) {
+                if (typeof hideLoading === 'function') hideLoading();
+                if (typeof Swal !== 'undefined') Swal.fire('เกิดข้อผิดพลาด', (err && err.message) || String(err), 'error');
             })
             .deleteGroupWorkItem(gwpToken_(), itemId, reason || 'ลบโดยผู้ใช้');
     };
