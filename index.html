@@ -3136,7 +3136,7 @@ var APP_LOGO_B64 = "logo.png";
         <b>S-MES</b> ระบบบริหารจัดการและประเมินผลเชิงยุทธศาสตร์<br>
         สงวนลิขสิทธิ์ &copy; 2026 สำนักงานศึกษาธิการจังหวัดสระบุรี<br>
         ออกแบบและพัฒนาระบบโดย : กลุ่มนโยบายและแผน<br>
-        <small id="portal-version-tag-login" style="color:#94a3b8; font-size:11px;">v2.27.1</small>
+        <small id="portal-version-tag-login" style="color:#94a3b8; font-size:11px;">v2.28.0</small>
       </div>
     </div>
     
@@ -5218,14 +5218,25 @@ var APP_LOGO_B64 = "logo.png";
         
         <div id="app-docs" class="app-section hidden">
           <div style="background: white; padding: 20px; border-radius: 8px;">
-            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap:10px; margin-bottom: 15px;">
-               <h3 style="margin:0; color:#1e4a2d;">📂 เอกสารเผยแพร่ / แบบฟอร์ม</h3>
-               <div style="flex:1; max-width: 300px; min-width: 200px;">
-                 <select id="filter-doc-category" onchange="renderDocumentsTable()" style="margin:0; padding:8px; border-radius:5px; border:1px solid #ccc; width:100%;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 15px;">
+               <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                 <h3 style="margin:0; color:#1e4a2d;">📂 เอกสารเผยแพร่ / แบบฟอร์ม</h3>
+                 <span id="public-doc-count" class="badge" style="background:#f1f5f9; color:#475569; font-size:12px; padding:4px 10px; border-radius:999px;">แสดง 0 จาก 0 รายการ</span>
+               </div>
+               <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center; flex: 1; justify-content: flex-end; min-width: 260px;">
+                 <input type="text" id="filter-doc-search" oninput="renderDocumentsTable()" placeholder="🔍 ค้นหาชื่อเอกสาร / หมวดหมู่..." style="margin:0; padding:8px 10px; border-radius:5px; border:1px solid #cbd5e1; flex:1; min-width:180px; max-width:280px;">
+                 <select id="filter-doc-category" onchange="renderDocumentsTable()" style="margin:0; padding:8px 10px; border-radius:5px; border:1px solid #cbd5e1; flex:1; min-width:180px; max-width:260px;">
                     <option value="all">แสดงทุกหมวดหมู่</option>
                     <option value="แบบฟอร์มรายงาน">แบบฟอร์มรายงาน</option>
                     <option value="คู่มือการใช้งาน">คู่มือการใช้งาน</option>
                     <option value="ประกาศ / นโยบาย">ประกาศ / นโยบาย</option>
+                    <option value="แผนพัฒนา / แผนปฏิบัติการ">แผนพัฒนา / แผนปฏิบัติการ</option>
+                    <option value="คำสั่ง / หนังสือเวียน">คำสั่ง / หนังสือเวียน</option>
+                    <option value="ระเบียบ / กฎหมาย / ข้อบังคับ">ระเบียบ / กฎหมาย / ข้อบังคับ</option>
+                    <option value="รายงานประจำปี / ผลการดำเนินงาน">รายงานประจำปี / ผลการดำเนินงาน</option>
+                    <option value="เกณฑ์ / ตัวชี้วัด / มาตรฐาน">เกณฑ์ / ตัวชี้วัด / มาตรฐาน</option>
+                    <option value="เอกสารวิชาการ / องค์ความรู้">เอกสารวิชาการ / องค์ความรู้</option>
+                    <option value="ข่าวสาร / ประชาสัมพันธ์">ข่าวสาร / ประชาสัมพันธ์</option>
                     <option value="อื่นๆ">อื่นๆ</option>
                  </select>
                </div>
@@ -5237,8 +5248,8 @@ var APP_LOGO_B64 = "logo.png";
                     <tr>
                       <th style="width: 15%;">วันที่อัปโหลด</th>
                       <th style="width: 45%;">ชื่อเอกสาร / รายละเอียด</th>
-                      <th style="width: 20%;">หมวดหมู่</th>
-                      <th style="width: 20%; text-align: center;">ดาวน์โหลด</th>
+                      <th style="width: 22%;">หมวดหมู่</th>
+                      <th style="width: 18%; text-align: center;">ดาวน์โหลด</th>
                     </tr>
                   </thead>
                   <tbody id="public-doc-list">
@@ -6062,12 +6073,19 @@ var APP_LOGO_B64 = "logo.png";
                   <label style="font-size: 13px; font-weight: bold;">ชื่อเอกสาร / ประกาศ</label>
                   <input type="text" id="admin-doc-title" placeholder="เช่น คู่มือการใช้งานระบบ" style="padding: 8px;">
                 </div>
-                <div style="flex: 1; min-width: 150px;">
+                <div style="flex: 1; min-width: 180px;">
                   <label style="font-size: 13px; font-weight: bold;">หมวดหมู่</label>
                   <select id="admin-doc-category" style="padding: 8px;">
                     <option value="แบบฟอร์มรายงาน">แบบฟอร์มรายงาน</option>
                     <option value="คู่มือการใช้งาน">คู่มือการใช้งาน</option>
                     <option value="ประกาศ / นโยบาย">ประกาศ / นโยบาย</option>
+                    <option value="แผนพัฒนา / แผนปฏิบัติการ">แผนพัฒนา / แผนปฏิบัติการ</option>
+                    <option value="คำสั่ง / หนังสือเวียน">คำสั่ง / หนังสือเวียน</option>
+                    <option value="ระเบียบ / กฎหมาย / ข้อบังคับ">ระเบียบ / กฎหมาย / ข้อบังคับ</option>
+                    <option value="รายงานประจำปี / ผลการดำเนินงาน">รายงานประจำปี / ผลการดำเนินงาน</option>
+                    <option value="เกณฑ์ / ตัวชี้วัด / มาตรฐาน">เกณฑ์ / ตัวชี้วัด / มาตรฐาน</option>
+                    <option value="เอกสารวิชาการ / องค์ความรู้">เอกสารวิชาการ / องค์ความรู้</option>
+                    <option value="ข่าวสาร / ประชาสัมพันธ์">ข่าวสาร / ประชาสัมพันธ์</option>
                     <option value="อื่นๆ">อื่นๆ</option>
                   </select>
                 </div>
@@ -6075,24 +6093,52 @@ var APP_LOGO_B64 = "logo.png";
                   <label style="font-size: 13px; font-weight: bold;">ไฟล์แนบ (PDF, Word, Excel)</label>
                   <input type="file" id="admin-doc-file" style="padding: 5px 0;">
                 </div>
-                <button onclick="doUploadDocument()" style="flex: 0.5; min-width: 100px; margin: 0; padding: 9px; background: #2563eb;">🚀 เผยแพร่</button>
+                <button onclick="doUploadDocument()" style="flex: 0.5; min-width: 110px; margin: 0; padding: 9px; background: #2563eb;">🚀 เผยแพร่</button>
               </div>
               <div id="admin-doc-msg" class="loading" style="text-align: left; margin-top: 10px;"></div>
             </div>
 
-            <div style="background: white; padding: 20px; border-radius: 8px;">
-              <h3 style="margin-top: 0; color: #1e4a2d;">📋 รายการเอกสารทั้งหมด</h3>
+            <div style="background: white; padding: 20px; border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 2px 4px rgba(0,0,0,0.02);">
+              <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
+                <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                  <h3 style="margin: 0; color: #1e4a2d;">📋 รายการเอกสารทั้งหมด</h3>
+                  <span id="admin-doc-count" class="badge" style="background:#f1f5f9; color:#475569; font-size:12px; padding:4px 10px; border-radius:999px;">แสดง 0 จาก 0 รายการ</span>
+                </div>
+                <button type="button" onclick="loadAdminDocuments()" style="width: auto; margin: 0; padding: 6px 12px; font-size: 12px; background: #f8fafc; color: #334155; border: 1px solid #cbd5e1; border-radius: 5px; cursor: pointer;">🔄 รีเฟรชรายการ</button>
+              </div>
+              <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; padding: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px;">
+                <input type="text" id="admin-doc-search" oninput="renderAdminDocumentsTable()" placeholder="🔍 ค้นหาชื่อเอกสาร / หมวดหมู่ / ผู้เผยแพร่..." style="margin: 0; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 5px; flex: 2; min-width: 200px;">
+                <select id="admin-doc-filter-category" onchange="renderAdminDocumentsTable()" style="margin: 0; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 5px; flex: 1.2; min-width: 180px;">
+                  <option value="all">ทุกหมวดหมู่</option>
+                  <option value="แบบฟอร์มรายงาน">แบบฟอร์มรายงาน</option>
+                  <option value="คู่มือการใช้งาน">คู่มือการใช้งาน</option>
+                  <option value="ประกาศ / นโยบาย">ประกาศ / นโยบาย</option>
+                  <option value="แผนพัฒนา / แผนปฏิบัติการ">แผนพัฒนา / แผนปฏิบัติการ</option>
+                  <option value="คำสั่ง / หนังสือเวียน">คำสั่ง / หนังสือเวียน</option>
+                  <option value="ระเบียบ / กฎหมาย / ข้อบังคับ">ระเบียบ / กฎหมาย / ข้อบังคับ</option>
+                  <option value="รายงานประจำปี / ผลการดำเนินงาน">รายงานประจำปี / ผลการดำเนินงาน</option>
+                  <option value="เกณฑ์ / ตัวชี้วัด / มาตรฐาน">เกณฑ์ / ตัวชี้วัด / มาตรฐาน</option>
+                  <option value="เอกสารวิชาการ / องค์ความรู้">เอกสารวิชาการ / องค์ความรู้</option>
+                  <option value="ข่าวสาร / ประชาสัมพันธ์">ข่าวสาร / ประชาสัมพันธ์</option>
+                  <option value="อื่นๆ">อื่นๆ</option>
+                </select>
+                <select id="admin-doc-filter-status" onchange="renderAdminDocumentsTable()" style="margin: 0; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 5px; flex: 0.8; min-width: 140px;">
+                  <option value="all">ทุกสถานะ</option>
+                  <option value="Active">เผยแพร่</option>
+                  <option value="Inactive">ซ่อนไว้</option>
+                </select>
+              </div>
               <div class="table-wrapper">
                 <div class="table-responsive">
-                  <table style="width:100%; min-width:720px;">
+                  <table style="width:100%; min-width:860px;">
                     <thead>
                       <tr>
                         <th style="width: 10%;">วันที่</th>
-                        <th style="width: 35%;">ชื่อเอกสาร</th>
-                        <th style="width: 15%;">หมวดหมู่</th>
-                        <th style="width: 10%; text-align: center;">ยอดโหลด</th>
-                        <th style="width: 15%; text-align: center;">สถานะ</th>
-                        <th style="width: 15%; text-align: center;">จัดการ</th>
+                        <th style="width: 30%;">ชื่อเอกสาร</th>
+                        <th style="width: 16%;">หมวดหมู่</th>
+                        <th style="width: 8%; text-align: center;">ยอดโหลด</th>
+                        <th style="width: 10%; text-align: center;">สถานะ</th>
+                        <th style="width: 26%; text-align: center;">จัดการ</th>
                       </tr>
                     </thead>
                     <tbody id="admin-doc-list"></tbody>
@@ -8112,7 +8158,7 @@ var APP_LOGO_B64 = "logo.png";
           <b>S-MES</b> ระบบบริหารจัดการและประเมินผลเชิงยุทธศาสตร์<br>
           สงวนลิขสิทธิ์ &copy; 2026 สำนักงานศึกษาธิการจังหวัดสระบุรี<br>
           <span style="font-size: 11px; color: #94a3b8; display: inline-block; margin-top: 5px;">ออกแบบและพัฒนาระบบโดย : กลุ่มนโยบายและแผน</span><br>
-          <small id="portal-version-tag" style="color:#94a3b8; font-size:11px;">v2.27.1</small>
+          <small id="portal-version-tag" style="color:#94a3b8; font-size:11px;">v2.28.0</small>
         </div>
       </div>
       <button id="btn-back-to-top" onclick="scrollToTop()" style="display: none; position: fixed; bottom: 30px; right: 30px; z-index: 9999; border: none; outline: none; background-color: #f59e0b; color: white; cursor: pointer; padding: 15px; border-radius: 50%; font-size: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); transition: background-color 0.3s; width: 50px; height: 50px; align-items: center; justify-content: center;">
@@ -8497,6 +8543,8 @@ var APP_LOGO_B64 = "logo.png";
             'uploadNewDocument':       ['general'],
             'finalizeDocumentUpload':  ['general'],
             'toggleDocumentStatus':    ['general'],
+            'updateDocument':          ['general'],
+            'deleteDocument':          ['general'],
             'markNotificationsAsRead': ['general'],
 
             'saveKmGroupAdmin':            ['km'],
@@ -8885,6 +8933,8 @@ var APP_LOGO_B64 = "logo.png";
                                 'initDocumentUploadSession': { timeout: 60000,  maxAttempts: 2, label: 'การเตรียมพื้นที่อัปโหลดเอกสาร' },
                                 'uploadDocumentChunk':       { timeout: 90000,  maxAttempts: 2, label: 'การส่งข้อมูลไฟล์เอกสาร' },
                                 'finalizeDocumentUpload':    { timeout: 60000,  maxAttempts: 2, label: 'การบันทึกข้อมูลเอกสารเผยแพร่' },
+                                'updateDocument':            { timeout: 45000,  maxAttempts: 1, label: 'การแก้ไขข้อมูลเอกสารเผยแพร่' },
+                                'deleteDocument':            { timeout: 60000,  maxAttempts: 1, label: 'การลบเอกสารเผยแพร่' },
                                 'uploadKmSmallFile':           { timeout: 90000,  maxAttempts: 2, label: 'การอัปโหลดไฟล์คลังความรู้' },
                                 'initKmUploadSession':         { timeout: 60000,  maxAttempts: 2, label: 'การเตรียมพื้นที่อัปโหลดไฟล์คลังความรู้' },
                                 'uploadKmFileChunk':           { timeout: 90000,  maxAttempts: 2, label: 'การส่งส่วนไฟล์คลังความรู้' },
@@ -15422,62 +15472,326 @@ function renderGanttChart() {
       });
     }
     // ==========================================
-    // ระบบเอกสารเผยแพร่ (Public Documents)
+    // ระบบเอกสารเผยแพร่ (Public & Admin Documents)
     // ==========================================
-    function loadPublicDocuments() {
-      showLoading("กำลังดึงข้อมูลเอกสารเผยแพร่..."); // 📌 เปิด Loading
+    const DOC_CATEGORIES = [
+      'แบบฟอร์มรายงาน',
+      'คู่มือการใช้งาน',
+      'ประกาศ / นโยบาย',
+      'แผนพัฒนา / แผนปฏิบัติการ',
+      'คำสั่ง / หนังสือเวียน',
+      'ระเบียบ / กฎหมาย / ข้อบังคับ',
+      'รายงานประจำปี / ผลการดำเนินงาน',
+      'เกณฑ์ / ตัวชี้วัด / มาตรฐาน',
+      'เอกสารวิชาการ / องค์ความรู้',
+      'ข่าวสาร / ประชาสัมพันธ์',
+      'อื่นๆ'
+    ];
+
+    function sanitizeDocUrl_(url) {
+      if (!url) return '';
+      var trimmed = String(url).trim();
+      if (/^https?:\/\//i.test(trimmed)) return trimmed;
+      return '';
+    }
+
+    function formatDocDate_(val) {
+      if (!val) return '-';
+      var dt = new Date(val);
+      if (isNaN(dt.getTime())) return safeTxt(val);
+      return dt.toLocaleDateString('th-TH');
+    }
+
+    function getDocByIdFromCache_(docId, sourceList) {
+      var list = Array.isArray(sourceList) ? sourceList : [];
+      var target = String(docId || '');
+      for (var i = 0; i < list.length; i++) {
+        if (String(list[i].id || '') === target) return list[i];
+      }
+      return null;
+    }
+
+    function populateDocCategorySelect(selectEl, options) {
+      if (!selectEl) return;
+      var opts = options || {};
+      var includeAll = !!opts.includeAll;
+      var allLabel = opts.allLabel || 'แสดงทุกหมวดหมู่';
+      var allValue = (typeof opts.allValue === 'string') ? opts.allValue : 'all';
+      var prevVal = (typeof opts.selectedValue === 'string') ? opts.selectedValue : (selectEl.value || '');
+
+      var categories = DOC_CATEGORIES.slice();
+      var extraList = Array.isArray(opts.extraCategories) ? opts.extraCategories : [];
+      extraList.forEach(function(cat) {
+        var clean = String(cat || '').trim();
+        if (clean && categories.indexOf(clean) === -1) categories.push(clean);
+      });
+
+      selectEl.innerHTML = '';
+      if (includeAll) {
+        var allOpt = document.createElement('option');
+        allOpt.value = allValue;
+        allOpt.textContent = allLabel;
+        selectEl.appendChild(allOpt);
+      }
+      categories.forEach(function(cat) {
+        var opt = document.createElement('option');
+        opt.value = cat;
+        opt.textContent = cat;
+        selectEl.appendChild(opt);
+      });
+
+      if (prevVal && Array.prototype.some.call(selectEl.options, function(o) { return o.value === prevVal; })) {
+        selectEl.value = prevVal;
+      } else if (includeAll) {
+        selectEl.value = allValue;
+      }
+    }
+
+    function syncAllDocCategorySelects_() {
+      var adminExtra = (globalAdminDocs || []).map(function(d) { return d && d.category; });
+      var publicExtra = (globalPublicDocs || []).map(function(d) { return d && d.category; });
+      var allExtra = adminExtra.concat(publicExtra);
+      populateDocCategorySelect(document.getElementById('admin-doc-category'), { includeAll: false, extraCategories: allExtra });
+      populateDocCategorySelect(document.getElementById('admin-doc-filter-category'), { includeAll: true, allLabel: 'ทุกหมวดหมู่', extraCategories: adminExtra });
+      populateDocCategorySelect(document.getElementById('filter-doc-category'), { includeAll: true, allLabel: 'แสดงทุกหมวดหมู่', extraCategories: publicExtra });
+    }
+
+    function refreshPublicDocsCache_() {
+      globalPublicDocs = [];
       var token = sessionStorage.getItem('eMENSCR_Token');
-      document.getElementById('public-doc-list').innerHTML = "<tr><td colspan='4' class='loading'>กำลังดึงข้อมูลเอกสาร...</td></tr>";
+      if (!token) return;
       google.script.run
         .withSuccessHandler(function(res) {
-          hideLoading(); // 📌 ปิด Loading
-          if(res && res.success) { globalPublicDocs = res.data; renderDocumentsTable(); } 
-          else { document.getElementById('public-doc-list').innerHTML = "<tr><td colspan='4' style='text-align:center; color:red;'>⚠️ โหลดข้อมูลไม่สำเร็จ</td></tr>"; }
+          if (res && res.success) {
+            globalPublicDocs = Array.isArray(res.data) ? res.data : [];
+            syncAllDocCategorySelects_();
+            renderDocumentsTable();
+          }
         })
         .getPublicDocuments(token);
     }
-    function renderDocumentsTable() {
+
+    function bindPublicDocTableEvents_() {
       var tbody = document.getElementById('public-doc-list');
-      var filterCat = document.getElementById('filter-doc-category').value;
-      tbody.innerHTML = "";
-      var filteredDocs = globalPublicDocs.filter(d => filterCat === "all" || d.category === filterCat);
-      if(filteredDocs.length === 0) {
-        tbody.innerHTML = "<tr><td colspan='4' style='text-align:center; color:#888;'>ไม่พบเอกสารในหมวดหมู่นี้</td></tr>";
-        return;
-      }
-      filteredDocs.forEach(d => {
-        var dateStr = new Date(d.uploadDate).toLocaleDateString('th-TH');
-        var btnHtml = `<button onclick="triggerDownload('${d.id}', '${d.url}')" style="background:#10b981; color:white; padding:6px 12px; font-size:13px; border-radius:4px; border:none; margin:0; width:100%;">📥 ดาวน์โหลด</button>`;
-        tbody.innerHTML += `<tr><td>${dateStr}</td><td style="white-space:normal; font-weight:bold;">${d.title}</td><td><span class="badge" style="background:#e0f2fe; color:#0284c7;">${d.category}</span></td><td style="text-align:center;">${btnHtml}</td></tr>`;
+      if (!tbody || tbody.dataset.docEventsBound === '1') return;
+      tbody.dataset.docEventsBound = '1';
+      tbody.addEventListener('click', function(ev) {
+        var btn = ev.target.closest('button[data-doc-action="download"]');
+        if (!btn) return;
+        var docId = btn.getAttribute('data-doc-id') || '';
+        var doc = getDocByIdFromCache_(docId, globalPublicDocs);
+        if (!doc) return;
+        var safeUrl = sanitizeDocUrl_(doc.url);
+        if (!safeUrl) {
+          Swal.fire('ไม่สามารถเปิดลิงก์ได้', 'ลิงก์เอกสารไม่ถูกต้องหรือไม่ปลอดภัย', 'warning');
+          return;
+        }
+        triggerDownload(doc.id, safeUrl);
       });
     }
-    function triggerDownload(docId, url) {
-      var token = sessionStorage.getItem('eMENSCR_Token');
-      window.open(url, '_blank'); 
-      google.script.run.trackDocumentDownload(token, docId); 
+
+    function bindAdminDocTableEvents_() {
+      var tbody = document.getElementById('admin-doc-list');
+      if (!tbody || tbody.dataset.docEventsBound === '1') return;
+      tbody.dataset.docEventsBound = '1';
+      tbody.addEventListener('click', function(ev) {
+        var btn = ev.target.closest('button[data-doc-action]');
+        if (!btn) return;
+        var action = btn.getAttribute('data-doc-action');
+        var docId = btn.getAttribute('data-doc-id') || '';
+        if (!docId) return;
+        if (action === 'edit') {
+          editDocument(docId);
+        } else if (action === 'toggle') {
+          toggleDocStatus(docId);
+        } else if (action === 'delete') {
+          deleteDoc(docId);
+        }
+      });
     }
-    function loadAdminDocuments() {
+
+    function loadPublicDocuments() {
+      showLoading("กำลังดึงข้อมูลเอกสารเผยแพร่...");
       var token = sessionStorage.getItem('eMENSCR_Token');
-      document.getElementById('admin-doc-list').innerHTML = "<tr><td colspan='6' class='loading'>กำลังโหลด...</td></tr>";
+      var tbody = document.getElementById('public-doc-list');
+      if (tbody) tbody.innerHTML = "<tr><td colspan='4' class='loading'>กำลังดึงข้อมูลเอกสาร...</td></tr>";
+      bindPublicDocTableEvents_();
       google.script.run
         .withSuccessHandler(function(res) {
-          if(res && res.success) { 
-            var tbody = document.getElementById('admin-doc-list');
-            tbody.innerHTML = "";
-            if(res.data.length === 0) { tbody.innerHTML = "<tr><td colspan='6' style='text-align:center;'>ยังไม่มีเอกสาร</td></tr>"; return; }
-            res.data.forEach(d => {
-              var dateStr = new Date(d.uploadDate).toLocaleDateString('th-TH');
-              var statBadge = d.status === "Active" ? `<span class="badge success">✅ เผยแพร่</span>` : `<span class="badge" style="background:#fee2e2; color:#ef4444;">🔴 ซ่อนไว้</span>`;
-              var btnText = d.status === "Active" ? "ซ่อนเอกสาร" : "เปิดเผยแพร่";
-              var btnColor = d.status === "Active" ? "#f59e0b" : "#16a34a";
-              var actionBtn = `<button onclick="toggleDocStatus('${d.id}')" style="background:${btnColor}; color:white; padding:4px 8px; font-size:12px; border:none; border-radius:4px; margin:0;">${btnText}</button>`;
-              tbody.innerHTML += `<tr><td>${dateStr}</td><td style="white-space:normal;">${d.title}</td><td>${d.category}</td><td style="text-align:center; font-weight:bold; color:#2563eb;">${d.downloads}</td><td style="text-align:center;">${statBadge}</td><td style="text-align:center;">${actionBtn}</td></tr>`;
-            });
+          hideLoading();
+          if (res && res.success) {
+            globalPublicDocs = Array.isArray(res.data) ? res.data : [];
+            syncAllDocCategorySelects_();
+            renderDocumentsTable();
           } else {
-            document.getElementById('admin-doc-list').innerHTML = "<tr><td colspan='6' style='text-align:center; color:red;'>⚠️ โหลดข้อมูลไม่สำเร็จ (กรุณาอัปเดตไฟล์ Code.gs)</td></tr>";
+            globalPublicDocs = [];
+            renderDocumentsTable();
+            if (tbody) tbody.innerHTML = "<tr><td colspan='4' style='text-align:center; color:#dc2626;'>⚠️ โหลดข้อมูลไม่สำเร็จ</td></tr>";
           }
         })
+        .withFailureHandler(function() {
+          hideLoading();
+          if (tbody) tbody.innerHTML = "<tr><td colspan='4' style='text-align:center; color:#dc2626;'>⚠️ ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้</td></tr>";
+        })
+        .getPublicDocuments(token);
+    }
+
+    function renderDocumentsTable() {
+      var tbody = document.getElementById('public-doc-list');
+      if (!tbody) return;
+      bindPublicDocTableEvents_();
+      var filterCatEl = document.getElementById('filter-doc-category');
+      var filterSearchEl = document.getElementById('filter-doc-search');
+      var countEl = document.getElementById('public-doc-count');
+
+      var filterCat = filterCatEl ? filterCatEl.value : 'all';
+      var keyword = filterSearchEl ? String(filterSearchEl.value || '').trim().toLowerCase() : '';
+      var allDocs = Array.isArray(globalPublicDocs) ? globalPublicDocs : [];
+
+      var filteredDocs = allDocs.filter(function(d) {
+        if (!d) return false;
+        var matchCat = (filterCat === 'all' || String(d.category || '') === filterCat);
+        if (!matchCat) return false;
+        if (!keyword) return true;
+        var haystack = [d.title, d.category, d.publisher].join(' ').toLowerCase();
+        return haystack.indexOf(keyword) !== -1;
+      });
+
+      if (countEl) {
+        countEl.textContent = 'แสดง ' + filteredDocs.length + ' จาก ' + allDocs.length + ' รายการ';
+      }
+
+      if (filteredDocs.length === 0) {
+        tbody.innerHTML = "<tr><td colspan='4' style='text-align:center; color:#64748b; padding:18px;'>ไม่พบเอกสารที่ตรงกับเงื่อนไขการค้นหา</td></tr>";
+        return;
+      }
+
+      var rowsHtml = filteredDocs.map(function(d) {
+        var dateStr = formatDocDate_(d.uploadDate);
+        var safeTitle = safeTxt(d.title);
+        var safeCat = safeTxt(d.category || 'อื่นๆ');
+        var safeId = safeTxt(d.id || '');
+        var safeUrl = sanitizeDocUrl_(d.url);
+        var publisherHtml = d.publisher ? '<div style="font-size:12px; color:#64748b; font-weight:normal; margin-top:2px;">ผู้เผยแพร่: ' + safeTxt(d.publisher) + '</div>' : '';
+        var btnHtml = safeUrl
+          ? '<button type="button" data-doc-action="download" data-doc-id="' + safeId + '" style="background:#10b981; color:white; padding:6px 12px; font-size:13px; border-radius:4px; border:none; margin:0; width:100%; cursor:pointer;">📥 ดาวน์โหลด</button>'
+          : '<span style="color:#94a3b8; font-size:12px;">ไม่มีลิงก์ไฟล์</span>';
+        return '<tr>' +
+          '<td>' + dateStr + '</td>' +
+          '<td style="white-space:normal; font-weight:bold;">' + safeTitle + publisherHtml + '</td>' +
+          '<td><span class="badge" style="background:#e0f2fe; color:#0284c7;">' + safeCat + '</span></td>' +
+          '<td style="text-align:center;">' + btnHtml + '</td>' +
+          '</tr>';
+      }).join('');
+      tbody.innerHTML = rowsHtml;
+    }
+
+    function triggerDownload(docId, url) {
+      var safeUrl = sanitizeDocUrl_(url);
+      if (!safeUrl) {
+        Swal.fire('ไม่สามารถเปิดลิงก์ได้', 'ลิงก์เอกสารไม่ถูกต้องหรือไม่ปลอดภัย', 'warning');
+        return;
+      }
+      var token = sessionStorage.getItem('eMENSCR_Token');
+      window.open(safeUrl, '_blank', 'noopener,noreferrer');
+      google.script.run.trackDocumentDownload(token, docId);
+    }
+
+    function loadAdminDocuments() {
+      var token = sessionStorage.getItem('eMENSCR_Token');
+      var tbody = document.getElementById('admin-doc-list');
+      if (tbody) tbody.innerHTML = "<tr><td colspan='6' class='loading'>กำลังโหลด...</td></tr>";
+      bindAdminDocTableEvents_();
+      google.script.run
+        .withSuccessHandler(function(res) {
+          if (res && res.success) {
+            globalAdminDocs = Array.isArray(res.data) ? res.data : [];
+            syncAllDocCategorySelects_();
+            renderAdminDocumentsTable();
+          } else {
+            globalAdminDocs = [];
+            renderAdminDocumentsTable();
+            if (tbody) tbody.innerHTML = "<tr><td colspan='6' style='text-align:center; color:#dc2626;'>⚠️ โหลดข้อมูลไม่สำเร็จ (กรุณาอัปเดตไฟล์ Code.gs)</td></tr>";
+          }
+        })
+        .withFailureHandler(function() {
+          if (tbody) tbody.innerHTML = "<tr><td colspan='6' style='text-align:center; color:#dc2626;'>⚠️ ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้</td></tr>";
+        })
         .getAdminDocuments(token);
+    }
+
+    function renderAdminDocumentsTable() {
+      var tbody = document.getElementById('admin-doc-list');
+      if (!tbody) return;
+      bindAdminDocTableEvents_();
+      var searchEl = document.getElementById('admin-doc-search');
+      var catEl = document.getElementById('admin-doc-filter-category');
+      var statusEl = document.getElementById('admin-doc-filter-status');
+      var countEl = document.getElementById('admin-doc-count');
+
+      var keyword = searchEl ? String(searchEl.value || '').trim().toLowerCase() : '';
+      var filterCat = catEl ? catEl.value : 'all';
+      var filterStatus = statusEl ? statusEl.value : 'all';
+      var allDocs = Array.isArray(globalAdminDocs) ? globalAdminDocs : [];
+
+      var filteredDocs = allDocs.filter(function(d) {
+        if (!d) return false;
+        if (filterCat !== 'all' && String(d.category || '') !== filterCat) return false;
+        if (filterStatus !== 'all' && String(d.status || '') !== filterStatus) return false;
+        if (!keyword) return true;
+        var haystack = [d.title, d.category, d.publisher].join(' ').toLowerCase();
+        return haystack.indexOf(keyword) !== -1;
+      });
+
+      if (countEl) {
+        countEl.textContent = 'แสดง ' + filteredDocs.length + ' จาก ' + allDocs.length + ' รายการ';
+      }
+
+      if (allDocs.length === 0) {
+        tbody.innerHTML = "<tr><td colspan='6' style='text-align:center; color:#64748b; padding:18px;'>ยังไม่มีเอกสาร</td></tr>";
+        return;
+      }
+      if (filteredDocs.length === 0) {
+        tbody.innerHTML = "<tr><td colspan='6' style='text-align:center; color:#64748b; padding:18px;'>ไม่พบเอกสารที่ตรงกับเงื่อนไขการค้นหา</td></tr>";
+        return;
+      }
+
+      var rowsHtml = filteredDocs.map(function(d) {
+        var dateStr = formatDocDate_(d.uploadDate);
+        var safeTitle = safeTxt(d.title);
+        var safeCat = safeTxt(d.category || 'อื่นๆ');
+        var safeId = safeTxt(d.id || '');
+        var safeUrl = sanitizeDocUrl_(d.url);
+        var safeDownloads = Number(d.downloads || 0) || 0;
+        var publisherHtml = d.publisher ? '<div style="font-size:11px; color:#64748b; margin-top:2px;">โดย: ' + safeTxt(d.publisher) + '</div>' : '';
+        var statBadge = d.status === 'Active'
+          ? '<span class="badge success">✅ เผยแพร่</span>'
+          : '<span class="badge" style="background:#fee2e2; color:#ef4444;">🔴 ซ่อนไว้</span>';
+        var toggleText = d.status === 'Active' ? 'ซ่อนเอกสาร' : 'เปิดเผยแพร่';
+        var toggleColor = d.status === 'Active' ? '#f59e0b' : '#16a34a';
+
+        var previewBtn = safeUrl
+          ? '<a href="' + safeTxt(safeUrl) + '" target="_blank" rel="noopener noreferrer" style="display:inline-block; background:#0ea5e9; color:white; padding:4px 8px; font-size:12px; border-radius:4px; text-decoration:none; white-space:nowrap;">เปิดดู</a>'
+          : '<span style="display:inline-block; background:#cbd5e1; color:#64748b; padding:4px 8px; font-size:12px; border-radius:4px; white-space:nowrap;">ไม่มีลิงก์</span>';
+
+        var actionsHtml =
+          '<div style="display:flex; flex-wrap:wrap; gap:6px; justify-content:center; align-items:center;">' +
+            previewBtn +
+            '<button type="button" data-doc-action="edit" data-doc-id="' + safeId + '" style="width:auto; background:#2563eb; color:white; padding:4px 8px; font-size:12px; border:none; border-radius:4px; margin:0; cursor:pointer; white-space:nowrap;">แก้ไข</button>' +
+            '<button type="button" data-doc-action="toggle" data-doc-id="' + safeId + '" style="width:auto; background:' + toggleColor + '; color:white; padding:4px 8px; font-size:12px; border:none; border-radius:4px; margin:0; cursor:pointer; white-space:nowrap;">' + toggleText + '</button>' +
+            '<button type="button" data-doc-action="delete" data-doc-id="' + safeId + '" style="width:auto; background:#ef4444; color:white; padding:4px 8px; font-size:12px; border:none; border-radius:4px; margin:0; cursor:pointer; white-space:nowrap;">ลบ</button>' +
+          '</div>';
+
+        return '<tr>' +
+          '<td>' + dateStr + '</td>' +
+          '<td style="white-space:normal; font-weight:500;">' + safeTitle + publisherHtml + '</td>' +
+          '<td><span class="badge" style="background:#e0f2fe; color:#0284c7;">' + safeCat + '</span></td>' +
+          '<td style="text-align:center; font-weight:bold; color:#2563eb;">' + safeDownloads + '</td>' +
+          '<td style="text-align:center;">' + statBadge + '</td>' +
+          '<td style="text-align:center;">' + actionsHtml + '</td>' +
+          '</tr>';
+      }).join('');
+      tbody.innerHTML = rowsHtml;
     }
 
 
@@ -16095,6 +16409,7 @@ function callRpcPromise(fnName) {
           document.getElementById('admin-doc-title').value = "";
           document.getElementById('admin-doc-file').value = "";
           loadAdminDocuments();
+          refreshPublicDocsCache_();
         } else {
           Swal.fire('เกิดข้อผิดพลาด', (res ? res.message : 'ไม่สามารถอัปโหลดได้'), 'error');
         }
@@ -16104,6 +16419,152 @@ function callRpcPromise(fnName) {
         Swal.fire('Error', 'ข้อผิดพลาดในการอัปโหลดเอกสาร: ' + msg, 'error');
       }
     }
+
+    function editDocument(docId) {
+      var doc = getDocByIdFromCache_(docId, globalAdminDocs);
+      if (!doc) {
+        Swal.fire('ไม่พบข้อมูล', 'ไม่พบเอกสารที่ต้องการแก้ไข กรุณารีเฟรชรายการอีกครั้ง', 'warning');
+        return;
+      }
+
+      Swal.fire({
+        title: 'แก้ไขข้อมูลเอกสาร',
+        html:
+          '<div style="text-align:left; font-size:13px;">' +
+            '<label style="display:block; font-weight:600; margin-bottom:4px;">ชื่อเอกสาร / ประกาศ</label>' +
+            '<input id="swal-doc-title" class="swal2-input" style="margin:0 0 12px 0; width:100%; box-sizing:border-box;" type="text" placeholder="ระบุชื่อเอกสาร">' +
+            '<label style="display:block; font-weight:600; margin-bottom:4px;">หมวดหมู่</label>' +
+            '<select id="swal-doc-category" class="swal2-select" style="margin:0 0 12px 0; width:100%; box-sizing:border-box; padding:8px; border:1px solid #cbd5e1; border-radius:4px;"></select>' +
+            '<label style="display:block; font-weight:600; margin-bottom:4px;">สถานะการเผยแพร่</label>' +
+            '<select id="swal-doc-status" class="swal2-select" style="margin:0; width:100%; box-sizing:border-box; padding:8px; border:1px solid #cbd5e1; border-radius:4px;">' +
+              '<option value="Active">✅ เผยแพร่ (Active)</option>' +
+              '<option value="Inactive">🔴 ซ่อนไว้ (Inactive)</option>' +
+            '</select>' +
+          '</div>',
+        focusConfirm: false,
+        showCancelButton: true,
+        confirmButtonColor: '#2563eb',
+        cancelButtonColor: '#64748b',
+        confirmButtonText: 'บันทึกการแก้ไข',
+        cancelButtonText: 'ยกเลิก',
+        didOpen: function() {
+          var titleEl = document.getElementById('swal-doc-title');
+          var catEl = document.getElementById('swal-doc-category');
+          var statusEl = document.getElementById('swal-doc-status');
+          if (titleEl) titleEl.value = doc.title || '';
+          if (catEl) {
+            populateDocCategorySelect(catEl, {
+              includeAll: false,
+              extraCategories: doc.category ? [doc.category] : [],
+              selectedValue: doc.category || DOC_CATEGORIES[0]
+            });
+          }
+          if (statusEl) statusEl.value = (doc.status === 'Inactive') ? 'Inactive' : 'Active';
+        },
+        preConfirm: function() {
+          var titleVal = String((document.getElementById('swal-doc-title') || {}).value || '').trim();
+          var catVal = String((document.getElementById('swal-doc-category') || {}).value || '').trim();
+          var statusVal = String((document.getElementById('swal-doc-status') || {}).value || 'Active');
+          if (!titleVal) {
+            Swal.showValidationMessage('กรุณาระบุชื่อเอกสาร');
+            return false;
+          }
+          return { id: doc.id, title: titleVal, category: catVal, status: statusVal };
+        }
+      }).then(function(result) {
+        if (!result.isConfirmed || !result.value) return;
+        showLoading('กำลังบันทึกการแก้ไขเอกสาร...');
+        var token = sessionStorage.getItem('eMENSCR_Token');
+        google.script.run
+          .withSuccessHandler(function(res) {
+            hideLoading();
+            if (res && res.success) {
+              Swal.fire({
+                toast: true,
+                position: 'top-end',
+                icon: 'success',
+                title: res.message || 'แก้ไขข้อมูลเอกสารเรียบร้อยแล้ว',
+                showConfirmButton: false,
+                timer: 2200
+              });
+              loadAdminDocuments();
+              refreshPublicDocsCache_();
+            } else {
+              Swal.fire('เกิดข้อผิดพลาด', (res && res.message) ? res.message : 'ไม่สามารถแก้ไขข้อมูลเอกสารได้', 'error');
+            }
+          })
+          .withFailureHandler(function(err) {
+            hideLoading();
+            Swal.fire('เกิดข้อผิดพลาด', (err && err.message) ? err.message : 'ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้', 'error');
+          })
+          .updateDocument(token, result.value);
+      });
+    }
+
+    function deleteDoc(docId) {
+      var doc = getDocByIdFromCache_(docId, globalAdminDocs);
+      if (!doc) {
+        Swal.fire('ไม่พบข้อมูล', 'ไม่พบเอกสารที่ต้องการลบ กรุณารีเฟรชรายการอีกครั้ง', 'warning');
+        return;
+      }
+
+      Swal.fire({
+        title: 'ยืนยันการลบเอกสาร?',
+        icon: 'warning',
+        html:
+          '<div style="text-align:left; font-size:13px; color:#334155;">' +
+            '<p style="margin:0 0 8px 0;">คุณต้องการลบเอกสารนี้ใช่หรือไม่?</p>' +
+            '<div style="padding:10px 12px; background:#fef2f2; border:1px solid #fecaca; border-radius:6px; font-weight:600; color:#991b1b; word-break:break-word; margin-bottom:12px;">📄 ' + safeTxt(doc.title) + '</div>' +
+            '<p style="margin:0 0 10px 0; font-size:12px; color:#64748b;">การลบจะนำรายการเอกสารออกจากระบบและไม่สามารถย้อนกลับอัตโนมัติได้</p>' +
+            '<label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:13px; color:#1e293b;">' +
+              '<input type="checkbox" id="swal-doc-trash-drive" checked style="width:16px; height:16px; margin:0;">' +
+              '<span>ย้ายไฟล์แนบใน Google Drive ไปยังถังขยะด้วย</span>' +
+            '</label>' +
+          '</div>',
+        showCancelButton: true,
+        confirmButtonColor: '#dc2626',
+        cancelButtonColor: '#64748b',
+        confirmButtonText: 'ยืนยันการลบ',
+        cancelButtonText: 'ยกเลิก',
+        preConfirm: function() {
+          var cb = document.getElementById('swal-doc-trash-drive');
+          return { trashDriveFile: cb ? !!cb.checked : true };
+        }
+      }).then(function(result) {
+        if (!result.isConfirmed || !result.value) return;
+        showLoading('กำลังลบเอกสาร...');
+        var token = sessionStorage.getItem('eMENSCR_Token');
+        var trashDriveFile = result.value.trashDriveFile;
+        google.script.run
+          .withSuccessHandler(function(res) {
+            hideLoading();
+            if (res && res.success) {
+              var detailMsg = res.message || (res.trashedInDrive
+                ? 'ลบเอกสารและย้ายไฟล์แนบใน Google Drive ไปยังถังขยะเรียบร้อยแล้ว'
+                : (trashDriveFile
+                    ? 'ลบรายการเอกสารเรียบร้อยแล้ว (ไม่สามารถย้ายไฟล์ใน Drive ได้หรือไม่พบไฟล์)'
+                    : 'ลบรายการเอกสารเรียบร้อยแล้ว (คงไฟล์แนบไว้ใน Google Drive)'));
+              Swal.fire({
+                title: 'ลบเอกสารเรียบร้อย',
+                text: detailMsg,
+                icon: 'success',
+                confirmButtonColor: '#1e4a2d',
+                confirmButtonText: 'ตกลง'
+              });
+              loadAdminDocuments();
+              refreshPublicDocsCache_();
+            } else {
+              Swal.fire('เกิดข้อผิดพลาด', (res && res.message) ? res.message : 'ไม่สามารถลบเอกสารได้', 'error');
+            }
+          })
+          .withFailureHandler(function(err) {
+            hideLoading();
+            Swal.fire('เกิดข้อผิดพลาด', (err && err.message) ? err.message : 'ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้', 'error');
+          })
+          .deleteDocument(token, doc.id, trashDriveFile);
+      });
+    }
+
 function toggleDocStatus(docId) {
       Swal.fire({
         title: 'ยืนยันการเปลี่ยนสถานะ?',
@@ -16120,7 +16581,7 @@ function toggleDocStatus(docId) {
           var token = sessionStorage.getItem('eMENSCR_Token');
           google.script.run.withSuccessHandler(function(res) {
             hideLoading();
-            if(res.success) {
+            if (res && res.success) {
               Swal.fire({ 
                 toast: true, 
                 position: 'top-end', 
@@ -16130,9 +16591,13 @@ function toggleDocStatus(docId) {
                 timer: 1500 
               });
               loadAdminDocuments();
+              refreshPublicDocsCache_();
             } else {
-              Swal.fire('เกิดข้อผิดพลาด', res.message, 'error');
+              Swal.fire('เกิดข้อผิดพลาด', (res && res.message) ? res.message : 'ไม่สามารถเปลี่ยนสถานะได้', 'error');
             }
+          }).withFailureHandler(function(err) {
+            hideLoading();
+            Swal.fire('เกิดข้อผิดพลาด', (err && err.message) ? err.message : 'ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้', 'error');
           }).toggleDocumentStatus(token, docId);
         }
       });
