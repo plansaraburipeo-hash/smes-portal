@@ -4606,7 +4606,7 @@ var APP_LOGO_B64 = "logo.png";
         <b>S-MES</b> ระบบบริหารจัดการและประเมินผลเชิงยุทธศาสตร์<br>
         สงวนลิขสิทธิ์ &copy; 2026 สำนักงานศึกษาธิการจังหวัดสระบุรี<br>
         ออกแบบและพัฒนาระบบโดย : กลุ่มนโยบายและแผน<br>
-        <small id="portal-version-tag-login" style="color:#94a3b8; font-size:11px;">v2.31.0</small>
+        <small id="portal-version-tag-login" style="color:#94a3b8; font-size:11px;">v2.31.1</small>
       </div>
     </div>
     
@@ -9820,7 +9820,7 @@ var APP_LOGO_B64 = "logo.png";
           <b>S-MES</b> ระบบบริหารจัดการและประเมินผลเชิงยุทธศาสตร์<br>
           สงวนลิขสิทธิ์ &copy; 2026 สำนักงานศึกษาธิการจังหวัดสระบุรี<br>
           <span style="font-size: 11px; color: #94a3b8; display: inline-block; margin-top: 5px;">ออกแบบและพัฒนาระบบโดย : กลุ่มนโยบายและแผน</span><br>
-          <small id="portal-version-tag" style="color:#94a3b8; font-size:11px;">v2.31.0</small>
+          <small id="portal-version-tag" style="color:#94a3b8; font-size:11px;">v2.31.1</small>
         </div>
       </div>
       <button id="btn-back-to-top" onclick="scrollToTop()" style="display: none; position: fixed; bottom: 30px; right: 30px; z-index: 9999; border: none; outline: none; background-color: #f59e0b; color: white; cursor: pointer; padding: 15px; border-radius: 50%; font-size: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); transition: background-color 0.3s; width: 50px; height: 50px; align-items: center; justify-content: center;">
@@ -19267,6 +19267,47 @@ function renderGanttChart() {
       return m ? m[1] : '';
     }
 
+    function extractDocYouTubeId_(url) {
+      if (!url) return '';
+      var s = String(url).trim();
+      var m = s.match(/(?:https?:\/\/)?(?:www\.|m\.)?youtube\.com\/(?:watch\?.*?v=|embed\/|shorts\/|live\/)([a-zA-Z0-9_-]{11})/i)
+        || s.match(/(?:https?:\/\/)?youtu\.be\/([a-zA-Z0-9_-]{11})/i);
+      return m ? m[1] : '';
+    }
+
+    function extractDocVimeoId_(url) {
+      if (!url) return '';
+      var s = String(url).trim();
+      var m = s.match(/(?:https?:\/\/)?(?:www\.)?vimeo\.com\/(?:video\/)?(\d{6,})/i)
+        || s.match(/(?:https?:\/\/)?player\.vimeo\.com\/video\/(\d{6,})/i);
+      return m ? m[1] : '';
+    }
+
+    function isDocDirectVideoUrl_(url) {
+      if (!url) return false;
+      var s = String(url).trim().split(/[?#]/)[0];
+      return /\.(mp4|webm|ogg|ogv|mov|m4v)$/i.test(s);
+    }
+
+    function resolveDocPreviewTarget_(url) {
+      var driveId = extractDocDriveFileId_(url);
+      if (driveId) {
+        return { type: 'iframe', src: 'https://drive.google.com/file/d/' + encodeURIComponent(driveId) + '/preview' };
+      }
+      var ytId = extractDocYouTubeId_(url);
+      if (ytId) {
+        return { type: 'iframe', src: 'https://www.youtube.com/embed/' + encodeURIComponent(ytId) + '?rel=0' };
+      }
+      var vimeoId = extractDocVimeoId_(url);
+      if (vimeoId) {
+        return { type: 'iframe', src: 'https://player.vimeo.com/video/' + encodeURIComponent(vimeoId) };
+      }
+      if (isDocDirectVideoUrl_(url)) {
+        return { type: 'video', src: url };
+      }
+      return null;
+    }
+
     function bindDocModalBackdrops_() {
       ['modal-doc-upload', 'modal-doc-edit', 'modal-doc-preview'].forEach(function(id) {
         var el = document.getElementById(id);
@@ -19292,6 +19333,12 @@ function renderGanttChart() {
       if (modalId === 'modal-doc-preview') {
         var iframe = document.getElementById('doc-preview-iframe');
         if (iframe) iframe.setAttribute('src', 'about:blank');
+        var videoEl = document.getElementById('doc-preview-video');
+        if (videoEl) {
+          try { videoEl.pause(); } catch (e) {}
+          videoEl.removeAttribute('src');
+          try { videoEl.load(); } catch (e) {}
+        }
       }
     }
 
@@ -19326,6 +19373,8 @@ function renderGanttChart() {
       var dlBtn = document.getElementById('doc-preview-download-btn');
       var frameWrap = document.getElementById('doc-preview-frame-wrap');
       var iframe = document.getElementById('doc-preview-iframe');
+      var videoWrap = document.getElementById('doc-preview-video-wrap');
+      var videoEl = document.getElementById('doc-preview-video');
       var fallbackEl = document.getElementById('doc-preview-fallback');
       var fallbackNoteEl = document.getElementById('doc-preview-fallback-note');
 
@@ -19360,18 +19409,37 @@ function renderGanttChart() {
         dlBtn.onclick = safeUrl ? function() { triggerDownload(doc.id, safeUrl); } : null;
       }
 
-      var fileId = extractDocDriveFileId_(safeUrl);
-      if (fileId && iframe && frameWrap && fallbackEl) {
-        iframe.setAttribute('src', 'https://drive.google.com/file/d/' + encodeURIComponent(fileId) + '/preview');
+      var target = resolveDocPreviewTarget_(safeUrl);
+      if (target && target.type === 'iframe' && iframe && frameWrap && fallbackEl) {
+        if (videoEl) {
+          try { videoEl.pause(); } catch (e) {}
+          videoEl.removeAttribute('src');
+          try { videoEl.load(); } catch (e) {}
+        }
+        if (videoWrap) videoWrap.classList.add('hidden');
+        iframe.setAttribute('src', target.src);
         frameWrap.classList.remove('hidden');
+        fallbackEl.classList.add('hidden');
+      } else if (target && target.type === 'video' && videoEl && videoWrap && fallbackEl) {
+        if (iframe) iframe.setAttribute('src', 'about:blank');
+        if (frameWrap) frameWrap.classList.add('hidden');
+        videoEl.setAttribute('src', target.src);
+        try { videoEl.load(); } catch (e) {}
+        videoWrap.classList.remove('hidden');
         fallbackEl.classList.add('hidden');
       } else {
         if (iframe) iframe.setAttribute('src', 'about:blank');
+        if (videoEl) {
+          try { videoEl.pause(); } catch (e) {}
+          videoEl.removeAttribute('src');
+          try { videoEl.load(); } catch (e) {}
+        }
         if (frameWrap) frameWrap.classList.add('hidden');
+        if (videoWrap) videoWrap.classList.add('hidden');
         if (fallbackEl) fallbackEl.classList.remove('hidden');
         if (fallbackNoteEl) {
           fallbackNoteEl.textContent = safeUrl
-            ? 'เอกสารนี้ไม่ได้จัดเก็บเป็นไฟล์ตัวอย่างของ Google Drive กรุณากด "เปิดในแท็บใหม่" หรือ "ดาวน์โหลด" เพื่อดูเอกสาร'
+            ? 'เอกสารนี้ไม่ได้เป็นลิงก์ Google Drive, YouTube, Vimeo หรือไฟล์วิดีโอโดยตรง (.mp4/.webm/.ogg/.mov) กรุณากด "เปิดในแท็บใหม่" หรือ "ดาวน์โหลด" เพื่อดูเอกสาร'
             : 'ไม่พบลิงก์ไฟล์สำหรับเอกสารนี้';
         }
       }
@@ -36805,7 +36873,10 @@ document.querySelectorAll(".auto-logo-img").forEach(e => e.src = APP_LOGO_B64);
         <button type="button" onclick="closeDocModal('modal-doc-preview')" style="width: auto; margin: 0; padding: 7px 14px; background: #e2e8f0; color: #475569; border: none; border-radius: 7px; font-size: 12.5px; font-weight: 600; cursor: pointer;">ปิด</button>
       </div>
       <div id="doc-preview-frame-wrap">
-        <iframe id="doc-preview-iframe" title="ตัวอย่างเอกสาร" loading="lazy" style="width: 100%; height: 62vh; min-height: 400px; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc;"></iframe>
+        <iframe id="doc-preview-iframe" title="ตัวอย่างเอกสาร" loading="lazy" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen style="width: 100%; height: 62vh; min-height: 400px; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc;"></iframe>
+      </div>
+      <div id="doc-preview-video-wrap" class="hidden" style="background: #0f172a; border-radius: 8px; overflow: hidden; border: 1px solid #cbd5e1;">
+        <video id="doc-preview-video" controls playsinline preload="metadata" style="width: 100%; max-height: 62vh; display: block; background: #0f172a;"></video>
       </div>
       <div id="doc-preview-fallback" class="hidden" style="background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 10px; padding: 28px 20px; text-align: center; color: #475569;">
         <div style="font-size: 32px; margin-bottom: 8px;">📄</div>
