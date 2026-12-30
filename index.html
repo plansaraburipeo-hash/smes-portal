@@ -3181,6 +3181,13 @@
     flex-wrap: wrap;
   }
 
+  #admin-set .ss-btn-rename-cat {
+    min-height: 32px;
+    padding: 0 10px;
+    font-size: 12.5px;
+    gap: 5px;
+  }
+
   #admin-set .ss-archived-pill {
     display: inline-flex;
     align-items: center;
@@ -4599,7 +4606,7 @@ var APP_LOGO_B64 = "logo.png";
         <b>S-MES</b> ระบบบริหารจัดการและประเมินผลเชิงยุทธศาสตร์<br>
         สงวนลิขสิทธิ์ &copy; 2026 สำนักงานศึกษาธิการจังหวัดสระบุรี<br>
         ออกแบบและพัฒนาระบบโดย : กลุ่มนโยบายและแผน<br>
-        <small id="portal-version-tag-login" style="color:#94a3b8; font-size:11px;">v2.30.0</small>
+        <small id="portal-version-tag-login" style="color:#94a3b8; font-size:11px;">v2.30.1</small>
       </div>
     </div>
     
@@ -7523,6 +7530,10 @@ var APP_LOGO_B64 = "logo.png";
                     </div>
                   </div>
                   <div class="ss-header-actions">
+                    <button type="button" class="ss-btn ss-btn-secondary ss-btn-rename-cat" id="ss-btn-rename-cat" hidden>
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                      แก้ไขชื่อหมวด
+                    </button>
                     <button type="button" class="ss-btn ss-btn-secondary" id="ss-btn-toggle-cat-status" hidden>เก็บเข้าคลัง</button>
                     <button type="button" class="ss-btn ss-btn-primary" id="ss-btn-open-add">
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
@@ -7714,6 +7725,31 @@ var APP_LOGO_B64 = "logo.png";
               <div class="ss-modal-footer">
                 <button type="button" class="ss-btn ss-btn-secondary" id="ss-btn-status-cancel">ยกเลิก</button>
                 <button type="button" class="ss-btn ss-btn-primary" id="ss-btn-status-confirm">ยืนยัน</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rename Category Modal -->
+          <div class="ss-modal-backdrop" id="ss-rename-cat-modal" role="dialog" aria-modal="true" aria-labelledby="ss-rename-cat-modal-title">
+            <div class="ss-modal-dialog is-sm">
+              <div class="ss-modal-header">
+                <h3 class="ss-modal-title" id="ss-rename-cat-modal-title">เปลี่ยนชื่อหมวดหมู่</h3>
+                <button type="button" class="ss-icon-btn" id="ss-btn-close-rename-cat-modal" aria-label="ปิดหน้าต่าง">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                </button>
+              </div>
+              <div class="ss-modal-body">
+                <div class="ss-delete-summary" id="ss-rename-cat-summary"></div>
+                <div class="ss-field" id="ss-field-rename-cat">
+                  <label for="ss-rename-cat-input">ชื่อหมวดหมู่ใหม่<span class="ss-req">*</span></label>
+                  <textarea id="ss-rename-cat-input" rows="2" placeholder="ระบุชื่อหมวดหมู่…"></textarea>
+                  <div class="ss-field-error" id="ss-rename-cat-error" hidden></div>
+                </div>
+                <div class="ss-warn-box" id="ss-rename-cat-warning"></div>
+              </div>
+              <div class="ss-modal-footer">
+                <button type="button" class="ss-btn ss-btn-secondary" id="ss-btn-rename-cat-cancel">ยกเลิก</button>
+                <button type="button" class="ss-btn ss-btn-primary" id="ss-rename-cat-save" disabled>บันทึกชื่อหมวด</button>
               </div>
             </div>
           </div>
@@ -9784,7 +9820,7 @@ var APP_LOGO_B64 = "logo.png";
           <b>S-MES</b> ระบบบริหารจัดการและประเมินผลเชิงยุทธศาสตร์<br>
           สงวนลิขสิทธิ์ &copy; 2026 สำนักงานศึกษาธิการจังหวัดสระบุรี<br>
           <span style="font-size: 11px; color: #94a3b8; display: inline-block; margin-top: 5px;">ออกแบบและพัฒนาระบบโดย : กลุ่มนโยบายและแผน</span><br>
-          <small id="portal-version-tag" style="color:#94a3b8; font-size:11px;">v2.30.0</small>
+          <small id="portal-version-tag" style="color:#94a3b8; font-size:11px;">v2.30.1</small>
         </div>
       </div>
       <button id="btn-back-to-top" onclick="scrollToTop()" style="display: none; position: fixed; bottom: 30px; right: 30px; z-index: 9999; border: none; outline: none; background-color: #f59e0b; color: white; cursor: pointer; padding: 15px; border-radius: 50%; font-size: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); transition: background-color 0.3s; width: 50px; height: 50px; align-items: center; justify-content: center;">
@@ -10165,6 +10201,7 @@ var APP_LOGO_B64 = "logo.png";
             'updateSettingAdmin':              ['master'],
             'updateSettingCategoryInputType':  ['master'],
             'setSettingCategoryStatus':        ['master'],
+            'renameSettingCategory':           ['master'],
             'batchUpdateSettingOrders':        ['master'],
             'saveSystemConfig':        ['master'],
             'updateUserSystemStatus':  ['master'],
@@ -15839,6 +15876,7 @@ function doUpdateUser(username) {
       inputTypeCat: null,
       statusTargetCat: null,
       statusTargetNext: null,
+      renameTargetCat: null,
       busy: false
     };
 
@@ -16327,6 +16365,7 @@ function doUpdateUser(username) {
       var countEl = document.getElementById('ss-workspace-count');
       var metaRow = document.getElementById('ss-workspace-meta-row');
       var statusBtn = document.getElementById('ss-btn-toggle-cat-status');
+      var renameBtn = document.getElementById('ss-btn-rename-cat');
       if (!titleEl || !countEl || !metaRow) return;
 
       var isAll = ssState.selectedCategory === 'ทั้งหมด';
@@ -16335,6 +16374,7 @@ function doUpdateUser(username) {
       if (isAll) {
         if (archivedPill) archivedPill.hidden = true;
         if (statusBtn) statusBtn.hidden = true;
+        if (renameBtn) renameBtn.hidden = true;
         var filteredAll = ssGetFilteredItems();
         countEl.textContent = filteredAll.length + ' รายการ';
         metaRow.innerHTML =
@@ -16345,6 +16385,7 @@ function doUpdateUser(username) {
         var catStatus = ssGetCategoryStatus(ssState.selectedCategory);
         var isArchived = catStatus === 'archived';
         if (archivedPill) archivedPill.hidden = !isArchived;
+        if (renameBtn) renameBtn.hidden = false;
         if (statusBtn) {
           statusBtn.hidden = false;
           statusBtn.textContent = isArchived ? 'นำกลับมาใช้งาน' : 'เก็บเข้าคลัง';
@@ -17312,6 +17353,142 @@ function doUpdateUser(username) {
         .setSettingCategoryStatus(token, catName, newStatus);
     }
 
+    function ssValidateRenameCatInput() {
+      var input = document.getElementById('ss-rename-cat-input');
+      var errEl = document.getElementById('ss-rename-cat-error');
+      var field = document.getElementById('ss-field-rename-cat');
+      var saveBtn = document.getElementById('ss-rename-cat-save');
+      if (!input || !errEl || !field || !saveBtn) return { valid: false, value: '' };
+
+      var oldName = String(ssState.renameTargetCat || '').trim();
+      var newName = input.value.trim();
+
+      if (!newName) {
+        field.classList.add('has-error');
+        errEl.hidden = false;
+        errEl.textContent = 'กรุณาระบุชื่อหมวดหมู่';
+        saveBtn.disabled = true;
+        return { valid: false, value: newName };
+      }
+
+      if (newName === oldName) {
+        field.classList.remove('has-error');
+        errEl.hidden = true;
+        errEl.textContent = '';
+        saveBtn.disabled = true;
+        return { valid: false, value: newName };
+      }
+
+      var isDup = false;
+      for (var i = 0; i < ssState.categoryOrder.length; i++) {
+        var existing = String(ssState.categoryOrder[i] || '').trim();
+        if (existing !== oldName && existing === newName) {
+          isDup = true;
+          break;
+        }
+      }
+      if (isDup) {
+        field.classList.add('has-error');
+        errEl.hidden = false;
+        errEl.textContent = 'มีหมวดหมู่ชื่อนี้อยู่ในระบบแล้ว กรุณาใช้ชื่ออื่น';
+        saveBtn.disabled = true;
+        return { valid: false, value: newName };
+      }
+
+      field.classList.remove('has-error');
+      errEl.hidden = true;
+      errEl.textContent = '';
+      saveBtn.disabled = ssState.busy;
+      return { valid: true, value: newName };
+    }
+
+    function ssOpenRenameCatModal(catName) {
+      var modal = document.getElementById('ss-rename-cat-modal');
+      if (!modal || !catName) return;
+      ssState.renameTargetCat = catName;
+      var info = ssAnalyzeCategory(catName);
+
+      var titleEl = document.getElementById('ss-rename-cat-modal-title');
+      if (titleEl) titleEl.textContent = 'เปลี่ยนชื่อหมวดหมู่ (' + info.count + ' รายการ)';
+
+      var summaryEl = document.getElementById('ss-rename-cat-summary');
+      if (summaryEl) {
+        summaryEl.innerHTML =
+          '<div class="ss-delete-summary-row"><span class="ss-delete-summary-label">ชื่อเดิม</span><span class="ss-delete-summary-value">' + ssEscapeHtml(catName) + '</span></div>' +
+          '<div class="ss-delete-summary-row"><span class="ss-delete-summary-label">จำนวนรายการ</span><span class="ss-delete-summary-value tabular-nums">' + info.count + ' รายการ</span></div>';
+      }
+
+      var warnIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4M12 17h.01"/></svg>';
+      var warnEl = document.getElementById('ss-rename-cat-warning');
+      if (warnEl) {
+        warnEl.innerHTML = warnIcon + '<span>การเปลี่ยนชื่อหมวดหมู่จะอัปเดตทั้ง <strong>' + info.count + ' รายการ</strong> ในหมวดนี้ แต่จะไม่แก้ไขอัตโนมัติในโครงการที่บันทึกไปแล้ว</span>';
+      }
+
+      var input = document.getElementById('ss-rename-cat-input');
+      if (input) input.value = catName;
+      ssValidateRenameCatInput();
+      modal.classList.add('is-open');
+      setTimeout(function() {
+        if (input) {
+          input.focus();
+          input.setSelectionRange(input.value.length, input.value.length);
+        }
+      }, 60);
+    }
+
+    function ssCloseRenameCatModal() {
+      var modal = document.getElementById('ss-rename-cat-modal');
+      if (modal) modal.classList.remove('is-open');
+      ssState.renameTargetCat = null;
+    }
+
+    function ssConfirmRenameCategory() {
+      if (ssState.busy || !ssState.renameTargetCat) return;
+      var check = ssValidateRenameCatInput();
+      if (!check.valid) return;
+
+      var oldType = ssState.renameTargetCat;
+      var newType = check.value;
+      var token = sessionStorage.getItem('eMENSCR_Token');
+      var saveBtn = document.getElementById('ss-rename-cat-save');
+
+      ssState.busy = true;
+      if (saveBtn) saveBtn.disabled = true;
+      if (window.SmesCache && typeof window.SmesCache.invalidateStores === 'function') {
+        window.SmesCache.invalidateStores(['master']);
+      }
+
+      google.script.run
+        .withSuccessHandler(function(res) {
+          ssState.busy = false;
+          if (saveBtn) saveBtn.disabled = false;
+          if (res && res.success) {
+            var count = 0;
+            for (var i = 0; i < globalSettingsData.length; i++) {
+              if (String(globalSettingsData[i].type || '').trim() === oldType) {
+                globalSettingsData[i].type = newType;
+                count++;
+              }
+            }
+            var catIdx = ssState.categoryOrder.indexOf(oldType);
+            if (catIdx !== -1) ssState.categoryOrder[catIdx] = newType;
+            ssState.selectedCategory = newType;
+            ssCloseRenameCatModal();
+            ssTriggerMovedCatHighlight(newType);
+            ssRenderAll();
+            ssShowToast('เปลี่ยนชื่อหมวดหมู่เรียบร้อยแล้ว (' + (typeof res.updatedCount === 'number' ? res.updatedCount : count) + ' รายการ)');
+          } else {
+            ssShowToast('เปลี่ยนชื่อหมวดหมู่ไม่สำเร็จ: ' + ((res && res.message) ? res.message : 'ไม่ทราบสาเหตุ'), true);
+          }
+        })
+        .withFailureHandler(function(err) {
+          ssState.busy = false;
+          if (saveBtn) saveBtn.disabled = false;
+          ssShowToast('ข้อผิดพลาดจากเซิร์ฟเวอร์: ' + ((err && err.message) ? err.message : String(err)), true);
+        })
+        .renameSettingCategory(token, oldType, newType);
+    }
+
     function ssBindEventsOnce() {
       if (ssState.initialized) return;
       var root = document.getElementById('admin-set');
@@ -17627,6 +17804,29 @@ function doUpdateUser(username) {
       var btnConfirmStatus = document.getElementById('ss-btn-status-confirm');
       if (btnConfirmStatus) btnConfirmStatus.addEventListener('click', ssConfirmStatusChange);
 
+      // Rename Category Modal events
+      var btnRenameCat = document.getElementById('ss-btn-rename-cat');
+      if (btnRenameCat) {
+        btnRenameCat.addEventListener('click', function() {
+          if (ssState.selectedCategory === 'ทั้งหมด') return;
+          ssOpenRenameCatModal(ssState.selectedCategory);
+        });
+      }
+      var renameCatModal = document.getElementById('ss-rename-cat-modal');
+      if (renameCatModal) {
+        renameCatModal.addEventListener('click', function(e) {
+          if (e.target === renameCatModal) ssCloseRenameCatModal();
+        });
+      }
+      var renameCatInput = document.getElementById('ss-rename-cat-input');
+      if (renameCatInput) renameCatInput.addEventListener('input', ssValidateRenameCatInput);
+      var btnCloseRenameCat = document.getElementById('ss-btn-close-rename-cat-modal');
+      if (btnCloseRenameCat) btnCloseRenameCat.addEventListener('click', ssCloseRenameCatModal);
+      var btnCancelRenameCat = document.getElementById('ss-btn-rename-cat-cancel');
+      if (btnCancelRenameCat) btnCancelRenameCat.addEventListener('click', ssCloseRenameCatModal);
+      var btnSaveRenameCat = document.getElementById('ss-rename-cat-save');
+      if (btnSaveRenameCat) btnSaveRenameCat.addEventListener('click', ssConfirmRenameCategory);
+
       // Keyboard shortcuts (scoped to active #admin-set)
       document.addEventListener('keydown', function(e) {
         var mod = document.getElementById('admin-set');
@@ -17635,21 +17835,30 @@ function doUpdateUser(username) {
         var delOpen = delModal && delModal.classList.contains('is-open');
         var itOpen = itModal && itModal.classList.contains('is-open');
         var stOpen = statusModal && statusModal.classList.contains('is-open');
+        var rnOpen = renameCatModal && renameCatModal.classList.contains('is-open');
 
         if (e.key === 'Escape') {
+          if (rnOpen) { ssCloseRenameCatModal(); return; }
           if (stOpen) { ssCloseStatusModal(); return; }
           if (delOpen) { ssCloseDeleteModal(); return; }
           if (itOpen) { ssCloseInputTypeModal(); return; }
           if (itemOpen) { ssRequestCloseItemModal(false); return; }
         }
-        if (e.altKey && (e.key === 'n' || e.key === 'N') && !itemOpen && !delOpen && !itOpen && !stOpen) {
+        if (e.altKey && (e.key === 'n' || e.key === 'N') && !itemOpen && !delOpen && !itOpen && !stOpen && !rnOpen) {
           e.preventDefault();
           ssOpenAddModal(false);
           return;
         }
-        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && itemOpen) {
-          e.preventDefault();
-          ssSaveItem(false);
+        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+          if (rnOpen) {
+            e.preventDefault();
+            ssConfirmRenameCategory();
+            return;
+          }
+          if (itemOpen) {
+            e.preventDefault();
+            ssSaveItem(false);
+          }
         }
       });
     }
