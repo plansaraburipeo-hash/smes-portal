@@ -4606,7 +4606,7 @@ var APP_LOGO_B64 = "logo.png";
         <b>S-MES</b> ระบบบริหารจัดการและประเมินผลเชิงยุทธศาสตร์<br>
         สงวนลิขสิทธิ์ &copy; 2026 สำนักงานศึกษาธิการจังหวัดสระบุรี<br>
         ออกแบบและพัฒนาระบบโดย : กลุ่มนโยบายและแผน<br>
-        <small id="portal-version-tag-login" style="color:#94a3b8; font-size:11px;">v2.30.1</small>
+        <small id="portal-version-tag-login" style="color:#94a3b8; font-size:11px;">v2.31.0</small>
       </div>
     </div>
     
@@ -9820,7 +9820,7 @@ var APP_LOGO_B64 = "logo.png";
           <b>S-MES</b> ระบบบริหารจัดการและประเมินผลเชิงยุทธศาสตร์<br>
           สงวนลิขสิทธิ์ &copy; 2026 สำนักงานศึกษาธิการจังหวัดสระบุรี<br>
           <span style="font-size: 11px; color: #94a3b8; display: inline-block; margin-top: 5px;">ออกแบบและพัฒนาระบบโดย : กลุ่มนโยบายและแผน</span><br>
-          <small id="portal-version-tag" style="color:#94a3b8; font-size:11px;">v2.30.1</small>
+          <small id="portal-version-tag" style="color:#94a3b8; font-size:11px;">v2.31.0</small>
         </div>
       </div>
       <button id="btn-back-to-top" onclick="scrollToTop()" style="display: none; position: fixed; bottom: 30px; right: 30px; z-index: 9999; border: none; outline: none; background-color: #f59e0b; color: white; cursor: pointer; padding: 15px; border-radius: 50%; font-size: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); transition: background-color 0.3s; width: 50px; height: 50px; align-items: center; justify-content: center;">
@@ -16945,6 +16945,7 @@ function doUpdateUser(username) {
       }
 
       if (isEdit) {
+        showLoading('กำลังบันทึกการแก้ไข...');
         var orig = ssState.editingOrig;
         var prevSnapshot = globalSettingsData.slice();
         var prevCatOrder = ssState.categoryOrder.slice();
@@ -16967,6 +16968,7 @@ function doUpdateUser(username) {
 
         google.script.run
           .withSuccessHandler(function(res) {
+            hideLoading();
             if (res && res.success) {
               ssPersistBatchOrders(siblingUpdates, function() {
                 ssState.busy = false;
@@ -17002,6 +17004,7 @@ function doUpdateUser(username) {
             }
           })
           .withFailureHandler(function(err) {
+            hideLoading();
             ssState.busy = false;
             if (submitBtn) submitBtn.disabled = false;
             if (saveMoreBtn) saveMoreBtn.disabled = false;
@@ -17018,6 +17021,7 @@ function doUpdateUser(username) {
           .updateSettingAdmin(token, orig.type, orig.detail, type, detail, year, level, newOrder, inputType);
       } else {
         // Add flow
+        showLoading('กำลังเพิ่มรายการ...');
         var prevAddCatOrder = ssState.categoryOrder.slice();
         var isBrandNewCat = ssState.categoryOrder.indexOf(type) === -1;
         if (isBrandNewCat) ssState.categoryOrder.push(type);
@@ -17042,6 +17046,7 @@ function doUpdateUser(username) {
 
         google.script.run
           .withSuccessHandler(function(res) {
+            hideLoading();
             if (res && res.success) {
               ssPersistBatchOrders(addSiblingUpdates, function() {
                 ssState.busy = false;
@@ -17091,6 +17096,7 @@ function doUpdateUser(username) {
             }
           })
           .withFailureHandler(function(err) {
+            hideLoading();
             ssState.busy = false;
             if (submitBtn) submitBtn.disabled = false;
             if (saveMoreBtn) saveMoreBtn.disabled = false;
@@ -17145,12 +17151,14 @@ function doUpdateUser(username) {
 
       ssState.busy = true;
       if (saveBtn) saveBtn.disabled = true;
+      showLoading('กำลังบันทึกรูปแบบ...');
       if (window.SmesCache && typeof window.SmesCache.invalidateStores === 'function') {
         window.SmesCache.invalidateStores(['master']);
       }
 
       google.script.run
         .withSuccessHandler(function(res) {
+          hideLoading();
           ssState.busy = false;
           if (saveBtn) saveBtn.disabled = false;
           if (res && res.success) {
@@ -17167,6 +17175,7 @@ function doUpdateUser(username) {
           }
         })
         .withFailureHandler(function(err) {
+          hideLoading();
           ssState.busy = false;
           if (saveBtn) saveBtn.disabled = false;
           ssShowToast('ข้อผิดพลาดจากเซิร์ฟเวอร์: ' + ((err && err.message) ? err.message : String(err)), true);
@@ -17237,13 +17246,14 @@ function doUpdateUser(username) {
       var confirmBtn = document.getElementById('ss-btn-delete-confirm');
       ssState.busy = true;
       if (confirmBtn) confirmBtn.disabled = true;
-
+      showLoading('กำลังลบรายการ...');
       if (window.SmesCache && typeof window.SmesCache.invalidateStores === 'function') {
         window.SmesCache.invalidateStores(['master']);
       }
 
       google.script.run
         .withSuccessHandler(function(res) {
+          hideLoading();
           ssState.busy = false;
           if (confirmBtn) confirmBtn.disabled = false;
           if (res && res.success) {
@@ -17269,6 +17279,7 @@ function doUpdateUser(username) {
           }
         })
         .withFailureHandler(function(err) {
+          hideLoading();
           ssState.busy = false;
           if (confirmBtn) confirmBtn.disabled = false;
           ssShowToast('ข้อผิดพลาดจากเซิร์ฟเวอร์: ' + ((err && err.message) ? err.message : String(err)), true);
@@ -17320,12 +17331,14 @@ function doUpdateUser(username) {
 
       ssState.busy = true;
       if (confirmBtn) confirmBtn.disabled = true;
+      showLoading(newStatus === 'archived' ? 'กำลังเก็บหมวดหมู่เข้าคลัง...' : 'กำลังนำหมวดหมู่กลับมาใช้งาน...');
       if (window.SmesCache && typeof window.SmesCache.invalidateStores === 'function') {
         window.SmesCache.invalidateStores(['master']);
       }
 
       google.script.run
         .withSuccessHandler(function(res) {
+          hideLoading();
           ssState.busy = false;
           if (confirmBtn) confirmBtn.disabled = false;
           if (res && res.success) {
@@ -17346,6 +17359,7 @@ function doUpdateUser(username) {
           }
         })
         .withFailureHandler(function(err) {
+          hideLoading();
           ssState.busy = false;
           if (confirmBtn) confirmBtn.disabled = false;
           ssShowToast('ข้อผิดพลาดจากเซิร์ฟเวอร์: ' + ((err && err.message) ? err.message : String(err)), true);
@@ -17454,12 +17468,14 @@ function doUpdateUser(username) {
 
       ssState.busy = true;
       if (saveBtn) saveBtn.disabled = true;
+      showLoading('กำลังเปลี่ยนชื่อหมวดหมู่...');
       if (window.SmesCache && typeof window.SmesCache.invalidateStores === 'function') {
         window.SmesCache.invalidateStores(['master']);
       }
 
       google.script.run
         .withSuccessHandler(function(res) {
+          hideLoading();
           ssState.busy = false;
           if (saveBtn) saveBtn.disabled = false;
           if (res && res.success) {
@@ -17482,6 +17498,7 @@ function doUpdateUser(username) {
           }
         })
         .withFailureHandler(function(err) {
+          hideLoading();
           ssState.busy = false;
           if (saveBtn) saveBtn.disabled = false;
           ssShowToast('ข้อผิดพลาดจากเซิร์ฟเวอร์: ' + ((err && err.message) ? err.message : String(err)), true);
@@ -17866,8 +17883,16 @@ function doUpdateUser(username) {
     function loadSettingsAdmin() {
       ssBindEventsOnce();
       var tbody = document.getElementById('setting-list');
-      if (tbody) tbody.innerHTML = '<tr><td colspan="5" class="loading" style="text-align:center;padding:32px;">กำลังดึงข้อมูล...</td></tr>';
+      if (tbody && (!Array.isArray(globalSettingsData) || globalSettingsData.length === 0)) {
+        tbody.innerHTML = '<tr><td colspan="5" class="loading" style="text-align:center;padding:32px;">กำลังโหลดข้อมูล…</td></tr>';
+      }
+      var modEl = document.getElementById('admin-set');
+      var showSpinner = modEl && !modEl.classList.contains('hidden');
+      if (showSpinner && typeof showLoading === 'function') {
+        showLoading('กำลังโหลดข้อมูลยุทธศาสตร์และแผน...');
+      }
       google.script.run.withSuccessHandler(function(res) {
+        if (showSpinner && typeof hideLoading === 'function') hideLoading();
         if (res && res.success) {
           globalSettingsData = Array.isArray(res.data) ? res.data : [];
           ssHydrateCategoryOrder();
@@ -17878,6 +17903,7 @@ function doUpdateUser(username) {
           ssShowToast('โหลดข้อมูลยุทธศาสตร์ไม่สำเร็จ: ' + ((res && res.message) ? res.message : ''), true);
         }
       }).withFailureHandler(function(err) {
+        if (showSpinner && typeof hideLoading === 'function') hideLoading();
         if (tbody) tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:32px;color:var(--ss-danger,#dc2626);">เกิดข้อผิดพลาดในการเชื่อมต่อเซิร์ฟเวอร์</td></tr>';
         ssShowToast('ข้อผิดพลาด: ' + ((err && err.message) ? err.message : String(err)), true);
       }).getSystemSettings();
